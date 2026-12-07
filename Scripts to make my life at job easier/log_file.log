@@ -1,75 +1,47 @@
-11:07:17 INFO    Log file: C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
-11:07:17 DEBUG   Python 3.11.4, pywinauto backend uia
-11:07:17 INFO    Monitor 1: secondary, usable area (1920, 0, 3840, 1032)
-11:07:17 INFO    Monitor 2: main, usable area (0, 0, 1920, 1032)
-11:07:17 INFO    Console moved to the secondary monitor at (1920, 0)
-11:07:28 DEBUG   Username length 2, password length 3 (values not logged)
-11:07:28 INFO    Ignoring 4 window(s) that were already open
-11:07:28 INFO    Starting Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
-11:07:28 DEBUG   Command: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --new-window https://lbdmvsydevp01/
-11:07:29 INFO    Edge window moved to the main monitor: handle=2689850 class='Chrome_WidgetWin_1' title='Untitled - Work - Microsoft\u200b Edge' pid=4132
-11:07:29 INFO    Waiting up to 60 s for the login popup...
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=65944 class='Shell_TrayWnd' title='Taskbar' pid=6760
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=65964 class='Shell_SecondaryTrayWnd' title='' pid=6760
-11:07:29 INFO    New window: handle=2689850 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132
-11:07:29 INFO      contains 2 text field(s)
-11:07:29 DEBUG       type='Edit' name='Address and search bar' class='OmniboxViewViews' auto_id='view_1017' password=False
-11:07:29 DEBUG       type='Edit' name='' class='Textfield' auto_id='' password=False
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=723884 class='CASCADIA_HOSTING_WINDOW_CLASS' title='C:\\WINDOWS\\py.exe' pid=22480
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=723132 class='CabinetWClass' title='Automated Browser Functions - File Explorer' pid=6760
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=591952 class='Framework::CFrame' title='TO-DO - OneNote' pid=1104
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=67520 class='Outlook Host' title='Mail - Bartosz Kaluski - Outlook' pid=20204
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=786544 class='TeamsWebView' title='Chat | Jens Brejl | Microsoft Teams' pid=17840
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=2165658 class='PaintPriority' title='' pid=14080
-11:07:29 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=65986 class='Progman' title='Program Manager' pid=6760
-11:07:33 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=1576584 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=14080
-11:07:40 INFO    Still waiting for the popup... (11 s)
-11:07:47 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=524998 class='XamlExplorerHostIslandWindow' title='' pid=6760
-11:07:52 INFO    Still waiting for the popup... (23 s)
-11:08:04 INFO    Still waiting for the popup... (34 s)
-11:08:15 INFO    Still waiting for the popup... (46 s)
-11:08:27 INFO    Still waiting for the popup... (57 s)
-11:08:30 INFO    Writing a full dump of all new windows to C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=65944 class='Shell_TrayWnd' title='Taskbar' pid=6760
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=65964 class='Shell_SecondaryTrayWnd' title='' pid=6760
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=723884 class='CASCADIA_HOSTING_WINDOW_CLASS' title='C:\\WINDOWS\\py.exe' pid=22480
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=1576584 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=14080
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=2689850 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=723132 class='CabinetWClass' title='Automated Browser Functions - File Explorer' pid=6760
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=591952 class='Framework::CFrame' title='TO-DO - OneNote' pid=1104
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=67520 class='Outlook Host' title='Mail - Bartosz Kaluski - Outlook' pid=20204
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=786544 class='TeamsWebView' title='Chat | Jens Brejl | Microsoft Teams' pid=17840
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=2165658 class='PaintPriority' title='' pid=14080
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 DEBUG   ======================================================================
-11:08:30 DEBUG   WINDOW handle=65986 class='Progman' title='Program Manager' pid=6760
-11:08:30 DEBUG     <could not dump controls: 'UIAWrapper' object has no attribute 'print_control_identifiers'>
-11:08:30 ERROR   The script stopped with an error:
+11:19:41 INFO    Log file: C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
+11:19:41 DEBUG   Python 3.11.4, pywinauto backend uia
+11:19:41 INFO    Monitor 1: secondary, usable area (1920, 0, 3840, 1032)
+11:19:41 INFO    Monitor 2: main, usable area (0, 0, 1920, 1032)
+11:19:41 INFO    Console moved to the secondary monitor at (1920, 0)
+11:19:44 DEBUG   Username length 2, password length 3 (values not logged)
+11:19:45 INFO    Ignoring 11 window(s) that were already open
+11:19:45 INFO    Starting Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+11:19:45 DEBUG   Command: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --new-window <URL hidden>
+11:19:45 INFO    Edge window moved to the main monitor: handle=1641614 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132
+11:19:45 INFO    Waiting up to 60 s for the login popup...
+11:19:46 INFO    New window: handle=1641614 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132
+11:19:46 INFO      contains 2 text field(s)
+11:19:46 DEBUG       type='Edit' name='Address and search bar' class='OmniboxViewViews' auto_id='view_1017' password=False
+11:19:46 DEBUG       type='Edit' name='' class='Textfield' auto_id='' password=False
+11:19:46 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=1117136 class='PaintPriority' title='' pid=3348
+11:19:54 INFO    New window: handle=3869898 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=3348
+11:19:54 INFO      contains 0 text field(s)
+11:19:55 INFO    New window: handle=3869898 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=3348
+11:19:55 INFO      contains 3 text field(s)
+11:19:55 DEBUG       type='Edit' name='' class='' auto_id='txtMessage' password=False
+11:19:55 DEBUG       type='Edit' name='Logon ID:' class='' auto_id='txtLogin' password=False
+11:19:55 DEBUG       type='Edit' name='Password:' class='' auto_id='txtPassword' password=True
+11:19:55 INFO    Login fields found after 9.9 s (9 checks)
+11:19:55 INFO    Using window: handle=3869898 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=3348
+11:19:55 INFO    Filling username field (2 characters)
+11:19:55 DEBUG     username set via UI Automation (no typing)
+11:19:55 INFO    Filling password field (3 characters)
+11:19:55 DEBUG     password set via UI Automation (no typing)
+11:19:55 DEBUG   Button 'Sign in' not usable: 'UIAWrapper' object has no attribute 'child_window'
+11:19:55 DEBUG   Button 'Log ind' not usable: 'UIAWrapper' object has no attribute 'child_window'
+11:19:55 DEBUG   Button 'OK' not usable: 'UIAWrapper' object has no attribute 'child_window'
+11:19:55 INFO    No sign-in button found, pressing Enter in the password field
+11:19:55 INFO    Login submitted.
+11:19:55 INFO    Looking for the 'orders' tab...
+11:20:26 INFO    Writing page dump 'orders tab not found' to the log file
+11:20:26 DEBUG   ======================================================================
+11:20:26 DEBUG   PAGE DUMP: orders tab not found
+11:20:26 ERROR   The script stopped with an error:
 Traceback (most recent call last):
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 473, in <module>
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 591, in <module>
     main()
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 459, in main
-    user_edit, pass_edit, win = wait_for_login_fields(existing, LOGIN_TIMEOUT)
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 381, in wait_for_login_fields
-    raise TimeoutError(
-TimeoutError: Login popup not found within 60 s. Details are in C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 580, in main
+    open_tab(edge_win, ORDERS_TAB_NAME, ORDERS_TAB_INDEX, PAGE_TIMEOUT)
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 372, in open_tab
+    raise TimeoutError(f"Tab {name!r} not found within {timeout} s. "
+TimeoutError: Tab 'orders' not found within 30 s. See the page dump in C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
