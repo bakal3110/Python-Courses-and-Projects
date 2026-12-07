@@ -1,630 +1,293 @@
-11:52:26 INFO    Log file: C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
-11:52:26 DEBUG   Python 3.11.4, pywinauto backend uia
-11:52:26 INFO    Monitor 1: secondary, usable area (1920, 0, 3840, 1032)
-11:52:26 INFO    Monitor 2: main, usable area (0, 0, 1920, 1032)
-11:52:26 INFO    Console moved to the secondary monitor at (1920, 0)
-11:52:40 INFO    Order number: BAKA_25NOV26_20005066_SB1
-11:52:40 DEBUG   Username length 2, password length 3 (values not logged)
-11:52:40 INFO    Ignoring 12 window(s) that were already open
-11:52:40 INFO    Starting Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
-11:52:40 DEBUG   Command: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --new-window <URL hidden>
-11:52:41 INFO    Edge window moved to the main monitor: handle=2100166 class='Chrome_WidgetWin_1' title='Untitled - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
-11:52:41 INFO    Waiting up to 60 s for the login popup...
-11:52:41 INFO    New window: handle=2100166 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
-11:52:41 INFO      contains 2 text field(s)
-11:52:41 DEBUG       type='Edit' name='Address and search bar' class='OmniboxViewViews' auto_id='view_1017' password=False
-11:52:41 DEBUG       type='Edit' name='' class='Textfield' auto_id='' password=False
-11:52:41 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=724292 class='PaintPriority' title='' pid=26592 program='iexplore.exe'
-11:52:50 INFO    New window: handle=1706452 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=26592 program='iexplore.exe'
-11:52:50 INFO      contains 3 text field(s)
-11:52:50 DEBUG       type='Edit' name='' class='' auto_id='txtMessage' password=False
-11:52:50 DEBUG       type='Edit' name='Logon ID:' class='' auto_id='txtLogin' password=False
-11:52:50 DEBUG       type='Edit' name='Password:' class='' auto_id='txtPassword' password=True
-11:52:50 INFO    Login fields found after 8.7 s (8 checks)
-11:52:50 INFO    Using window: handle=1706452 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=26592 program='iexplore.exe'
-11:52:50 INFO    Filling username field (2 characters)
-11:52:50 DEBUG     username set via UI Automation (no typing)
-11:52:50 INFO    Filling password field (3 characters)
-11:52:50 DEBUG     password set via UI Automation (no typing)
-11:52:50 DEBUG   Buttons in login window: ['Open', 'Change Password', 'Comments', 'OK', 'Cancel', 'Close']
-11:52:50 INFO    Pressing button 'OK'
-11:52:50 INFO    Login submitted.
-11:52:50 INFO    Looking for the 'orders' tab...
-11:53:01 INFO    Clicking Button 'Orders'
-11:53:01 DEBUG     done with invoke()
-11:53:01 INFO    Waiting for the page to finish loading...
-11:53:02 DEBUG     page has 119 controls
-11:53:03 DEBUG     page has 133 controls
-11:53:05 DEBUG     page has 155 controls
-11:53:06 DEBUG     page has 169 controls
-11:53:08 DEBUG     page has 331 controls
-11:53:13 INFO    Page loaded (331 controls)
-11:53:13 INFO    Writing page dump 'Orders page loaded' to the log file
-11:53:13 DEBUG   ======================================================================
-11:53:13 DEBUG   PAGE DUMP: Orders page loaded
-11:53:13 DEBUG     page type: IE mode, 1 page area(s)
-11:53:14 DEBUG     --- area 1: 331 control(s) in total
-11:53:14 DEBUG       type='Pane' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='ToolFrame' class='' pos=(4,114) size=1912x914
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/toolbar.aspx' tooltip='' auto_id='' class='' pos=(6,116) size=1908x76
-11:53:14 DEBUG       type='Button' name='' tooltip='' auto_id='btnToggle' class='' pos=(6,116) size=12x49
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(24,117) size=48x48
-11:53:14 DEBUG       type='Text' name='\xa0 ' tooltip='' auto_id='' class='' pos=(72,117) size=6x48
-11:53:14 DEBUG       type='Text' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='' class='' pos=(78,126) size=743x39
-11:53:14 DEBUG       type='Text' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='' class='' pos=(78,117) size=743x48
-11:53:14 DEBUG       type='Text' name='Welcome Test Operator for Validation System' tooltip='' auto_id='lblUserName' class='' pos=(1196,132) size=341x18
-11:53:14 DEBUG       type='Text' name='Welcome Test Operator for Validation System' tooltip='' auto_id='' class='' pos=(1196,132) size=341x18
-11:53:14 DEBUG       type='Text' name='2026-12-07' tooltip='' auto_id='' class='' pos=(1698,134) size=66x13
-11:53:14 DEBUG       type='Text' name='2026-12-07' tooltip='' auto_id='' class='' pos=(1698,134) size=66x13
-11:53:14 DEBUG       type='Text' name='Menus' tooltip='' auto_id='lblMenu' class='' pos=(1795,134) size=37x15
-11:53:14 DEBUG       type='Text' name='Menus' tooltip='' auto_id='' class='' pos=(1795,133) size=37x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='imgMenu' class='' pos=(1835,133) size=16x16
-11:53:14 DEBUG       type='Text' name='Help' tooltip='' auto_id='lblHelp' class='' pos=(1877,134) size=25x13
-11:53:14 DEBUG       type='Text' name='Help' tooltip='' auto_id='' class='' pos=(1877,134) size=25x13
-11:53:14 DEBUG       type='Button' name='Portal' tooltip='Portal' auto_id='btnApplication' class='' pos=(6,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Documents' tooltip='DCA (Document Control and Archiving)' auto_id='btnApplication' class='' pos=(245,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Equipment' tooltip='ET (Equipment Tracking)' auto_id='btnApplication' class='' pos=(483,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Materials' tooltip='MM (Material Management)' auto_id='btnApplication' class='' pos=(722,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Orders' tooltip='OM (Order Management)' auto_id='btnApplication' class='' pos=(960,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Workflows' tooltip='WF (Workflows)' auto_id='btnApplication' class='' pos=(1199,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Quality Review' tooltip='QR (Quality Review)' auto_id='btnApplication' class='' pos=(1437,165) size=239x27
-11:53:14 DEBUG       type='Button' name='Reports' tooltip='Reports' auto_id='btnApplication' class='' pos=(1676,165) size=239x27
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/default.aspx' tooltip='' auto_id='' class='' pos=(6,192) size=1908x834
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Top.aspx' tooltip='' auto_id='' class='' pos=(6,192) size=1908x30
-11:53:14 DEBUG       type='Text' name='Find:' tooltip='' auto_id='' class='' pos=(7,203) size=24x16
-11:53:14 DEBUG       type='Text' name='Find:' tooltip='' auto_id='' class='' pos=(7,190) size=24x29
-11:53:14 DEBUG       type='Edit' name='' tooltip='' auto_id='txtFind' class='' pos=(31,198) size=150x18
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(220,201) size=16x16
-11:53:14 DEBUG       type='Text' name='Actions' tooltip='' auto_id='' class='' pos=(239,201) size=35x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(276,206) size=7x7
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(291,201) size=16x16
-11:53:14 DEBUG       type='Text' name='Searches' tooltip='' auto_id='' class='' pos=(310,201) size=44x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(356,206) size=7x7
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(371,201) size=16x16
-11:53:14 DEBUG       type='Text' name='View' tooltip='' auto_id='' class='' pos=(390,201) size=22x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(414,206) size=7x7
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(429,201) size=16x16
-11:53:14 DEBUG       type='Text' name='Min/Maximize' tooltip='' auto_id='' class='' pos=(448,201) size=63x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(527,201) size=16x16
-11:53:14 DEBUG       type='Text' name='Legend' tooltip='' auto_id='' class='' pos=(546,201) size=35x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(597,201) size=16x16
-11:53:14 DEBUG       type='Text' name='\xa0' tooltip='' auto_id='' class='' pos=(616,201) size=3x16
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Left.aspx' tooltip='' auto_id='' class='' pos=(6,222) size=100x804
-11:53:14 DEBUG       type='Table' name='Orders By Status' tooltip='Orders By Status' auto_id='OrdersByStatus' class='' pos=(17,228) size=78x71
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(40,234) size=32x32
-11:53:14 DEBUG       type='Text' name='Orders By Status' tooltip='' auto_id='' class='' pos=(32,266) size=51x26
-11:53:14 DEBUG       type='Text' name='Orders By Status' tooltip='' auto_id='' class='' pos=(32,266) size=51x26
-11:53:14 DEBUG       type='Table' name='Campaigns by Campaign Number' tooltip='Campaigns by Campaign Number' auto_id='txt05666587367802003' class='' pos=(17,301) size=78x76
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(44,307) size=24x24
-11:53:14 DEBUG       type='Text' name='Campaigns by Campaign Number' tooltip='' auto_id='' class='' pos=(23,331) size=70x39
-11:53:14 DEBUG       type='Text' name='Campaigns by Campaign Number' tooltip='' auto_id='' class='' pos=(23,331) size=70x39
-11:53:14 DEBUG       type='Table' name='Components by Type & Code' tooltip='Components by Type & Code' auto_id='txt06603807601631403' class='' pos=(17,379) size=78x63
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(44,385) size=24x24
-11:53:14 DEBUG       type='Text' name='Components by Type & Code' tooltip='' auto_id='' class='' pos=(19,409) size=78x26
-11:53:14 DEBUG       type='Text' name='Components by Type & Code' tooltip='' auto_id='' class='' pos=(19,409) size=78x26
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_LeftCenter.aspx' tooltip='' auto_id='' class='' pos=(106,222) size=382x804
-11:53:14 DEBUG       type='Text' name='Filter:' tooltip='' auto_id='' class='' pos=(110,230) size=28x13
-11:53:14 DEBUG       type='Text' name='Filter:' tooltip='' auto_id='' class='' pos=(110,230) size=28x13
-11:53:14 DEBUG       type='Edit' name='' tooltip='' auto_id='txtTreeNodeFilter' class='' pos=(148,227) size=336x18
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/main/tree.aspx' tooltip='' auto_id='' class='' pos=(107,249) size=380x776
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(114,255) size=7x12
-11:53:14 DEBUG       type='Text' name='Status Filter' tooltip='' auto_id='' class='' pos=(147,253) size=58x13
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Center.aspx' tooltip='' auto_id='' class='' pos=(488,222) size=1172x804
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Top.aspx' tooltip='' auto_id='' class='' pos=(1660,222) size=254x268
-11:53:14 DEBUG       type='DataItem' name='Getting Started' tooltip='' auto_id='' class='' pos=(1662,224) size=250x22
-11:53:14 DEBUG       type='Text' name='Getting Started' tooltip='' auto_id='' class='' pos=(1667,229) size=88x13
-11:53:14 DEBUG       type='DataItem' name='Recent' tooltip='' auto_id='' class='' pos=(1662,246) size=250x25
-11:53:14 DEBUG       type='Text' name='Recent' tooltip='' auto_id='' class='' pos=(1667,251) size=46x16
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/main/recentstree.aspx' tooltip='' auto_id='' class='' pos=(1662,276) size=250x212
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,282) size=7x12
-11:53:14 DEBUG       type='Text' name='FTDVCR01' tooltip='' auto_id='' class='' pos=(1697,280) size=51x13
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,302) size=7x12
-11:53:14 DEBUG       type='Text' name='TRGMBR202' tooltip='' auto_id='' class='' pos=(1697,300) size=59x13
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,322) size=7x12
-11:53:14 DEBUG       type='Text' name='TRGMCC501' tooltip='' auto_id='' class='' pos=(1697,320) size=60x13
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,342) size=7x12
-11:53:14 DEBUG       type='Text' name='BAKA_14AUG26_20001803_SB1' tooltip='' auto_id='' class='' pos=(1697,340) size=155x13
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,362) size=7x12
-11:53:14 DEBUG       type='Text' name='1016994' tooltip='' auto_id='' class='' pos=(1697,360) size=42x13
-11:53:14 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,382) size=7x12
-11:53:14 DEBUG       type='Text' name='BAKA_25NOV26_20005066_SB1' tooltip='' auto_id='' class='' pos=(1697,380) size=155x13
-11:53:14 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Center.aspx' tooltip='' auto_id='' class='' pos=(1660,490) size=254x268
-11:53:14 DEBUG       type='Text' name='Actions \xa0-\xa0 ' tooltip='' auto_id='' class='' pos=(1667,497) size=71x16
-11:53:14 DEBUG       type='Text' name='Edit ' tooltip='' auto_id='Edit' class='' pos=(1738,499) size=24x14
-11:53:14 DEBUG       type='Text' name='Edit ' tooltip='' auto_id='' class='' pos=(1738,497) size=24x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,520) size=16x16
-11:53:14 DEBUG       type='Text' name='New Order' tooltip='' auto_id='lblmnuNewOrder' class='' pos=(1684,522) size=52x14
-11:53:14 DEBUG       type='Text' name='New Order' tooltip='' auto_id='' class='' pos=(1684,520) size=52x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,540) size=16x16
-11:53:14 DEBUG       type='Text' name='Create Campaign' tooltip='' auto_id='lblmnuCreateNew' class='' pos=(1684,542) size=83x14
-11:53:14 DEBUG       type='Text' name='Create Campaign' tooltip='' auto_id='' class='' pos=(1684,540) size=83x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,560) size=16x16
-11:53:14 DEBUG       type='Text' name='Scan Item' tooltip='' auto_id='lblmnuScanItem' class='' pos=(1684,562) size=48x14
-11:53:14 DEBUG       type='Text' name='Scan Item' tooltip='' auto_id='' class='' pos=(1684,560) size=48x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,580) size=16x16
-11:53:14 DEBUG       type='Text' name='Pallets' tooltip='' auto_id='lblmnuCreatePallets' class='' pos=(1684,582) size=31x14
-11:53:14 DEBUG       type='Text' name='Pallets' tooltip='' auto_id='' class='' pos=(1684,580) size=31x16
-11:53:14 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,600) size=16x16
-11:53:15 DEBUG       type='Text' name='Dispensing' tooltip='' auto_id='lblmnuDispensing' class='' pos=(1684,602) size=51x14
-11:53:15 DEBUG       type='Text' name='Dispensing' tooltip='' auto_id='' class='' pos=(1684,600) size=51x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,620) size=16x16
-11:53:15 DEBUG       type='Text' name='Trusted Dispensing' tooltip='' auto_id='lblmnuTrustedDispensing' class='' pos=(1684,622) size=91x14
-11:53:15 DEBUG       type='Text' name='Trusted Dispensing' tooltip='' auto_id='' class='' pos=(1684,620) size=91x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,640) size=16x16
-11:53:15 DEBUG       type='Text' name='Allocate' tooltip='' auto_id='lblmnuAllocate' class='' pos=(1684,642) size=38x14
-11:53:15 DEBUG       type='Text' name='Allocate' tooltip='' auto_id='' class='' pos=(1684,640) size=38x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,660) size=16x16
-11:53:15 DEBUG       type='Text' name='Lot Genealogy' tooltip='' auto_id='lblmnuLotGenealogy' class='' pos=(1684,662) size=69x14
-11:53:15 DEBUG       type='Text' name='Lot Genealogy' tooltip='' auto_id='' class='' pos=(1684,660) size=69x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,680) size=16x16
-11:53:15 DEBUG       type='Text' name='EWI' tooltip='' auto_id='lblmnuEWI' class='' pos=(1684,682) size=20x14
-11:53:15 DEBUG       type='Text' name='EWI' tooltip='' auto_id='' class='' pos=(1684,680) size=20x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,700) size=16x16
-11:53:15 DEBUG       type='Text' name='Location Lookup' tooltip='' auto_id='lblmnuLocationLookup' class='' pos=(1684,702) size=77x14
-11:53:15 DEBUG       type='Text' name='Location Lookup' tooltip='' auto_id='' class='' pos=(1684,700) size=77x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,720) size=16x16
-11:53:15 DEBUG       type='Text' name='Verify Output' tooltip='' auto_id='lblmnuOutputCheckWeigh' class='' pos=(1684,722) size=65x14
-11:53:15 DEBUG       type='Text' name='Verify Output' tooltip='' auto_id='' class='' pos=(1684,720) size=65x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,740) size=16x16
-11:53:15 DEBUG       type='Text' name='Lot Consumption' tooltip='' auto_id='lblmnuOutputLotConsumption' class='' pos=(1684,742) size=80x14
-11:53:15 DEBUG       type='Text' name='Lot Consumption' tooltip='' auto_id='' class='' pos=(1684,740) size=80x16
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Manufacturing Review Cache' tooltip='' auto_id='lblmnuManufacturingReviewCache' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Manufacturing Review Cache' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Campaign Dispensing Scheduler' tooltip='' auto_id='lblmnuCampaignDispensingScheduler' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Campaign Dispensing Scheduler' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Campaign Dispensing' tooltip='' auto_id='lblmnuCampaignDispensing' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Campaign Dispensing' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Dispensing Order Summary' tooltip='' auto_id='lblmnuDispensingOrderSummary' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Dispensing Order Summary' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Module Summary' tooltip='' auto_id='lblmnuModuleSummary' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Text' name='Module Summary' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Bottom.aspx' tooltip='' auto_id='' class='' pos=(1660,758) size=254x268
-11:53:15 DEBUG       type='DataItem' name='Reminders' tooltip='' auto_id='' class='' pos=(1662,760) size=250x25
-11:53:15 DEBUG       type='Text' name='Reminders' tooltip='' auto_id='' class='' pos=(1667,765) size=68x16
-11:53:15 DEBUG       type='Button' name='Add a Reminder' tooltip='Add a Reminder' auto_id='btnAddReminder' class='' pos=(1662,785) size=24x24
-11:53:15 DEBUG       type='Button' name='Refresh Reminder View' tooltip='Refresh Reminder View' auto_id='btnRefreshReminders' class='' pos=(1686,785) size=24x24
-11:53:15 DEBUG       type='Image' name='Test' tooltip='Test' auto_id='' class='' pos=(1662,819) size=16x16
-11:53:15 DEBUG       type='DataItem' name='Test' tooltip='Test' auto_id='' class='' pos=(1678,819) size=204x16
-11:53:15 DEBUG       type='Text' name='Test' tooltip='Test' auto_id='' class='' pos=(1685,821) size=21x13
-11:53:15 DEBUG       type='Image' name='Delete this Reminder' tooltip='Delete this Reminder' auto_id='' class='' pos=(1882,819) size=16x16
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:15 INFO    Step 3: Quick Search for order 'BAKA_25NOV26_20005066_SB1'
-11:53:16 DEBUG     magnifier: type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
-11:53:16 INFO    Clicking Image ''
-11:53:16 DEBUG     invoke() not possible: 
-11:53:16 DEBUG     select() not possible: 
-11:53:16 DEBUG     click() not possible: 'UIAWrapper' object has no attribute 'click'
-11:53:16 DEBUG     done with a mouse click
-11:53:16 INFO    Popup opened: handle=1772678 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=26592 program='iexplore.exe'
-11:53:18 WARNING No field named like 'order number'; using the first visible field ('')
-11:53:18 INFO    Filling order number field (25 characters)
-11:53:18 DEBUG     order number set via UI Automation (no typing)
-11:53:18 DEBUG   Buttons in Quick Search: ['Find', 'Cancel', 'Minimize', 'Maximize', 'Close']
-11:53:18 INFO    Clicking Button 'Find'
-11:53:18 DEBUG     done with invoke()
-11:53:19 INFO    Quick Search closed
-11:53:19 INFO    Step 4: opening the order in the tree
-11:53:21 INFO    Clicking Text 'BAKA_25NOV26_20005066_SB1'
-11:53:21 DEBUG     invoke() not possible: 
-11:53:21 DEBUG     select() not possible: 
-11:53:21 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
-11:53:21 DEBUG     done with a mouse click
-11:53:23 INFO    Clicking Text 'General'
-11:53:23 DEBUG     invoke() not possible: 
-11:53:23 DEBUG     select() not possible: 
-11:53:23 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
-11:53:23 DEBUG     done with a mouse click
-11:53:24 INFO    Clicking Text 'Components'
-11:53:24 DEBUG     invoke() not possible: 
-11:53:24 DEBUG     select() not possible: 
-11:53:24 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
-11:53:25 DEBUG     done with a mouse click
-11:53:25 INFO    Components opened
-11:53:28 INFO    Waiting for the page to finish loading...
-11:53:29 DEBUG     page has 535 controls
-11:53:34 INFO    Page loaded (535 controls)
-11:53:34 DEBUG   ======================================================================
-11:53:34 DEBUG   TREE: after opening Components
-11:53:35 DEBUG     x= 147 y= 253  'Status Filter'
-11:53:35 DEBUG     x= 147 y= 273  'Search Results'
-11:53:35 DEBUG     x= 165 y= 293  'BAKA_25NOV26_20005066_SB1'
-11:53:35 DEBUG     x= 183 y= 313  'General'
-11:53:35 DEBUG     x= 201 y= 333  'Components'
-11:53:35 DEBUG     x= 219 y= 353  '80006687'
-11:53:35 DEBUG     x= 219 y= 373  'I50110'
-11:53:35 DEBUG     x= 201 y= 393  'Output'
-11:53:37 INFO    Components has 2 item(s) in the tree:
-11:53:37 INFO      1. 80006687
-11:53:37 INFO      2. I50110
-11:53:37 INFO    Writing page dump 'after opening Components' to the log file
-11:53:37 DEBUG   ======================================================================
-11:53:37 DEBUG   PAGE DUMP: after opening Components
-11:53:37 DEBUG     page type: IE mode, 1 page area(s)
-11:53:37 DEBUG     --- area 1: 535 control(s) in total
-11:53:37 DEBUG       type='Pane' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='ToolFrame' class='' pos=(4,114) size=1912x914
-11:53:37 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/toolbar.aspx' tooltip='' auto_id='' class='' pos=(6,116) size=1908x76
-11:53:38 DEBUG       type='Button' name='' tooltip='' auto_id='btnToggle' class='' pos=(6,116) size=12x49
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(24,117) size=48x48
-11:53:38 DEBUG       type='Text' name='\xa0 ' tooltip='' auto_id='' class='' pos=(72,117) size=6x48
-11:53:38 DEBUG       type='Text' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='' class='' pos=(78,126) size=743x39
-11:53:38 DEBUG       type='Text' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='' class='' pos=(78,117) size=743x48
-11:53:38 DEBUG       type='Text' name='Welcome Test Operator for Validation System' tooltip='' auto_id='lblUserName' class='' pos=(1196,132) size=341x18
-11:53:38 DEBUG       type='Text' name='Welcome Test Operator for Validation System' tooltip='' auto_id='' class='' pos=(1196,132) size=341x18
-11:53:38 DEBUG       type='Text' name='2026-12-07' tooltip='' auto_id='' class='' pos=(1698,134) size=66x13
-11:53:38 DEBUG       type='Text' name='2026-12-07' tooltip='' auto_id='' class='' pos=(1698,134) size=66x13
-11:53:38 DEBUG       type='Text' name='Menus' tooltip='' auto_id='lblMenu' class='' pos=(1795,134) size=37x15
-11:53:38 DEBUG       type='Text' name='Menus' tooltip='' auto_id='' class='' pos=(1795,133) size=37x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='imgMenu' class='' pos=(1835,133) size=16x16
-11:53:38 DEBUG       type='Text' name='Help' tooltip='' auto_id='lblHelp' class='' pos=(1877,134) size=25x13
-11:53:38 DEBUG       type='Text' name='Help' tooltip='' auto_id='' class='' pos=(1877,134) size=25x13
-11:53:38 DEBUG       type='Button' name='Portal' tooltip='Portal' auto_id='btnApplication' class='' pos=(6,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Documents' tooltip='DCA (Document Control and Archiving)' auto_id='btnApplication' class='' pos=(245,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Equipment' tooltip='ET (Equipment Tracking)' auto_id='btnApplication' class='' pos=(483,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Materials' tooltip='MM (Material Management)' auto_id='btnApplication' class='' pos=(722,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Orders' tooltip='OM (Order Management)' auto_id='btnApplication' class='' pos=(960,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Workflows' tooltip='WF (Workflows)' auto_id='btnApplication' class='' pos=(1199,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Quality Review' tooltip='QR (Quality Review)' auto_id='btnApplication' class='' pos=(1437,165) size=239x27
-11:53:38 DEBUG       type='Button' name='Reports' tooltip='Reports' auto_id='btnApplication' class='' pos=(1676,165) size=239x27
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/default.aspx' tooltip='' auto_id='' class='' pos=(6,192) size=1908x834
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Top.aspx' tooltip='' auto_id='' class='' pos=(6,192) size=1908x30
-11:53:38 DEBUG       type='Text' name='Find:' tooltip='' auto_id='' class='' pos=(7,203) size=24x16
-11:53:38 DEBUG       type='Text' name='Find:' tooltip='' auto_id='' class='' pos=(7,190) size=24x29
-11:53:38 DEBUG       type='Edit' name='' tooltip='' auto_id='txtFind' class='' pos=(31,198) size=150x18
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(220,201) size=16x16
-11:53:38 DEBUG       type='Text' name='Actions' tooltip='' auto_id='' class='' pos=(239,201) size=35x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(276,206) size=7x7
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(291,201) size=16x16
-11:53:38 DEBUG       type='Text' name='Searches' tooltip='' auto_id='' class='' pos=(310,201) size=44x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(356,206) size=7x7
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(371,201) size=16x16
-11:53:38 DEBUG       type='Text' name='View' tooltip='' auto_id='' class='' pos=(390,201) size=22x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(414,206) size=7x7
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(429,201) size=16x16
-11:53:38 DEBUG       type='Text' name='Min/Maximize' tooltip='' auto_id='' class='' pos=(448,201) size=63x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(527,201) size=16x16
-11:53:38 DEBUG       type='Text' name='Legend' tooltip='' auto_id='' class='' pos=(546,201) size=35x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(597,201) size=16x16
-11:53:38 DEBUG       type='Text' name='\xa0' tooltip='' auto_id='' class='' pos=(616,201) size=3x16
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Left.aspx' tooltip='' auto_id='' class='' pos=(6,222) size=100x804
-11:53:38 DEBUG       type='Table' name='Orders By Status' tooltip='Orders By Status' auto_id='OrdersByStatus' class='' pos=(17,228) size=78x71
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(40,234) size=32x32
-11:53:38 DEBUG       type='Text' name='Orders By Status' tooltip='' auto_id='' class='' pos=(32,266) size=51x26
-11:53:38 DEBUG       type='Text' name='Orders By Status' tooltip='' auto_id='' class='' pos=(32,266) size=51x26
-11:53:38 DEBUG       type='Table' name='Campaigns by Campaign Number' tooltip='Campaigns by Campaign Number' auto_id='txt05666587367802003' class='' pos=(17,301) size=78x76
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(44,307) size=24x24
-11:53:38 DEBUG       type='Text' name='Campaigns by Campaign Number' tooltip='' auto_id='' class='' pos=(23,331) size=70x39
-11:53:38 DEBUG       type='Text' name='Campaigns by Campaign Number' tooltip='' auto_id='' class='' pos=(23,331) size=70x39
-11:53:38 DEBUG       type='Table' name='Components by Type & Code' tooltip='Components by Type & Code' auto_id='txt06603807601631403' class='' pos=(17,379) size=78x63
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(44,385) size=24x24
-11:53:38 DEBUG       type='Text' name='Components by Type & Code' tooltip='' auto_id='' class='' pos=(19,409) size=78x26
-11:53:38 DEBUG       type='Text' name='Components by Type & Code' tooltip='' auto_id='' class='' pos=(19,409) size=78x26
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_LeftCenter.aspx' tooltip='' auto_id='' class='' pos=(106,222) size=382x804
-11:53:38 DEBUG       type='Text' name='Filter:' tooltip='' auto_id='' class='' pos=(110,230) size=28x13
-11:53:38 DEBUG       type='Text' name='Filter:' tooltip='' auto_id='' class='' pos=(110,230) size=28x13
-11:53:38 DEBUG       type='Edit' name='' tooltip='' auto_id='txtTreeNodeFilter' class='' pos=(148,227) size=336x18
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/main/tree.aspx' tooltip='' auto_id='' class='' pos=(107,249) size=380x776
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(114,255) size=7x12
-11:53:38 DEBUG       type='Text' name='Status Filter' tooltip='' auto_id='' class='' pos=(147,253) size=58x13
-11:53:38 DEBUG       type='Text' name='-' tooltip='' auto_id='' class='' pos=(115,271) size=6x19
-11:53:38 DEBUG       type='Text' name='Search Results' tooltip='' auto_id='' class='' pos=(147,273) size=71x13
-11:53:38 DEBUG       type='Text' name='-' tooltip='' auto_id='' class='' pos=(133,291) size=6x19
-11:53:38 DEBUG       type='Text' name='BAKA_25NOV26_20005066_SB1' tooltip='' auto_id='' class='' pos=(165,293) size=155x13
-11:53:38 DEBUG       type='Text' name='-' tooltip='' auto_id='' class='' pos=(151,311) size=6x19
-11:53:38 DEBUG       type='Text' name='General' tooltip='' auto_id='' class='' pos=(183,313) size=37x13
-11:53:38 DEBUG       type='Text' name='-' tooltip='' auto_id='' class='' pos=(169,331) size=6x19
-11:53:38 DEBUG       type='Text' name='Components' tooltip='' auto_id='' class='' pos=(201,333) size=60x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(186,355) size=7x12
-11:53:38 DEBUG       type='Text' name='80006687' tooltip='' auto_id='' class='' pos=(219,353) size=48x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(186,375) size=7x12
-11:53:38 DEBUG       type='Text' name='I50110' tooltip='' auto_id='' class='' pos=(219,373) size=34x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(168,395) size=7x12
-11:53:38 DEBUG       type='Text' name='Output' tooltip='' auto_id='' class='' pos=(201,393) size=34x13
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Center.aspx' tooltip='' auto_id='' class='' pos=(488,222) size=1172x804
-11:53:38 DEBUG       type='Button' name='View results in details mode' tooltip='View results in details mode' auto_id='cmdDetails' class='' pos=(496,226) size=20x24
-11:53:38 DEBUG       type='Button' name='View results in icons mode.' tooltip='View results in icons mode.' auto_id='cmdIcons' class='' pos=(522,226) size=20x24
-11:53:38 DEBUG       type='Button' name='Up' tooltip='Up' auto_id='cmdUp' class='' pos=(548,226) size=20x24
-11:53:38 DEBUG       type='Button' name='Print' tooltip='Print' auto_id='btnPrintPreview' class='' pos=(1629,226) size=24x24
-11:53:38 DEBUG       type='HeaderItem' name='Material Code' tooltip='' auto_id='' class='' pos=(490,252) size=91x25
-11:53:38 DEBUG       type='Text' name='Material Code' tooltip='' auto_id='' class='' pos=(494,258) size=78x13
-11:53:38 DEBUG       type='HeaderItem' name='Description' tooltip='' auto_id='' class='' pos=(581,252) size=209x25
-11:53:38 DEBUG       type='Text' name='Description' tooltip='' auto_id='' class='' pos=(585,258) size=64x13
-11:53:38 DEBUG       type='HeaderItem' name='Status' tooltip='' auto_id='' class='' pos=(790,252) size=103x25
-11:53:38 DEBUG       type='Text' name='Status' tooltip='' auto_id='' class='' pos=(794,258) size=37x13
-11:53:38 DEBUG       type='HeaderItem' name='Quantity' tooltip='' auto_id='' class='' pos=(893,252) size=62x25
-11:53:38 DEBUG       type='Text' name='Quantity' tooltip='' auto_id='' class='' pos=(897,258) size=49x13
-11:53:38 DEBUG       type='HeaderItem' name='UOM' tooltip='' auto_id='' class='' pos=(955,252) size=40x25
-11:53:38 DEBUG       type='Text' name='UOM' tooltip='' auto_id='' class='' pos=(959,258) size=26x13
-11:53:38 DEBUG       type='HeaderItem' name='Start Date' tooltip='' auto_id='' class='' pos=(995,252) size=112x25
-11:53:38 DEBUG       type='Text' name='Start Date' tooltip='' auto_id='' class='' pos=(999,258) size=59x13
-11:53:38 DEBUG       type='HeaderItem' name='End Date' tooltip='' auto_id='' class='' pos=(1107,252) size=112x25
-11:53:38 DEBUG       type='Text' name='End Date' tooltip='' auto_id='' class='' pos=(1111,258) size=50x13
-11:53:38 DEBUG       type='HeaderItem' name='Standard Weigh Time' tooltip='' auto_id='' class='' pos=(1219,252) size=134x25
-11:53:38 DEBUG       type='Text' name='Standard Weigh Time' tooltip='' auto_id='' class='' pos=(1223,258) size=121x13
-11:53:38 DEBUG       type='HeaderItem' name='Allows Material Substitution' tooltip='' auto_id='' class='' pos=(1353,252) size=171x25
-11:53:38 DEBUG       type='Text' name='Allows Material Substitution' tooltip='' auto_id='' class='' pos=(1357,258) size=158x13
-11:53:38 DEBUG       type='HeaderItem' name='Type' tooltip='' auto_id='' class='' pos=(1524,252) size=102x25
-11:53:38 DEBUG       type='Text' name='Type' tooltip='' auto_id='' class='' pos=(1528,258) size=28x13
-11:53:38 DEBUG       type='HeaderItem' name='Dispense Complete' tooltip='' auto_id='' class='' pos=(1626,252) size=121x25
-11:53:38 DEBUG       type='Text' name='Dispense Complete' tooltip='' auto_id='' class='' pos=(1630,258) size=108x13
-11:53:38 DEBUG       type='HeaderItem' name='Charge Complete' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Charge Complete' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Container Type' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Container Type' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Container Size' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Container Size' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Container Quantity' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Container Quantity' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='UOM' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='UOM' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Weigh Precision' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Weigh Precision' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Count By Weight' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Count By Weight' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Weigh By Volume' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Weigh By Volume' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Under Dispensing Tolerance %' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Under Dispensing Tolerance %' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Over Dispensing Tolerance %' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Over Dispensing Tolerance %' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Area Dispense' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Area Dispense' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Allow Potency Adjustment' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Allow Potency Adjustment' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Adjust Excipient' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Adjust Excipient' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Minimum Number Of Pieces' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Minimum Number Of Pieces' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Charge Sequence' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Charge Sequence' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Weighing Sequence' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Weighing Sequence' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Operator' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Operator' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Module' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Module' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name='Weigh Notes' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Weigh Notes' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='80006687 ' tooltip='' auto_id='' class='' pos=(490,277) size=91x21
-11:53:38 DEBUG       type='Text' name='80006687 ' tooltip='' auto_id='' class='' pos=(493,281) size=51x13
-11:53:38 DEBUG       type='DataItem' name='Polysorbate 80, Excipient, Comp ' tooltip='' auto_id='' class='' pos=(581,277) size=209x21
-11:53:38 DEBUG       type='Text' name='Polysorbate 80, Excipient, Comp ' tooltip='' auto_id='' class='' pos=(584,281) size=159x13
-11:53:38 DEBUG       type='DataItem' name='Dispensing ' tooltip='' auto_id='' class='' pos=(790,277) size=103x21
-11:53:38 DEBUG       type='Text' name='Dispensing ' tooltip='' auto_id='' class='' pos=(793,281) size=54x13
-11:53:38 DEBUG       type='DataItem' name='500.000 ' tooltip='' auto_id='' class='' pos=(893,277) size=62x21
-11:53:38 DEBUG       type='Text' name='500.000 ' tooltip='' auto_id='' class='' pos=(896,281) size=43x13
-11:53:38 DEBUG       type='DataItem' name='Grams ' tooltip='' auto_id='' class='' pos=(955,277) size=40x21
-11:53:38 DEBUG       type='Text' name='Grams ' tooltip='' auto_id='' class='' pos=(958,281) size=33x13
-11:53:38 DEBUG       type='DataItem' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(995,277) size=112x21
-11:53:38 DEBUG       type='Text' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(998,281) size=109x13
-11:53:38 DEBUG       type='DataItem' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(1107,277) size=112x21
-11:53:38 DEBUG       type='Text' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(1110,281) size=109x13
-11:53:38 DEBUG       type='DataItem' name='30.000000 ' tooltip='' auto_id='' class='' pos=(1219,277) size=134x21
-11:53:38 DEBUG       type='Text' name='30.000000 ' tooltip='' auto_id='' class='' pos=(1222,281) size=55x13
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(1353,277) size=171x21
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(1356,281) size=13x13
-11:53:38 DEBUG       type='DataItem' name='Excipient Ingredient' tooltip='' auto_id='' class='' pos=(1524,277) size=102x21
-11:53:38 DEBUG       type='Text' name='Excipient Ingredient' tooltip='' auto_id='' class='' pos=(1527,281) size=96x13
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(1626,277) size=121x21
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(1629,281) size=13x13
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='0.000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='0.000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='Grams ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Grams ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='0 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='0 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1.0000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1.0000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='I50110 ' tooltip='' auto_id='' class='' pos=(490,298) size=91x21
-11:53:38 DEBUG       type='Text' name='I50110 ' tooltip='' auto_id='' class='' pos=(493,302) size=37x13
-11:53:38 DEBUG       type='DataItem' name='FILTER, OPTICAP XL10 0.22, 3/4IN TC/TC ' tooltip='' auto_id='' class='' pos=(581,298) size=209x21
-11:53:38 DEBUG       type='Text' name='FILTER, OPTICAP XL10 0.22, 3/4IN TC/TC ' tooltip='' auto_id='' class='' pos=(584,302) size=206x13
-11:53:38 DEBUG       type='DataItem' name='Component Created ' tooltip='' auto_id='' class='' pos=(790,298) size=103x21
-11:53:38 DEBUG       type='Text' name='Component Created ' tooltip='' auto_id='' class='' pos=(793,302) size=100x13
-11:53:38 DEBUG       type='DataItem' name='1.000 ' tooltip='' auto_id='' class='' pos=(893,298) size=62x21
-11:53:38 DEBUG       type='Text' name='1.000 ' tooltip='' auto_id='' class='' pos=(896,302) size=31x13
-11:53:38 DEBUG       type='DataItem' name='Eaches ' tooltip='' auto_id='' class='' pos=(955,298) size=40x21
-11:53:38 DEBUG       type='Text' name='Eaches ' tooltip='' auto_id='' class='' pos=(958,302) size=37x13
-11:53:38 DEBUG       type='DataItem' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(995,298) size=112x21
-11:53:38 DEBUG       type='Text' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(998,302) size=109x13
-11:53:38 DEBUG       type='DataItem' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(1107,298) size=112x21
-11:53:38 DEBUG       type='Text' name='2026-12-02T00:00:00 ' tooltip='' auto_id='' class='' pos=(1110,302) size=109x13
-11:53:38 DEBUG       type='DataItem' name='30.000000 ' tooltip='' auto_id='' class='' pos=(1219,298) size=134x21
-11:53:38 DEBUG       type='Text' name='30.000000 ' tooltip='' auto_id='' class='' pos=(1222,302) size=55x13
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(1353,298) size=171x21
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(1356,302) size=13x13
-11:53:38 DEBUG       type='DataItem' name='Excipient Ingredient' tooltip='' auto_id='' class='' pos=(1524,298) size=102x21
-11:53:38 DEBUG       type='Text' name='Excipient Ingredient' tooltip='' auto_id='' class='' pos=(1527,302) size=96x13
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(1626,298) size=121x21
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(1629,302) size=13x13
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='0.000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='0.000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='Eaches ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Eaches ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='False ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='.00000000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='No' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='0 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='0 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='1 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='1 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='DataItem' name='2.0000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='2.0000 ' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='HeaderItem' name=' ' tooltip='' auto_id='' class='' pos=(489,1002) size=11x22
-11:53:38 DEBUG       type='Text' name='\xa0' tooltip='' auto_id='' class='' pos=(492,1008) size=3x13
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(506,1005) size=16x16
-11:53:38 DEBUG       type='Text' name='Grid' tooltip='' auto_id='' class='' pos=(525,1005) size=19x13
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Top.aspx' tooltip='' auto_id='' class='' pos=(1660,222) size=254x268
-11:53:38 DEBUG       type='DataItem' name='Getting Started' tooltip='' auto_id='' class='' pos=(1662,224) size=250x22
-11:53:38 DEBUG       type='Text' name='Getting Started' tooltip='' auto_id='' class='' pos=(1667,229) size=88x13
-11:53:38 DEBUG       type='DataItem' name='Recent' tooltip='' auto_id='' class='' pos=(1662,246) size=250x25
-11:53:38 DEBUG       type='Text' name='Recent' tooltip='' auto_id='' class='' pos=(1667,251) size=46x16
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/main/recentstree.aspx' tooltip='' auto_id='' class='' pos=(1662,276) size=250x212
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,282) size=7x12
-11:53:38 DEBUG       type='Text' name='FTDVCR01' tooltip='' auto_id='' class='' pos=(1697,280) size=51x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,302) size=7x12
-11:53:38 DEBUG       type='Text' name='TRGMBR202' tooltip='' auto_id='' class='' pos=(1697,300) size=59x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,322) size=7x12
-11:53:38 DEBUG       type='Text' name='TRGMCC501' tooltip='' auto_id='' class='' pos=(1697,320) size=60x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,342) size=7x12
-11:53:38 DEBUG       type='Text' name='BAKA_14AUG26_20001803_SB1' tooltip='' auto_id='' class='' pos=(1697,340) size=155x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,362) size=7x12
-11:53:38 DEBUG       type='Text' name='1016994' tooltip='' auto_id='' class='' pos=(1697,360) size=42x13
-11:53:38 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,382) size=7x12
-11:53:38 DEBUG       type='Text' name='BAKA_25NOV26_20005066_SB1' tooltip='' auto_id='' class='' pos=(1697,380) size=155x13
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Center.aspx' tooltip='' auto_id='' class='' pos=(1660,490) size=254x268
-11:53:38 DEBUG       type='Text' name='Actions \xa0-\xa0 ' tooltip='' auto_id='' class='' pos=(1667,497) size=71x16
-11:53:38 DEBUG       type='Text' name='Edit ' tooltip='' auto_id='Edit' class='' pos=(1738,499) size=24x14
-11:53:38 DEBUG       type='Text' name='Edit ' tooltip='' auto_id='' class='' pos=(1738,497) size=24x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,520) size=16x16
-11:53:38 DEBUG       type='Text' name='New Order' tooltip='' auto_id='lblmnuNewOrder' class='' pos=(1684,522) size=52x14
-11:53:38 DEBUG       type='Text' name='New Order' tooltip='' auto_id='' class='' pos=(1684,520) size=52x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,540) size=16x16
-11:53:38 DEBUG       type='Text' name='Create Campaign' tooltip='' auto_id='lblmnuCreateNew' class='' pos=(1684,542) size=83x14
-11:53:38 DEBUG       type='Text' name='Create Campaign' tooltip='' auto_id='' class='' pos=(1684,540) size=83x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,560) size=16x16
-11:53:38 DEBUG       type='Text' name='Scan Item' tooltip='' auto_id='lblmnuScanItem' class='' pos=(1684,562) size=48x14
-11:53:38 DEBUG       type='Text' name='Scan Item' tooltip='' auto_id='' class='' pos=(1684,560) size=48x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,580) size=16x16
-11:53:38 DEBUG       type='Text' name='Pallets' tooltip='' auto_id='lblmnuCreatePallets' class='' pos=(1684,582) size=31x14
-11:53:38 DEBUG       type='Text' name='Pallets' tooltip='' auto_id='' class='' pos=(1684,580) size=31x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,600) size=16x16
-11:53:38 DEBUG       type='Text' name='Dispensing' tooltip='' auto_id='lblmnuDispensing' class='' pos=(1684,602) size=51x14
-11:53:38 DEBUG       type='Text' name='Dispensing' tooltip='' auto_id='' class='' pos=(1684,600) size=51x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,620) size=16x16
-11:53:38 DEBUG       type='Text' name='Trusted Dispensing' tooltip='' auto_id='lblmnuTrustedDispensing' class='' pos=(1684,622) size=91x14
-11:53:38 DEBUG       type='Text' name='Trusted Dispensing' tooltip='' auto_id='' class='' pos=(1684,620) size=91x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,640) size=16x16
-11:53:38 DEBUG       type='Text' name='Allocate' tooltip='' auto_id='lblmnuAllocate' class='' pos=(1684,642) size=38x14
-11:53:38 DEBUG       type='Text' name='Allocate' tooltip='' auto_id='' class='' pos=(1684,640) size=38x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,660) size=16x16
-11:53:38 DEBUG       type='Text' name='Lot Genealogy' tooltip='' auto_id='lblmnuLotGenealogy' class='' pos=(1684,662) size=69x14
-11:53:38 DEBUG       type='Text' name='Lot Genealogy' tooltip='' auto_id='' class='' pos=(1684,660) size=69x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,680) size=16x16
-11:53:38 DEBUG       type='Text' name='EWI' tooltip='' auto_id='lblmnuEWI' class='' pos=(1684,682) size=20x14
-11:53:38 DEBUG       type='Text' name='EWI' tooltip='' auto_id='' class='' pos=(1684,680) size=20x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,700) size=16x16
-11:53:38 DEBUG       type='Text' name='Location Lookup' tooltip='' auto_id='lblmnuLocationLookup' class='' pos=(1684,702) size=77x14
-11:53:38 DEBUG       type='Text' name='Location Lookup' tooltip='' auto_id='' class='' pos=(1684,700) size=77x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,720) size=16x16
-11:53:38 DEBUG       type='Text' name='Verify Output' tooltip='' auto_id='lblmnuOutputCheckWeigh' class='' pos=(1684,722) size=65x14
-11:53:38 DEBUG       type='Text' name='Verify Output' tooltip='' auto_id='' class='' pos=(1684,720) size=65x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,740) size=16x16
-11:53:38 DEBUG       type='Text' name='Lot Consumption' tooltip='' auto_id='lblmnuOutputLotConsumption' class='' pos=(1684,742) size=80x14
-11:53:38 DEBUG       type='Text' name='Lot Consumption' tooltip='' auto_id='' class='' pos=(1684,740) size=80x16
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Manufacturing Review Cache' tooltip='' auto_id='lblmnuManufacturingReviewCache' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Manufacturing Review Cache' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Campaign Dispensing Scheduler' tooltip='' auto_id='lblmnuCampaignDispensingScheduler' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Campaign Dispensing Scheduler' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Campaign Dispensing' tooltip='' auto_id='lblmnuCampaignDispensing' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Campaign Dispensing' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Dispensing Order Summary' tooltip='' auto_id='lblmnuDispensingOrderSummary' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Dispensing Order Summary' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Module Summary' tooltip='' auto_id='lblmnuModuleSummary' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Text' name='Module Summary' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Bottom.aspx' tooltip='' auto_id='' class='' pos=(1660,758) size=254x268
-11:53:38 DEBUG       type='DataItem' name='Reminders' tooltip='' auto_id='' class='' pos=(1662,760) size=250x25
-11:53:38 DEBUG       type='Text' name='Reminders' tooltip='' auto_id='' class='' pos=(1667,765) size=68x16
-11:53:38 DEBUG       type='Button' name='Add a Reminder' tooltip='Add a Reminder' auto_id='btnAddReminder' class='' pos=(1662,785) size=24x24
-11:53:38 DEBUG       type='Button' name='Refresh Reminder View' tooltip='Refresh Reminder View' auto_id='btnRefreshReminders' class='' pos=(1686,785) size=24x24
-11:53:38 DEBUG       type='Image' name='Test' tooltip='Test' auto_id='' class='' pos=(1662,819) size=16x16
-11:53:38 DEBUG       type='DataItem' name='Test' tooltip='Test' auto_id='' class='' pos=(1678,819) size=204x16
-11:53:38 DEBUG       type='Text' name='Test' tooltip='Test' auto_id='' class='' pos=(1685,821) size=21x13
-11:53:38 DEBUG       type='Image' name='Delete this Reminder' tooltip='Delete this Reminder' auto_id='' class='' pos=(1882,819) size=16x16
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:38 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
-11:53:39 INFO    Done.
+12:43:25 INFO    Log file: C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
+12:43:25 DEBUG   Python 3.11.4, pywinauto backend uia
+12:43:25 INFO    Monitor 1: main, usable area (0, 0, 1920, 1032)
+12:43:25 INFO    Monitor 2: secondary, usable area (1920, 0, 3840, 1032)
+12:43:25 INFO    Console moved to the secondary monitor at (1920, 0)
+12:43:38 INFO    Order number: BAKA_25NOV26_20005066_SB2
+12:43:38 DEBUG   Username length 2, password length 3 (values not logged)
+12:43:38 INFO    Ignoring 14 window(s) that were already open
+12:43:38 INFO    Starting Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+12:43:38 DEBUG   Command: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --new-window <URL hidden>
+12:43:39 INFO    Edge window moved to the main monitor: handle=1641540 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
+12:43:39 INFO    Waiting up to 60 s for the login popup...
+12:43:39 INFO    New window: handle=1641540 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
+12:43:39 INFO      contains 2 text field(s)
+12:43:39 DEBUG       type='Edit' name='Address and search bar' class='OmniboxViewViews' auto_id='view_1017' password=False
+12:43:39 DEBUG       type='Edit' name='' class='Textfield' auto_id='' password=False
+12:43:39 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=265744 class='PaintPriority' title='' pid=25104 program='iexplore.exe'
+12:43:45 INFO    New window: handle=2821242 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=25104 program='iexplore.exe'
+12:43:45 INFO      contains 0 text field(s)
+12:43:47 INFO    New window: handle=2821242 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=25104 program='iexplore.exe'
+12:43:47 INFO      contains 3 text field(s)
+12:43:47 DEBUG       type='Edit' name='' class='' auto_id='txtMessage' password=False
+12:43:47 DEBUG       type='Edit' name='Logon ID:' class='' auto_id='txtLogin' password=False
+12:43:47 DEBUG       type='Edit' name='Password:' class='' auto_id='txtPassword' password=True
+12:43:47 INFO    Login fields found after 7.6 s (7 checks)
+12:43:47 INFO    Using window: handle=2821242 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=25104 program='iexplore.exe'
+12:43:47 INFO    Filling username field (2 characters)
+12:43:47 DEBUG     username set via UI Automation (no typing)
+12:43:47 INFO    Filling password field (3 characters)
+12:43:47 DEBUG     password set via UI Automation (no typing)
+12:43:47 DEBUG   Buttons in login window: ['Open', 'Change Password', 'Comments', 'OK', 'Cancel', 'Close']
+12:43:47 INFO    Pressing button 'OK'
+12:43:47 INFO    Login submitted.
+12:43:47 INFO    Looking for the 'orders' tab...
+12:43:57 INFO    Clicking Button 'Orders'
+12:43:57 DEBUG     done with invoke()
+12:43:57 INFO    Waiting for the page to finish loading...
+12:43:58 DEBUG     page has 53 controls
+12:44:00 DEBUG     page has 162 controls
+12:44:01 DEBUG     page has 170 controls
+12:44:03 DEBUG     page has 331 controls
+12:44:08 INFO    Page loaded (331 controls)
+12:44:08 INFO    Writing page dump 'Orders page loaded' to the log file
+12:44:08 DEBUG   ======================================================================
+12:44:08 DEBUG   PAGE DUMP: Orders page loaded
+12:44:08 DEBUG     page type: IE mode, 1 page area(s)
+12:44:09 DEBUG     --- area 1: 331 control(s) in total
+12:44:09 DEBUG       type='Pane' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='ToolFrame' class='' pos=(4,114) size=1912x914
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/toolbar.aspx' tooltip='' auto_id='' class='' pos=(6,116) size=1908x76
+12:44:09 DEBUG       type='Button' name='' tooltip='' auto_id='btnToggle' class='' pos=(6,116) size=12x49
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(24,117) size=48x48
+12:44:09 DEBUG       type='Text' name='\xa0 ' tooltip='' auto_id='' class='' pos=(72,117) size=6x48
+12:44:09 DEBUG       type='Text' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='' class='' pos=(78,126) size=743x39
+12:44:09 DEBUG       type='Text' name='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570' tooltip='' auto_id='' class='' pos=(78,117) size=743x48
+12:44:09 DEBUG       type='Text' name='Welcome Test Operator for Validation System' tooltip='' auto_id='lblUserName' class='' pos=(1196,132) size=341x18
+12:44:09 DEBUG       type='Text' name='Welcome Test Operator for Validation System' tooltip='' auto_id='' class='' pos=(1196,132) size=341x18
+12:44:09 DEBUG       type='Text' name='2026-12-07' tooltip='' auto_id='' class='' pos=(1698,134) size=66x13
+12:44:09 DEBUG       type='Text' name='2026-12-07' tooltip='' auto_id='' class='' pos=(1698,134) size=66x13
+12:44:09 DEBUG       type='Text' name='Menus' tooltip='' auto_id='lblMenu' class='' pos=(1795,134) size=37x15
+12:44:09 DEBUG       type='Text' name='Menus' tooltip='' auto_id='' class='' pos=(1795,133) size=37x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='imgMenu' class='' pos=(1835,133) size=16x16
+12:44:09 DEBUG       type='Text' name='Help' tooltip='' auto_id='lblHelp' class='' pos=(1877,134) size=25x13
+12:44:09 DEBUG       type='Text' name='Help' tooltip='' auto_id='' class='' pos=(1877,134) size=25x13
+12:44:09 DEBUG       type='Button' name='Portal' tooltip='Portal' auto_id='btnApplication' class='' pos=(6,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Documents' tooltip='DCA (Document Control and Archiving)' auto_id='btnApplication' class='' pos=(245,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Equipment' tooltip='ET (Equipment Tracking)' auto_id='btnApplication' class='' pos=(483,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Materials' tooltip='MM (Material Management)' auto_id='btnApplication' class='' pos=(722,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Orders' tooltip='OM (Order Management)' auto_id='btnApplication' class='' pos=(960,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Workflows' tooltip='WF (Workflows)' auto_id='btnApplication' class='' pos=(1199,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Quality Review' tooltip='QR (Quality Review)' auto_id='btnApplication' class='' pos=(1437,165) size=239x27
+12:44:09 DEBUG       type='Button' name='Reports' tooltip='Reports' auto_id='btnApplication' class='' pos=(1676,165) size=239x27
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/default.aspx' tooltip='' auto_id='' class='' pos=(6,192) size=1908x834
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Top.aspx' tooltip='' auto_id='' class='' pos=(6,192) size=1908x30
+12:44:09 DEBUG       type='Text' name='Find:' tooltip='' auto_id='' class='' pos=(7,203) size=24x16
+12:44:09 DEBUG       type='Text' name='Find:' tooltip='' auto_id='' class='' pos=(7,190) size=24x29
+12:44:09 DEBUG       type='Edit' name='' tooltip='' auto_id='txtFind' class='' pos=(31,198) size=150x18
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(220,201) size=16x16
+12:44:09 DEBUG       type='Text' name='Actions' tooltip='' auto_id='' class='' pos=(239,201) size=35x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(276,206) size=7x7
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(291,201) size=16x16
+12:44:09 DEBUG       type='Text' name='Searches' tooltip='' auto_id='' class='' pos=(310,201) size=44x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(356,206) size=7x7
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(371,201) size=16x16
+12:44:09 DEBUG       type='Text' name='View' tooltip='' auto_id='' class='' pos=(390,201) size=22x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(414,206) size=7x7
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(429,201) size=16x16
+12:44:09 DEBUG       type='Text' name='Min/Maximize' tooltip='' auto_id='' class='' pos=(448,201) size=63x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(527,201) size=16x16
+12:44:09 DEBUG       type='Text' name='Legend' tooltip='' auto_id='' class='' pos=(546,201) size=35x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(597,201) size=16x16
+12:44:09 DEBUG       type='Text' name='\xa0' tooltip='' auto_id='' class='' pos=(616,201) size=3x16
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Left.aspx' tooltip='' auto_id='' class='' pos=(6,222) size=100x804
+12:44:09 DEBUG       type='Table' name='Orders By Status' tooltip='Orders By Status' auto_id='OrdersByStatus' class='' pos=(17,228) size=78x71
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(40,234) size=32x32
+12:44:09 DEBUG       type='Text' name='Orders By Status' tooltip='' auto_id='' class='' pos=(32,266) size=51x26
+12:44:09 DEBUG       type='Text' name='Orders By Status' tooltip='' auto_id='' class='' pos=(32,266) size=51x26
+12:44:09 DEBUG       type='Table' name='Campaigns by Campaign Number' tooltip='Campaigns by Campaign Number' auto_id='txt05666587367802003' class='' pos=(17,301) size=78x76
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(44,307) size=24x24
+12:44:09 DEBUG       type='Text' name='Campaigns by Campaign Number' tooltip='' auto_id='' class='' pos=(23,331) size=70x39
+12:44:09 DEBUG       type='Text' name='Campaigns by Campaign Number' tooltip='' auto_id='' class='' pos=(23,331) size=70x39
+12:44:09 DEBUG       type='Table' name='Components by Type & Code' tooltip='Components by Type & Code' auto_id='txt06603807601631403' class='' pos=(17,379) size=78x63
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(44,385) size=24x24
+12:44:09 DEBUG       type='Text' name='Components by Type & Code' tooltip='' auto_id='' class='' pos=(19,409) size=78x26
+12:44:09 DEBUG       type='Text' name='Components by Type & Code' tooltip='' auto_id='' class='' pos=(19,409) size=78x26
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_LeftCenter.aspx' tooltip='' auto_id='' class='' pos=(106,222) size=382x804
+12:44:09 DEBUG       type='Text' name='Filter:' tooltip='' auto_id='' class='' pos=(110,230) size=28x13
+12:44:09 DEBUG       type='Text' name='Filter:' tooltip='' auto_id='' class='' pos=(110,230) size=28x13
+12:44:09 DEBUG       type='Edit' name='' tooltip='' auto_id='txtTreeNodeFilter' class='' pos=(148,227) size=336x18
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/main/tree.aspx' tooltip='' auto_id='' class='' pos=(107,249) size=380x776
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(114,255) size=7x12
+12:44:09 DEBUG       type='Text' name='Status Filter' tooltip='' auto_id='' class='' pos=(147,253) size=58x13
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Center.aspx' tooltip='' auto_id='' class='' pos=(488,222) size=1172x804
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Top.aspx' tooltip='' auto_id='' class='' pos=(1660,222) size=254x268
+12:44:09 DEBUG       type='DataItem' name='Getting Started' tooltip='' auto_id='' class='' pos=(1662,224) size=250x22
+12:44:09 DEBUG       type='Text' name='Getting Started' tooltip='' auto_id='' class='' pos=(1667,229) size=88x13
+12:44:09 DEBUG       type='DataItem' name='Recent' tooltip='' auto_id='' class='' pos=(1662,246) size=250x25
+12:44:09 DEBUG       type='Text' name='Recent' tooltip='' auto_id='' class='' pos=(1667,251) size=46x16
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/main/recentstree.aspx' tooltip='' auto_id='' class='' pos=(1662,276) size=250x212
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,282) size=7x12
+12:44:09 DEBUG       type='Text' name='TRGMBR202' tooltip='' auto_id='' class='' pos=(1697,280) size=59x13
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,302) size=7x12
+12:44:09 DEBUG       type='Text' name='TRGMCC501' tooltip='' auto_id='' class='' pos=(1697,300) size=60x13
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,322) size=7x12
+12:44:09 DEBUG       type='Text' name='BAKA_14AUG26_20001803_SB1' tooltip='' auto_id='' class='' pos=(1697,320) size=155x13
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,342) size=7x12
+12:44:09 DEBUG       type='Text' name='1016994' tooltip='' auto_id='' class='' pos=(1697,340) size=42x13
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,362) size=7x12
+12:44:09 DEBUG       type='Text' name='BAKA_25NOV26_20005066_SB1' tooltip='' auto_id='' class='' pos=(1697,360) size=155x13
+12:44:09 DEBUG       type='Text' name='+' tooltip='' auto_id='' class='' pos=(1664,382) size=7x12
+12:44:09 DEBUG       type='Text' name='BAKA_25NOV26_20005066_SB2' tooltip='' auto_id='' class='' pos=(1697,380) size=155x13
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Center.aspx' tooltip='' auto_id='' class='' pos=(1660,490) size=254x268
+12:44:09 DEBUG       type='Text' name='Actions \xa0-\xa0 ' tooltip='' auto_id='' class='' pos=(1667,497) size=71x16
+12:44:09 DEBUG       type='Text' name='Edit ' tooltip='' auto_id='Edit' class='' pos=(1738,499) size=24x14
+12:44:09 DEBUG       type='Text' name='Edit ' tooltip='' auto_id='' class='' pos=(1738,497) size=24x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,520) size=16x16
+12:44:09 DEBUG       type='Text' name='New Order' tooltip='' auto_id='lblmnuNewOrder' class='' pos=(1684,522) size=52x14
+12:44:09 DEBUG       type='Text' name='New Order' tooltip='' auto_id='' class='' pos=(1684,520) size=52x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,540) size=16x16
+12:44:09 DEBUG       type='Text' name='Create Campaign' tooltip='' auto_id='lblmnuCreateNew' class='' pos=(1684,542) size=83x14
+12:44:09 DEBUG       type='Text' name='Create Campaign' tooltip='' auto_id='' class='' pos=(1684,540) size=83x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,560) size=16x16
+12:44:09 DEBUG       type='Text' name='Scan Item' tooltip='' auto_id='lblmnuScanItem' class='' pos=(1684,562) size=48x14
+12:44:09 DEBUG       type='Text' name='Scan Item' tooltip='' auto_id='' class='' pos=(1684,560) size=48x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,580) size=16x16
+12:44:09 DEBUG       type='Text' name='Pallets' tooltip='' auto_id='lblmnuCreatePallets' class='' pos=(1684,582) size=31x14
+12:44:09 DEBUG       type='Text' name='Pallets' tooltip='' auto_id='' class='' pos=(1684,580) size=31x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,600) size=16x16
+12:44:09 DEBUG       type='Text' name='Dispensing' tooltip='' auto_id='lblmnuDispensing' class='' pos=(1684,602) size=51x14
+12:44:09 DEBUG       type='Text' name='Dispensing' tooltip='' auto_id='' class='' pos=(1684,600) size=51x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,620) size=16x16
+12:44:09 DEBUG       type='Text' name='Trusted Dispensing' tooltip='' auto_id='lblmnuTrustedDispensing' class='' pos=(1684,622) size=91x14
+12:44:09 DEBUG       type='Text' name='Trusted Dispensing' tooltip='' auto_id='' class='' pos=(1684,620) size=91x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,640) size=16x16
+12:44:09 DEBUG       type='Text' name='Allocate' tooltip='' auto_id='lblmnuAllocate' class='' pos=(1684,642) size=38x14
+12:44:09 DEBUG       type='Text' name='Allocate' tooltip='' auto_id='' class='' pos=(1684,640) size=38x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,660) size=16x16
+12:44:09 DEBUG       type='Text' name='Lot Genealogy' tooltip='' auto_id='lblmnuLotGenealogy' class='' pos=(1684,662) size=69x14
+12:44:09 DEBUG       type='Text' name='Lot Genealogy' tooltip='' auto_id='' class='' pos=(1684,660) size=69x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,680) size=16x16
+12:44:09 DEBUG       type='Text' name='EWI' tooltip='' auto_id='lblmnuEWI' class='' pos=(1684,682) size=20x14
+12:44:09 DEBUG       type='Text' name='EWI' tooltip='' auto_id='' class='' pos=(1684,680) size=20x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,700) size=16x16
+12:44:09 DEBUG       type='Text' name='Location Lookup' tooltip='' auto_id='lblmnuLocationLookup' class='' pos=(1684,702) size=77x14
+12:44:09 DEBUG       type='Text' name='Location Lookup' tooltip='' auto_id='' class='' pos=(1684,700) size=77x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,720) size=16x16
+12:44:09 DEBUG       type='Text' name='Verify Output' tooltip='' auto_id='lblmnuOutputCheckWeigh' class='' pos=(1684,722) size=65x14
+12:44:09 DEBUG       type='Text' name='Verify Output' tooltip='' auto_id='' class='' pos=(1684,720) size=65x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(1665,740) size=16x16
+12:44:09 DEBUG       type='Text' name='Lot Consumption' tooltip='' auto_id='lblmnuOutputLotConsumption' class='' pos=(1684,742) size=80x14
+12:44:09 DEBUG       type='Text' name='Lot Consumption' tooltip='' auto_id='' class='' pos=(1684,740) size=80x16
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Manufacturing Review Cache' tooltip='' auto_id='lblmnuManufacturingReviewCache' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Manufacturing Review Cache' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Campaign Dispensing Scheduler' tooltip='' auto_id='lblmnuCampaignDispensingScheduler' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Campaign Dispensing Scheduler' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Campaign Dispensing' tooltip='' auto_id='lblmnuCampaignDispensing' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Campaign Dispensing' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Dispensing Order Summary' tooltip='' auto_id='lblmnuDispensingOrderSummary' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Dispensing Order Summary' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Module Summary' tooltip='' auto_id='lblmnuModuleSummary' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Text' name='Module Summary' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/om/FramestPages/Frame_Right_Bottom.aspx' tooltip='' auto_id='' class='' pos=(1660,758) size=254x268
+12:44:09 DEBUG       type='DataItem' name='Reminders' tooltip='' auto_id='' class='' pos=(1662,760) size=250x25
+12:44:09 DEBUG       type='Text' name='Reminders' tooltip='' auto_id='' class='' pos=(1667,765) size=68x16
+12:44:09 DEBUG       type='Button' name='Add a Reminder' tooltip='Add a Reminder' auto_id='btnAddReminder' class='' pos=(1662,785) size=24x24
+12:44:09 DEBUG       type='Button' name='Refresh Reminder View' tooltip='Refresh Reminder View' auto_id='btnRefreshReminders' class='' pos=(1686,785) size=24x24
+12:44:09 DEBUG       type='Image' name='Test' tooltip='Test' auto_id='' class='' pos=(1662,819) size=16x16
+12:44:09 DEBUG       type='DataItem' name='Test' tooltip='Test' auto_id='' class='' pos=(1678,819) size=204x16
+12:44:09 DEBUG       type='Text' name='Test' tooltip='Test' auto_id='' class='' pos=(1685,821) size=21x13
+12:44:09 DEBUG       type='Image' name='Delete this Reminder' tooltip='Delete this Reminder' auto_id='' class='' pos=(1882,819) size=16x16
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Pane' name='https://lbdmvsydevp01/main/splash.aspx' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 DEBUG       type='Image' name='' tooltip='' auto_id='' class='' pos=(0,0) size=0x0
+12:44:09 INFO    Step 3: Quick Search for order 'BAKA_25NOV26_20005066_SB2'
+12:44:10 DEBUG     magnifier: type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
+12:44:10 INFO    Clicking Image ''
+12:44:10 DEBUG     invoke() not possible: 
+12:44:10 DEBUG     select() not possible: 
+12:44:10 DEBUG     click() not possible: 'UIAWrapper' object has no attribute 'click'
+12:44:10 DEBUG     done with a mouse click
+12:44:11 INFO    Popup opened: handle=590394 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=25104 program='iexplore.exe'
+12:44:13 WARNING No field named like 'order number'; using the first visible field ('')
+12:44:13 INFO    Filling order number field (25 characters)
+12:44:13 DEBUG     order number set via UI Automation (no typing)
+12:44:13 DEBUG   Buttons in Quick Search: ['Find', 'Cancel', 'Minimize', 'Maximize', 'Close']
+12:44:13 INFO    Clicking Button 'Find'
+12:44:13 DEBUG     done with invoke()
+12:44:14 INFO    Quick Search closed
+12:44:14 INFO    Step 4: opening the order in the tree
+12:44:16 INFO    Clicking Text 'BAKA_25NOV26_20005066_SB2'
+12:44:16 DEBUG     invoke() not possible: 
+12:44:16 DEBUG     select() not possible: 
+12:44:16 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
+12:44:16 DEBUG     done with a mouse click
+12:44:17 INFO    Clicking Text 'General'
+12:44:17 DEBUG     invoke() not possible: 
+12:44:17 DEBUG     select() not possible: 
+12:44:17 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
+12:44:17 DEBUG     done with a mouse click
+12:44:19 INFO    Clicking Text 'Components'
+12:44:19 DEBUG     invoke() not possible: 
+12:44:19 DEBUG     select() not possible: 
+12:44:19 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
+12:44:19 DEBUG     done with a mouse click
+12:44:19 INFO    Components opened
+12:44:22 INFO    Waiting for the page to finish loading...
+12:44:23 DEBUG     page has 535 controls
+12:44:29 INFO    Page loaded (535 controls)
+12:44:29 DEBUG   ======================================================================
+12:44:29 DEBUG   TREE: after opening Components
+12:44:30 DEBUG     x= 147 y= 253  'Status Filter'
+12:44:30 DEBUG     x= 147 y= 273  'Search Results'
+12:44:30 DEBUG     x= 165 y= 293  'BAKA_25NOV26_20005066_SB2'
+12:44:30 DEBUG     x= 183 y= 313  'General'
+12:44:30 DEBUG     x= 201 y= 333  'Components'
+12:44:30 DEBUG     x= 219 y= 353  '80006687'
+12:44:30 DEBUG     x= 219 y= 373  'I50110'
+12:44:30 DEBUG     x= 201 y= 393  'Output'
+12:44:32 INFO    Components has 2 item(s): ['80006687', 'I50110']
+12:44:32 INFO    Processing 1 of them (MAX_ITEMS = 1)
+12:44:32 INFO    Component 1 of 1: 80006687
+12:44:32 INFO    ======================================================================
+12:44:32 INFO    COMPONENT 80006687
+12:45:05 INFO    --- open Setup Wizard for 80006687
+12:45:05 INFO    Right-clicking component '80006687'
+12:45:08 INFO    Clicking menu entry 'Dispense Component'
+12:45:08 INFO    Waiting for popup: Setup Wizard
+12:45:13 INFO      found: handle=265778 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=25104 program='iexplore.exe'
+12:45:23 INFO    --- fill in the Setup Wizard
+12:46:27 ERROR   The script stopped with an error:
+Traceback (most recent call last):
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 1459, in <module>
+    main()
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 1452, in main
+    dispense_component(edge_win, order_no, item_name,
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 1367, in dispense_component
+    run_wizard(wizard, password)
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 1206, in run_wizard
+    wizard_select(wizard, "select module", WIZARD_MODULE)
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 1198, in wizard_select
+    combo = wait_for(lambda: safe_descendants(wizard),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\testing_of_playwright.py", line 986, in wait_for
+    raise TimeoutError(f"{desc} not found within {timeout} s")
+TimeoutError: dropdown 'select module' not found within 60 s
