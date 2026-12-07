@@ -1194,15 +1194,74 @@ def start_dispense(edge_win, item) -> object:
     return wait_popup(before, lambda w: has_text(w, "select module"), "Setup Wizard")
 
 
+DROPDOWN_TYPES = ("ComboBox", "Edit")
+OPTION_TYPES = ("ListItem", "Text", "DataItem", "MenuItem", "Hyperlink", "TreeItem")
+
+
 def wizard_select(wizard, label: str, option: str) -> None:
-    combo = wait_for(lambda: safe_descendants(wizard),
-                     lambda cs: field_by_label(cs, label, ("ComboBox",)),
-                     f"dropdown '{label}'")
-    select_option(wizard, combo, option)
+    try:
+        field = wait_for(lambda: safe_descendants(wizard),
+                         lambda cs: field_by_label(cs, label, DROPDOWN_TYPES),
+                         f"dropdown '{label}'", timeout=30)
+    except TimeoutError:
+        dump_window(wizard, f"dropdown '{label}' not found")
+        raise
+    log_control(field, f"  field for '{label}': ")
+    if ctype(field) == "ComboBox":
+        select_option(wizard, field, option)
+    else:
+        select_custom_dropdown(wizard, field, option)
+
+
+def select_custom_dropdown(win, field, option: str) -> None:
+    """Dropdowns built by the web page itself (a text box + arrow + a list
+    that appears). Open it, then click the entry whose text matches."""
+    want = option.lower()
+    log.info("Selecting %r in custom dropdown %r", option, name_of(field))
+    controls = safe_descendants(win)
+
+    # Arrow/icon just right of the field, if there is one; otherwise the field.
+    _, f_top, f_right, f_bottom = rect_of(field)
+    f_mid = (f_top + f_bottom) / 2
+    arrows = [c for c in controls
+              if ctype(c) in ("Image", "Button") and is_shown(c)
+              and 0 <= rect_of(c)[0] - f_right <= 30
+              and abs((rect_of(c)[1] + rect_of(c)[3]) / 2 - f_mid) <= 12]
+    opener = sorted(arrows, key=lambda c: rect_of(c)[0])[0] if arrows else field
+    log_control(opener, "  opening with: ")
+    before = current_window_handles()
+    win.set_focus()
+    opener.click_input()
+    time.sleep(1)
+
+    def option_ctrl(_):
+        places = [safe_descendants(win)] + [safe_descendants(w)
+                                            for w in new_windows(before)]
+        for cs in places:
+            for c in cs:
+                try:
+                    if (ctype(c) in OPTION_TYPES and is_shown(c)
+                            and name_of(c).lower() == want
+                            and rect_of(c)[1] >= f_top):     # in the list, not a label above
+                        return c
+                except Exception:
+                    continue
+        return None
+
+    try:
+        entry = wait_for(lambda: None, option_ctrl, f"option '{option}'", timeout=10)
+    except TimeoutError:
+        dump_window(win, f"list for '{option}' (after opening)")
+        raise
+    log_control(entry, "  clicking option: ")
+    entry.click_input()
+    time.sleep(1)
+    log.info("  field now shows %r", read_value(field) or name_of(field))
 
 
 def run_wizard(wizard, password: str) -> None:
     window_stable(wizard, timeout=20)
+    dump_window(wizard, "Setup Wizard opened")
     wizard_select(wizard, "select module", WIZARD_MODULE)
     press_button(wizard, ["next"], "in Setup Wizard")
 
