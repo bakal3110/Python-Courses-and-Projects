@@ -99,6 +99,9 @@ CONTEXT_MENU_ITEM = "dispense component"
 DO_CHECK_IN = True
 CHECK_IN_MENU_ITEM = "check in"
 CHECK_IN_LOCATION = "RM43-2027-FZ-10Y10_11"
+# TEMPORARY, for testing check-in: the first component is already dispensed,
+# so skip its dispensing and only check it in. Set back to False afterwards.
+SKIP_FIRST_DISPENSE = True
 WIZARD_MODULE = "support"
 WIZARD_CONTAINER_TYPE = "no disp container"
 WIZARD_PRINTER = "hil205l"
@@ -1828,14 +1831,18 @@ def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
     item = find_component(edge_win, order_no, item_name)
     before = current_window_handles()
     context_menu(edge_win, item, CHECK_IN_MENU_ITEM, before)
-    popup = wait_popup(before, lambda w: find_by_name(
-        safe_descendants(w), "select location", types=("Button",)) is not None,
-        "Check In")
+    popup = wait_popup(before, lambda w: has_text(w, "check-in dispense containers")
+                       or has_text(w, "select location"), "Check In")
     window_stable(popup, timeout=15)
     dump_window(popup, "Check In opened")
 
     before_loc = current_window_handles()
-    press_button(popup, ["select location"], "in Check In")
+    # "Select Location." is a link-like text with an icon, not a button.
+    link = wait_for(lambda: safe_descendants(popup),
+                    lambda cs: find_by_name(cs, "select location", types=("Text", "Hyperlink")),
+                    "'Select Location' link", timeout=15)
+    log.info("Clicking %r", name_of(link))
+    link.click_input()
     # The list normally opens as its own popup; in case it opens inside the
     # Check In popup instead, accept that too.
     log.info("Waiting for the location list")
@@ -1880,9 +1887,17 @@ def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
 
 
 def dispense_component(edge_win, order_no: str, item_name: str,
-                       password: str, verifier_id: str, verifier_pw: str) -> None:
+                       password: str, verifier_id: str, verifier_pw: str,
+                       skip_dispense: bool = False) -> None:
     log.info("=" * 70)
     log.info("COMPONENT %s", item_name)
+    if skip_dispense:
+        log.info("Skipping dispensing of %s (SKIP_FIRST_DISPENSE) - check-in only",
+                 item_name)
+        if DO_CHECK_IN:
+            check_in(edge_win, order_no, item_name, password)
+        log.info("COMPONENT %s done", item_name)
+        return
     item = find_component(edge_win, order_no, item_name)
 
     confirm(f"open Setup Wizard for {item_name}")
@@ -1977,7 +1992,8 @@ def main() -> None:
     for i, item_name in enumerate(names, 1):
         log.info("Component %d of %d: %s", i, len(names), item_name)
         dispense_component(edge_win, order_no, item_name,
-                           password, verifier_id, verifier_pw)
+                           password, verifier_id, verifier_pw,
+                           skip_dispense=(SKIP_FIRST_DISPENSE and i == 1))
     log.info("All done: %d component(s) processed.", len(names))
 
 
