@@ -95,6 +95,10 @@ PAUSE_AFTER_QTY = True   # pause after reading Required Qty so you can take over
 STEP_TIMEOUT = 60        # seconds to wait for each popup / view
 
 CONTEXT_MENU_ITEM = "dispense component"
+# Check-in after each dispense
+DO_CHECK_IN = True
+CHECK_IN_MENU_ITEM = "check in"
+CHECK_IN_LOCATION = "RM43-2027-FZ-10Y10_11"
 WIZARD_MODULE = "support"
 WIZARD_CONTAINER_TYPE = "no disp container"
 WIZARD_PRINTER = "hil205l"
@@ -1389,27 +1393,33 @@ def tree_components(edge_win, order_no: str):
     return open_components(edge_win, order_no)
 
 
-def start_dispense(edge_win, item) -> object:
-    """Right-click the component, choose 'Dispense Component', return wizard."""
-    before = current_window_handles()
+def context_menu(edge_win, item, entry_name: str, before: set) -> None:
+    """Right-click a tree item and click the menu entry `entry_name`."""
     log.info("Right-clicking component %r", name_of(item))
     edge_win.set_focus()
     item.click_input(button="right")
     time.sleep(1)
 
     def menu_entry(_):
-        hit = find_by_name(page_controls(edge_win), CONTEXT_MENU_ITEM)
+        hit = find_by_name(page_controls(edge_win), entry_name)
         if hit is not None:
             return hit
         for win in new_windows(before):          # menu as its own window
-            hit = find_by_name(safe_descendants(win), CONTEXT_MENU_ITEM)
+            hit = find_by_name(safe_descendants(win), entry_name)
             if hit is not None:
                 return hit
         return None
 
-    entry = wait_for(lambda: None, menu_entry, "context menu entry", timeout=10)
+    entry = wait_for(lambda: None, menu_entry, f"context menu entry '{entry_name}'",
+                     timeout=10)
     log.info("Clicking menu entry %r", name_of(entry))
     entry.click_input()
+
+
+def start_dispense(edge_win, item) -> object:
+    """Right-click the component, choose 'Dispense Component', return wizard."""
+    before = current_window_handles()
+    context_menu(edge_win, item, CONTEXT_MENU_ITEM, before)
     return wait_popup(before, lambda w: has_text(w, "select module"), "Setup Wizard")
 
 
@@ -1747,12 +1757,9 @@ def complete(edge_win, password: str, verifier_id: str, verifier_pw: str) -> Non
     wait_closed(esig2, "Verifier signature")
 
 
-def dispense_component(edge_win, order_no: str, item_name: str,
-                       password: str, verifier_id: str, verifier_pw: str) -> None:
-    log.info("=" * 70)
-    log.info("COMPONENT %s", item_name)
-    # After the previous dispense the tree may have been reloaded or collapsed:
-    # if the item isn't visible, click Components again and wait.
+def find_component(edge_win, order_no: str, item_name: str):
+    """The component's node in the tree. After a dispense the tree may have
+    been reloaded or collapsed: if needed, click Components again and wait."""
     item = None
     end = time.time() + TREE_TIMEOUT
     while item is None and time.time() < end:
@@ -1767,6 +1774,116 @@ def dispense_component(edge_win, order_no: str, item_name: str,
     if item is None:
         log_tree(edge_win, f"{item_name} not found")
         raise LookupError(f"Component {item_name!r} not found under Components")
+    return item
+
+
+def pick_from_list(win, text: str, timeout: float = 30):
+    """Find an entry called `text` in a (long) list in a popup and click it."""
+    want = text.lower()
+    controls = safe_descendants(win)
+    # If the popup has a filter/search box, use it to shorten the list.
+    flt = next((e for e in controls if ctype(e) == "Edit" and is_shown(e)
+                and "filter" in (e.element_info.automation_id or "").lower()), None)
+    if flt is not None:
+        log.info("  typing %r into the filter box", text)
+        fill(win, flt, text, "filter")
+        time.sleep(1.5)
+
+    entry_types = ("ListItem", "DataItem", "TreeItem", "Text", "Hyperlink", "Custom")
+
+    def find(cs):
+        hits = [c for c in cs if ctype(c) in entry_types
+                and name_of(c).replace("\xa0", " ").strip().lower() == want]
+        return hits[0] if hits else None
+
+    try:
+        entry = wait_for(lambda: safe_descendants(win), find, f"list entry {text!r}",
+                         timeout=timeout)
+    except TimeoutError:
+        dump_window(win, f"entry {text!r} not found")
+        raise
+    log_control(entry, "  entry: ")
+    try:
+        entry.iface_scroll_item.ScrollIntoView()     # long list: scroll to it
+        time.sleep(0.5)
+    except Exception:
+        pass
+    try:
+        if is_shown(entry):
+            entry.click_input()
+        else:
+            raise RuntimeError("not on screen")
+    except Exception as exc:
+        log.debug("  click failed (%s); trying select()/invoke()", exc)
+        try:
+            entry.select()
+        except Exception:
+            entry.invoke()
+    time.sleep(1)
+
+
+def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
+    """Right-click > Check In > Select Location > location > OK > OK > e-sign."""
+    log.info("--- Check-in for %s", item_name)
+    item = find_component(edge_win, order_no, item_name)
+    before = current_window_handles()
+    context_menu(edge_win, item, CHECK_IN_MENU_ITEM, before)
+    popup = wait_popup(before, lambda w: find_by_name(
+        safe_descendants(w), "select location", types=("Button",)) is not None,
+        "Check In")
+    window_stable(popup, timeout=15)
+    dump_window(popup, "Check In opened")
+
+    before_loc = current_window_handles()
+    press_button(popup, ["select location"], "in Check In")
+    # The list normally opens as its own popup; in case it opens inside the
+    # Check In popup instead, accept that too.
+    log.info("Waiting for the location list")
+    loc, end = None, time.time() + STEP_TIMEOUT
+    while loc is None and time.time() < end:
+        close_error_dialogs()
+        for w in new_dialogs(before_loc):
+            try:
+                if (w.element_info.class_name in POPUP_CLASSES and w.is_visible()
+                        and not is_error_dialog(w) and len(safe_descendants(w)) > 5):
+                    loc = w
+                    break
+            except Exception:
+                continue
+        if loc is None and has_text(popup, CHECK_IN_LOCATION):
+            loc = popup
+        if loc is None:
+            time.sleep(0.5)
+    if loc is None:
+        dump_window(popup, "location list did not appear")
+        raise TimeoutError("The location list did not appear")
+    log.info("  location list: %s", describe_window(loc))
+    window_stable(loc, timeout=20)
+    dump_window(loc, "location list")
+    pick_from_list(loc, CHECK_IN_LOCATION)
+    if loc is not popup:
+        press_button(loc, ["ok"], "in the location list")
+        wait_closed(loc, "location list")
+
+    window_stable(popup, timeout=15)
+    dump_window(popup, "Check In after choosing location")
+    if not has_text(popup, CHECK_IN_LOCATION):
+        log.warning("Check In popup doesn't show %r - check the screen", CHECK_IN_LOCATION)
+    before_sig = current_window_handles()
+    press_button(popup, ["ok"], "in Check In")
+    esig, _ = sign(before_sig, [("password", password)], "Check-in signature")
+    wait_closed(esig, "Check-in signature")
+    if window_alive(popup):
+        wait_closed(popup, "Check In")
+    wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    log.info("Check-in for %s done", item_name)
+
+
+def dispense_component(edge_win, order_no: str, item_name: str,
+                       password: str, verifier_id: str, verifier_pw: str) -> None:
+    log.info("=" * 70)
+    log.info("COMPONENT %s", item_name)
+    item = find_component(edge_win, order_no, item_name)
 
     confirm(f"open Setup Wizard for {item_name}")
     wizard = start_dispense(edge_win, item)
@@ -1782,6 +1899,9 @@ def dispense_component(edge_win, order_no: str, item_name: str,
     complete(edge_win, password, verifier_id, verifier_pw)
 
     wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    log.info("COMPONENT %s dispensed", item_name)
+    if DO_CHECK_IN:
+        check_in(edge_win, order_no, item_name, password)
     log.info("COMPONENT %s done", item_name)
 
 
