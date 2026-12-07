@@ -115,6 +115,7 @@ CHECKLIST_ANSWERS = ["clean or n/a", None, "wiped down or n/a",
                      "verified against prcd or n/a", None, "no or n/a"]
 TARE_WEIGHT = "00"
 COMPLETE_MESSAGE = "to finish the dispensing operation"
+TARE_MESSAGE = "tare the dispensing container"   # prompt shown before Tare Wt
 # Destination Container fields (the Source Container has its own Tare/Net Wt
 # fields, txtSourceTareWt / txtSourceNetWt, which must NOT be used)
 DEST_FIELD_IDS = {"tare wt": "txtTareWght", "net wt": "txtNetWt"}
@@ -1245,12 +1246,12 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
     # tries to leave the page. Ctrl+A then typing replaces the old value.
     keys = "^a" + escape_keys(text) + ("{TAB}" if tab_after else "")
     if focused:
-        edit.type_keys(keys, with_spaces=True, pause=0.01, set_foreground=False)
+        edit.type_keys(keys, with_spaces=True, pause=0.03, set_foreground=False)
     else:
         # The element claims to be disabled, so pywinauto refuses to type "into"
         # it. Send the keys to whatever has focus (the field we double-clicked).
         from pywinauto import keyboard
-        keyboard.send_keys(keys, with_spaces=True, pause=0.01)
+        keyboard.send_keys(keys, with_spaces=True, pause=0.03)
 
 
 def read_value(edit) -> str:
@@ -1748,7 +1749,26 @@ def enter_weights(edge_win) -> None:
             raise KeyboardInterrupt
         log.info("Continuing with Tare/Net Wt")
 
-    for label, value in (("tare wt", TARE_WEIGHT), ("net wt", qty)):
+    def message_shown(text):
+        return find_by_name(page_controls(edge_win), text) is not None
+
+    def wait_message(text, present: bool, timeout: float) -> bool:
+        end = time.time() + timeout
+        while time.time() < end:
+            if message_shown(text) == present:
+                return True
+            time.sleep(0.4)
+        return False
+
+    # Syncade is still processing the Select Source choice for a moment; the
+    # weights are only accepted once it asks to "Tare the dispensing container".
+    wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    if wait_message(TARE_MESSAGE, True, 20):
+        log.info("Page asks to tare the container - entering weights")
+    else:
+        log.warning("'%s' prompt not seen; entering weights anyway", TARE_MESSAGE)
+
+    def enter(label, value):
         field = destination_field(edge_win, label)
         before = current_window_handles()
         type_into(edge_win, field, value)
@@ -1767,6 +1787,19 @@ def enter_weights(edge_win) -> None:
                 dump_window(w, f"unexpected popup after typing {label}")
             raise RuntimeError(f"A popup opened after typing into {label!r} - "
                                "stopped (see the dump in the log)")
+
+    # Tare: accepted when the "Tare the dispensing container" prompt goes away.
+    for attempt in (1, 2):
+        enter("tare wt", TARE_WEIGHT)
+        if wait_message(TARE_MESSAGE, False, 8):
+            break
+        log.warning("Tare prompt still shown after typing Tare Wt (attempt %d)", attempt)
+    # Net: accepted when the "Press 'Complete'" message appears.
+    for attempt in (1, 2):
+        enter("net wt", qty)
+        if wait_message(COMPLETE_MESSAGE, True, 10):
+            break
+        log.warning("'Press Complete' not shown after typing Net Wt (attempt %d)", attempt)
 
     try:
         wait_for(lambda: page_controls(edge_win),
