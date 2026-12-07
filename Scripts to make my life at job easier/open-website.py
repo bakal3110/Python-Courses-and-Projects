@@ -60,6 +60,11 @@ EDGE_PATHS = [
 POPUP_CLASSES = {"Chrome_WidgetWin_1", "Credential Dialog Xaml Host",
                  "Alternate Modal Top Most"}
 
+# After login: the tab to open inside the web page
+ORDERS_TAB_NAME = "orders"    # visible text of the tab (not case-sensitive)
+ORDERS_TAB_INDEX = 5          # fallback: its position from the left (1 = first)
+PAGE_TIMEOUT = 30             # seconds to wait for the page after login
+
 USERNAME_NAMES = {"username", "user name", "user", "email", "brugernavn"}
 PASSWORD_NAMES = {"password", "adgangskode"}
 
@@ -256,22 +261,116 @@ def launch_edge(url: str) -> None:
     subprocess.Popen([edge, "--new-window", url])
 
 
-def place_edge_window(ignore_handles: set, monitors: list, timeout: float = 15) -> None:
-    """Wait for the new Edge browser window and move it to the main monitor."""
+def find_new_edge_window(ignore_handles: set, timeout: float = 15):
+    """Wait for the new Edge browser window and return it (or None)."""
     end = time.time() + timeout
     while time.time() < end:
         for win in new_windows(ignore_handles):
             try:
                 if (win.element_info.class_name == "Chrome_WidgetWin_1"
                         and win.is_visible() and win.window_text()):
-                    place_on_primary(win.handle, monitors)
-                    log.info("Edge window moved to the main monitor: %s",
-                             describe_window(win))
-                    return
+                    return win
             except Exception:
                 continue
         time.sleep(0.5)
-    log.warning("New Edge window not found within %d s; not moved", timeout)
+    log.warning("New Edge window not found within %d s", timeout)
+    return None
+
+
+def place_edge_window(edge_win, monitors: list) -> None:
+    """Move the Edge browser window to the main monitor, maximized."""
+    if edge_win is None:
+        return
+    place_on_primary(edge_win.handle, monitors)
+    log.info("Edge window moved to the main monitor: %s", describe_window(edge_win))
+
+
+# ------------------------------------------------------- web page helpers ---
+CLICKABLE_PRIORITY = {"TabItem": 0, "Hyperlink": 1, "Button": 2,
+                      "ListItem": 3, "MenuItem": 4, "Text": 5}
+
+
+def get_document(edge_win):
+    """The web page inside the Edge window (UI Automation 'Document')."""
+    try:
+        docs = edge_win.descendants(control_type="Document")
+    except Exception:
+        return None
+    return docs[0] if docs else None
+
+
+def dump_page(edge_win, label: str) -> None:
+    """Log the page's controls (type, name, id, position) to find buttons.
+    Only controls with a name, plus buttons/links/tabs/images, are listed."""
+    doc = get_document(edge_win)
+    log.info("Writing page dump '%s' to the log file", label)
+    log.debug("=" * 70)
+    log.debug("PAGE DUMP: %s", label)
+    if doc is None:
+        log.debug("  <no web page found in the Edge window>")
+        return
+    always = {"Button", "Hyperlink", "TabItem", "Image", "Edit", "MenuItem", "ComboBox"}
+    try:
+        for ctrl in doc.descendants():
+            info = ctrl.element_info
+            if not info.name and info.control_type not in always:
+                continue
+            r = info.rectangle
+            log.debug("  type=%r name=%r auto_id=%r class=%r pos=(%d,%d) size=%dx%d",
+                      info.control_type, info.name, info.automation_id,
+                      info.class_name, r.left, r.top, r.width(), r.height())
+    except Exception as exc:
+        log.debug("  <could not read page: %s>", exc)
+
+
+def click(edge_win, ctrl) -> None:
+    """Activate a web control: invoke/select via UI Automation, mouse as fallback."""
+    info = ctrl.element_info
+    log.info("Clicking %s %r", info.control_type, info.name)
+    for method in ("invoke", "select", "click"):
+        try:
+            getattr(ctrl, method)()
+            log.debug("  done with %s()", method)
+            return
+        except Exception as exc:
+            log.debug("  %s() not possible: %s", method, exc)
+    edge_win.set_focus()
+    ctrl.click_input()
+    log.debug("  done with a mouse click")
+
+
+def open_tab(edge_win, name: str, index: int, timeout: float) -> None:
+    """Open a tab in the web page by its text; fall back to its position."""
+    log.info("Looking for the %r tab...", name)
+    end = time.time() + timeout
+    while time.time() < end:
+        doc = get_document(edge_win)
+        if doc is not None:
+            try:
+                controls = doc.descendants()
+            except Exception:
+                controls = []
+
+            matches = [c for c in controls
+                       if (c.element_info.name or "").strip().lower().startswith(name)]
+            if matches:
+                matches.sort(key=lambda c: CLICKABLE_PRIORITY.get(
+                    c.element_info.control_type, 9))
+                click(edge_win, matches[0])
+                return
+
+            tabs = [c for c in controls if c.element_info.control_type == "TabItem"]
+            if len(tabs) >= index:
+                log.warning("No control named %r; using tab number %d from the "
+                            "left instead (%r)", name, index,
+                            tabs[index - 1].element_info.name)
+                click(edge_win, tabs[index - 1])
+                return
+        time.sleep(1)
+
+    dump_page(edge_win, f"{name} tab not found")
+    raise TimeoutError(f"Tab {name!r} not found within {timeout} s. "
+                       f"See the page dump in {LOG_FILE}")
 
 
 def escape_keys(text: str) -> str:
@@ -459,8 +558,9 @@ def main() -> None:
     log.info("Ignoring %d window(s) that were already open", len(existing))
 
     launch_edge(URL)
+    edge_win = find_new_edge_window(existing)
     if EDGE_ON_PRIMARY:
-        place_edge_window(existing, monitors)
+        place_edge_window(edge_win, monitors)
     log.info("Waiting up to %d s for the login popup...", LOGIN_TIMEOUT)
 
     user_edit, pass_edit, win = wait_for_login_fields(existing, LOGIN_TIMEOUT)
@@ -472,6 +572,17 @@ def main() -> None:
         log.warning("No username field found, filling only the password")
     fill(win, pass_edit, password, "password")
     submit(win, pass_edit)
+    log.info("Login submitted.")
+
+    # ---- Step 2: open the Orders tab -------------------------------------
+    if edge_win is None:
+        raise RuntimeError("Edge window unknown - cannot continue after login")
+    open_tab(edge_win, ORDERS_TAB_NAME, ORDERS_TAB_INDEX, PAGE_TIMEOUT)
+
+    # Give the tab time to load, then record its controls. This dump is how
+    # we find the magnifying-glass button for the next step.
+    time.sleep(3)
+    dump_page(edge_win, "after opening Orders")
     log.info("Done.")
 
 
