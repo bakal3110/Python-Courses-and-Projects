@@ -68,7 +68,8 @@ EDGE_PATHS = [
 #   Alternate Modal Top Most     -> Windows Security credential prompt (Windows 11,
 #                                   shown when the site uses Windows login / NTLM)
 POPUP_CLASSES = {"Chrome_WidgetWin_1", "Credential Dialog Xaml Host",
-                 "Alternate Modal Top Most"}
+                 "Alternate Modal Top Most", "Internet Explorer_TridentDlgFrame"}
+IE_DIALOG_CLASS = "Internet Explorer_TridentDlgFrame"   # an IE "Webpage Dialog"
 
 # After login: the tab to open inside the web page
 ORDERS_TAB_NAME = "orders"    # visible text of the tab (not case-sensitive)
@@ -296,15 +297,50 @@ def describe_control(ctrl) -> str:
             f"password={is_password_field(ctrl)}")
 
 
+def nested_dialogs() -> list:
+    """IE dialogs that live INSIDE another popup instead of as their own
+    top-level window (e.g. the Comments popup opened from the Setup Wizard)."""
+    result = []
+    for top in Desktop(backend="uia").windows():
+        try:
+            if top.element_info.class_name not in POPUP_CLASSES:
+                continue
+            for w in top.descendants(control_type="Window"):
+                if w.element_info.class_name == IE_DIALOG_CLASS and w.handle:
+                    result.append(w)
+        except Exception:
+            continue
+    return result
+
+
 def current_window_handles() -> set:
-    """Handles of ALL top-level windows that exist right now."""
+    """Handles of ALL top-level windows (and nested IE dialogs) right now."""
     handles = set()
     for win in Desktop(backend="uia").windows():
         try:
             handles.add(win.handle)
         except Exception:
             pass
+    for win in nested_dialogs():
+        try:
+            handles.add(win.handle)
+        except Exception:
+            pass
     return handles
+
+
+def new_dialogs(before: set) -> list:
+    """New top-level windows plus new nested IE dialogs."""
+    result = new_windows(before)
+    seen = {w.handle for w in result}
+    for w in nested_dialogs():
+        try:
+            if w.handle not in before and w.handle not in seen:
+                result.append(w)
+                seen.add(w.handle)
+        except Exception:
+            continue
+    return result
 
 
 def new_windows(ignore_handles: set) -> list:
@@ -557,7 +593,7 @@ def wait_for_new_popup(before: set, timeout: float):
     end = time.time() + timeout
     while time.time() < end:
         close_error_dialogs()
-        for win in new_windows(before):
+        for win in new_dialogs(before):
             try:
                 if (win.element_info.class_name in POPUP_CLASSES
                         and win.is_visible() and not is_error_dialog(win)):
@@ -1077,7 +1113,7 @@ def wait_popup(before: set, predicate, desc: str, timeout: float = STEP_TIMEOUT)
     end = time.time() + timeout
     while time.time() < end:
         close_error_dialogs()
-        for win in new_windows(before):
+        for win in new_dialogs(before):
             try:
                 if (win.element_info.class_name in POPUP_CLASSES
                         and win.is_visible() and not is_error_dialog(win)
@@ -1087,9 +1123,11 @@ def wait_popup(before: set, predicate, desc: str, timeout: float = STEP_TIMEOUT)
             except Exception:
                 continue
         time.sleep(0.5)
-    for win in new_windows(before):
+    log.warning("Popup '%s' not found; dumping every new window", desc)
+    for win in new_dialogs(before):
         try:
-            if win.element_info.class_name in POPUP_CLASSES:
+            if win.element_info.process_id and process_name(
+                    win.element_info.process_id).lower() in ("iexplore.exe", "msedge.exe"):
                 dump_window(win, f"while waiting for {desc}")
         except Exception:
             pass
@@ -1415,7 +1453,9 @@ def run_wizard(wizard, password: str) -> None:
 
     before = current_window_handles()
     press_button(wizard, ["next"], "in Setup Wizard")
-    comments = wait_popup(before, lambda w: not has_password(w) and edits_of(w),
+    comments = wait_popup(before,
+                          lambda w: not has_password(w) and edits_of(w)
+                          and (has_text(w, "enter comments") or has_text(w, "comment")),
                           "Comments")
     window_stable(comments, timeout=10)
     def area(e):
