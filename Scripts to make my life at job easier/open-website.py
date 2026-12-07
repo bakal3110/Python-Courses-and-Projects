@@ -42,6 +42,11 @@ try:
     from site_config import VERIFIER_ID, VERIFIER_PASSWORD
 except ImportError:
     pass                                  # asked for in the console instead
+try:
+    # Optional, also in site_config.py: the order number (blank = ask)
+    from site_config import ORDER
+except ImportError:
+    ORDER = ""
 LOGIN_TIMEOUT = 60                       # seconds to wait for the popup
 POLL_INTERVAL = 1.0                      # seconds between checks
 
@@ -1515,7 +1520,7 @@ def main() -> None:
     password = os.environ.get("SITE_PASS") or getpass("Password: ")
     verifier_id = globals().get("VERIFIER_ID") or input("Verifier Logon ID: ")
     verifier_pw = globals().get("VERIFIER_PASSWORD") or getpass("Verifier password: ")
-    order_no = ""
+    order_no = str(ORDER or "").strip()
     while not order_no:
         order_no = input("Order number: ").strip()
     log.info("Order number: %s", order_no)
