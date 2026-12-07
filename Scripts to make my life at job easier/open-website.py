@@ -951,27 +951,29 @@ def field_by_label(controls, label: str, types):
     direct = find_by_name(controls, label, types=types)
     if direct is not None:
         return direct
-    lab = find_by_name(controls, label, types=("Text",))
-    if lab is None:
-        return None
-    lx, ly, lr, lb = rect_of(lab)
-    lmid = (ly + lb) / 2
+    want = label.lower()
+    # The same text can appear several times (e.g. a section title AND the
+    # field's label), so try every matching label and keep the closest field.
+    labels = [c for c in controls
+              if ctype(c) == "Text" and is_shown(c) and want in name_of(c).lower()]
+    fields = [f for f in controls if ctype(f) in types and is_shown(f)]
     best, best_d = None, 10**9
-    for f in controls:
-        try:
-            if ctype(f) not in types or not is_shown(f):
+    for lab in labels:
+        lx, ly, lr, lb = rect_of(lab)
+        lmid = (ly + lb) / 2
+        for f in fields:
+            try:
+                fl, ft, fr, fb = rect_of(f)
+                if fl >= lr - 5 and abs((ft + fb) / 2 - lmid) <= 15:
+                    d = fl - lr                  # same row, to the right
+                elif ft >= lb - 5 and abs(fl - lx) <= 60:
+                    d = 1000 + (ft - lb)         # just below
+                else:
+                    continue
+                if d < best_d:
+                    best, best_d = f, d
+            except Exception:
                 continue
-            fl, ft, fr, fb = rect_of(f)
-            if fl >= lr - 5 and abs((ft + fb) / 2 - lmid) <= 15:
-                d = fl - lr                      # same row, to the right
-            elif ft >= lb - 5 and abs(fl - lx) <= 60:
-                d = 1000 + (ft - lb)             # just below
-            else:
-                continue
-            if d < best_d:
-                best, best_d = f, d
-        except Exception:
-            continue
     return best
 
 
