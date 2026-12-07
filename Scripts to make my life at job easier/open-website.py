@@ -1160,13 +1160,21 @@ def press_button(win, names, desc: str = "") -> None:
 
 def type_into(win, edit, text: str, tab_after: bool = True) -> None:
     """Real keystrokes (fires the page's change events), then Tab to leave."""
-    log.info("Typing %r into %r", text, name_of(edit))
+    log.info("Typing %r into %r", text, name_of(edit) or edit.element_info.automation_id)
+    log_control(edit, "  field: ")
     win.set_focus()
-    edit.click_input(double=True)
-    time.sleep(0.2)
+    try:
+        edit.set_focus()
+    except Exception:
+        pass
+    if not edit.has_keyboard_focus():
+        edit.click_input()
+        time.sleep(0.3)
     if not edit.has_keyboard_focus():
         raise RuntimeError(f"Field {name_of(edit)!r} did not get focus - not typing")
-    keys = "^a{BACKSPACE}" + escape_keys(text) + ("{TAB}" if tab_after else "")
+    # No BACKSPACE: if focus were lost, Backspace means "go back" in IE and
+    # tries to leave the page. Ctrl+A then typing replaces the old value.
+    keys = "^a" + escape_keys(text) + ("{TAB}" if tab_after else "")
     edit.type_keys(keys, with_spaces=True, pause=0.03, set_foreground=False)
 
 
@@ -1597,7 +1605,37 @@ def select_source(edge_win, password: str, verifier_id: str, verifier_pw: str) -
     log.info("Lot field now: %r", read_value(lot) if lot else "<not found>")
 
 
+def destination_field(edge_win, label: str):
+    """The Edit to the right of `label` inside the 'Destination Container'
+    group (Tare Wt / Net Wt)."""
+    controls = page_controls(edge_win)
+    group = find_by_name(controls, "destination container", types=("Text",))
+    gtop = rect_of(group)[1] if group is not None else -10**9
+    if group is None:
+        log.warning("'Destination Container' group not found; searching the whole page")
+    want = label.lower()
+    labels = [c for c in controls
+              if ctype(c) == "Text" and is_shown(c) and rect_of(c)[1] > gtop
+              and name_of(c).replace("\xa0", " ").strip().lower().startswith(want)]
+    edits = [e for e in controls if ctype(e) == "Edit" and is_shown(e)
+             and rect_of(e)[1] > gtop]
+    best, best_d = None, 10**9
+    for lab in labels:
+        lx, ly, lr, lb = rect_of(lab)
+        lmid = (ly + lb) / 2
+        for e in edits:
+            el, et, er, eb = rect_of(e)
+            if el >= lr - 5 and abs((et + eb) / 2 - lmid) <= 15 and el - lr < best_d:
+                best, best_d = e, el - lr
+    if best is None:
+        dump_page(edge_win, f"'{label}' field not found")
+        raise LookupError(f"'{label}' field not found in 'Destination Container'")
+    log_control(best, f"  '{label}' field: ")
+    return best
+
+
 def enter_weights(edge_win) -> None:
+    dump_page(edge_win, "dispensing page before weights")
     controls = page_controls(edge_win)
     qty_field = field_by_label(controls, "required qty", ("Edit",))
     if qty_field is None:
@@ -1607,12 +1645,19 @@ def enter_weights(edge_win) -> None:
     if not qty:
         raise ValueError("Required Qty is empty")
 
-    tare = field_by_label(page_controls(edge_win), "tare wt", ("Edit",))
-    type_into(edge_win, tare, TARE_WEIGHT)
-    time.sleep(1.5)
-    net = field_by_label(page_controls(edge_win), "net wt", ("Edit",))
-    type_into(edge_win, net, qty)
-    time.sleep(1.5)
+    for label, value in (("tare wt", TARE_WEIGHT), ("net wt", qty)):
+        field = destination_field(edge_win, label)
+        before = current_window_handles()
+        type_into(edge_win, field, value)
+        time.sleep(1.5)
+        log.info("  %s now shows %r", label, read_value(field))
+        popups = [w for w in new_dialogs(before)
+                  if w.element_info.class_name in POPUP_CLASSES and w.is_visible()]
+        if popups:
+            for w in popups:
+                dump_window(w, f"unexpected popup after typing {label}")
+            raise RuntimeError(f"A popup opened after typing into {label!r} - "
+                               "stopped (see the dump in the log)")
 
     try:
         wait_for(lambda: page_controls(edge_win),
