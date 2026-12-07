@@ -1,189 +1,192 @@
-16:39:48 INFO    Log file: C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
-16:39:48 DEBUG   Python 3.11.4, pywinauto backend uia
-16:39:48 INFO    Monitor 1: main, usable area (0, 0, 1920, 1032)
-16:39:48 INFO    Monitor 2: secondary, usable area (1920, 0, 4480, 1392)
-16:39:48 INFO    Console moved to the secondary monitor at (1920, 0)
-16:39:52 INFO    Order number: BAKA_25NOV26_20005066_SB5
-16:39:52 DEBUG   Username length 2, password length 3 (values not logged)
-16:39:52 INFO    Ignoring 10 window(s) that were already open
-16:39:52 INFO    Starting Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
-16:39:52 DEBUG   Command: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --new-window <URL hidden>
-16:39:53 INFO    Edge window moved to the main monitor: handle=6423898 class='Chrome_WidgetWin_1' title='Untitled - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
-16:39:53 INFO    Waiting up to 60 s for the login popup...
-16:39:53 INFO    New window: handle=6423898 class='Chrome_WidgetWin_1' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
-16:39:53 INFO      contains 2 text field(s)
-16:39:53 DEBUG       type='Edit' name='Address and search bar' class='OmniboxViewViews' auto_id='view_1017' password=False
-16:39:53 DEBUG       type='Edit' name='' class='Textfield' auto_id='' password=False
-16:39:53 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=985114 class='PaintPriority' title='' pid=628 program='iexplore.exe'
-16:39:59 INFO    New window: handle=2687542 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=628 program='iexplore.exe'
-16:39:59 INFO      contains 3 text field(s)
-16:39:59 DEBUG       type='Edit' name='' class='' auto_id='txtMessage' password=False
-16:39:59 DEBUG       type='Edit' name='Logon ID:' class='' auto_id='txtLogin' password=False
-16:39:59 DEBUG       type='Edit' name='Password:' class='' auto_id='txtPassword' password=True
-16:39:59 INFO    Login fields found after 6.1 s (4 checks)
-16:39:59 INFO    Using window: handle=2687542 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=628 program='iexplore.exe'
-16:39:59 INFO    Filling username field (2 characters)
-16:39:59 DEBUG     username set via UI Automation (no typing)
-16:39:59 INFO    Filling password field (3 characters)
-16:39:59 DEBUG     password set via UI Automation (no typing)
-16:39:59 DEBUG   Buttons in login window: ['Open', 'Change Password', 'Comments', 'OK', 'Cancel', 'Close']
-16:39:59 INFO    Pressing button 'OK'
-16:39:59 INFO    Login submitted.
-16:39:59 INFO    Looking for the 'orders' tab...
-16:40:05 INFO    Clicking Button 'Orders'
-16:40:05 DEBUG     done with invoke()
-16:40:05 INFO    Waiting for the page to finish loading...
-16:40:06 DEBUG     page has 95 controls
-16:40:09 DEBUG     page has 174 controls
-16:40:11 DEBUG     page has 331 controls
-16:40:14 INFO    Page loaded (331 controls)
-16:40:14 INFO    Step 3: Quick Search for order 'BAKA_25NOV26_20005066_SB5'
-16:40:14 DEBUG     magnifier: type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
-16:40:15 INFO    Clicking Image ''
-16:40:15 DEBUG     invoke() not possible: 
-16:40:15 DEBUG     select() not possible: 
-16:40:15 DEBUG     click() not possible: 'UIAWrapper' object has no attribute 'click'
-16:40:15 DEBUG     done with a mouse click
-16:40:15 INFO    Popup opened: handle=3474766 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=628 program='iexplore.exe'
-16:40:17 WARNING No field named like 'order number'; using the first visible field ('')
-16:40:17 INFO    Filling order number field (25 characters)
-16:40:17 DEBUG     order number set via UI Automation (no typing)
-16:40:17 DEBUG   Buttons in Quick Search: ['Find', 'Cancel', 'Minimize', 'Maximize', 'Close']
-16:40:17 INFO    Clicking Button 'Find'
-16:40:17 DEBUG     done with invoke()
-16:40:18 INFO    Quick Search closed
-16:40:18 INFO    Step 4: opening the order in the tree
-16:40:20 INFO    Clicking Text 'BAKA_25NOV26_20005066_SB5'
-16:40:20 DEBUG     invoke() not possible: 
-16:40:20 DEBUG     select() not possible: 
-16:40:20 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
-16:40:20 DEBUG     done with a mouse click
-16:40:22 INFO    Clicking Text 'General'
-16:40:22 DEBUG     invoke() not possible: 
-16:40:22 DEBUG     select() not possible: 
-16:40:22 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
-16:40:22 DEBUG     done with a mouse click
-16:40:23 INFO    Clicking Text 'Components'
-16:40:23 DEBUG     invoke() not possible: 
-16:40:23 DEBUG     select() not possible: 
-16:40:23 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
-16:40:23 DEBUG     done with a mouse click
-16:40:23 INFO    Components opened
-16:40:24 INFO    Waiting for the page to finish loading...
-16:40:25 DEBUG     page has 535 controls
-16:40:28 INFO    Page loaded (535 controls)
-16:40:30 INFO    Components has 2 item(s): ['80006687', 'I50110']
-16:40:30 INFO    Component 1 of 2: 80006687
-16:40:30 INFO    ======================================================================
-16:40:30 INFO    COMPONENT 80006687
-16:40:32 INFO    --- open Setup Wizard for 80006687
-16:40:33 INFO    Right-clicking component '80006687'
-16:40:35 INFO    Clicking menu entry 'Dispense Component'
-16:40:35 INFO    Waiting for popup: Setup Wizard
-16:40:41 INFO      found: handle=6489476 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=628 program='iexplore.exe'
-16:40:41 INFO    --- fill in the Setup Wizard
-16:40:43 DEBUG     field for 'select module': type='ComboBox' name='' tooltip='' auto_id='cboModule' class='' pos=(783,397) size=563x31
-16:40:43 INFO    Selecting 'support' in dropdown 'cboModule'
-16:40:44 DEBUG     options seen: ['', 'Room-46-0040', 'Room-43-0046', 'Room-43-0064', 'Room-46-0200', 'Room-46-0240', 'Room-46-0241', 'Room-46-0251', 'Room-46-0252', 'Room-46-0332', 'Dispensary Room #1', 'Room-43-2043', 'Room-43-2025', 'Room-43-2026', 'Room-43-0040', 'Room-43-0211', 'Room-43-2034', 'Room-45-0201-B', 'Room-45-0403', 'Room-45-2600', 'Room-45-0200', 'Room-45-2401', 'Support', 'WH-6401-70']
-16:40:44 INFO      dropdown now shows 'Support'
-16:40:45 INFO    Clicking Button 'Next'
-16:40:45 DEBUG     done with invoke()
-16:40:49 DEBUG     field for 'container type': type='ComboBox' name='' tooltip='' auto_id='cboVesselType' class='' pos=(783,467) size=563x31
-16:40:49 INFO    Selecting 'no disp container' in dropdown 'cboVesselType'
-16:40:50 DEBUG     options seen: ['', '100L Trolley', '7 Day Container', 'Amber Nalgene Bottles', 'Amber Nalgene Carboys', 'Carboy', 'Glass Bottle', 'IBC', 'Nalgene Carboy', 'No Disp Container', 'Plastic Weigh Container', 'Powder Bag', 'Tube']
-16:40:50 INFO      dropdown now shows 'No Disp Container'
-16:40:51 DEBUG     field for 'printer': type='ComboBox' name='' tooltip='' auto_id='cboPrinter' class='' pos=(783,502) size=563x31
-16:40:51 INFO    Selecting 'hil205l' in dropdown 'cboPrinter'
-16:40:52 DEBUG     options seen: ['', 'FDBD230L', 'HIL205L', 'HIL206L']
-16:40:52 INFO      dropdown now shows 'HIL205L'
-16:40:53 INFO    Clicking Button 'Next'
-16:40:53 DEBUG     done with invoke()
-16:40:53 INFO    Waiting for popup: Comments
-16:40:57 INFO      found: handle=3804840 class='Internet Explorer_TridentDlgFrame' title='Comments\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0 -- Webpage Dialog' pid=628 program='iexplore.exe'
-16:40:58 INFO    Filling comment field (4 characters)
-16:40:58 DEBUG     comment set via UI Automation (no typing)
-16:41:00 INFO    Clicking Button 'Ok'
-16:41:00 DEBUG     done with invoke()
-16:41:00 INFO    Waiting for popup: Electronic Signature
-16:41:03 INFO      found: handle=6555688 class='Internet Explorer_TridentDlgFrame' title='Electronic Signature - DMI WD\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0 -- Webpage Dialog' pid=628 program='iexplore.exe'
-16:41:04 INFO    Filling Electronic Signature password field (3 characters)
-16:41:04 DEBUG     Electronic Signature password set via UI Automation (no typing)
-16:41:06 INFO    Clicking Button 'OK'
-16:41:06 DEBUG     done with invoke()
-16:41:06 INFO      Electronic Signature closed
-16:41:09 INFO    Clicking Button 'Next'
-16:41:09 DEBUG     done with invoke()
-16:41:12 INFO    Selecting 'clean or n/a' in dropdown 'Instruction1'
-16:41:14 DEBUG     options seen: ['', 'NOT CLEAN', 'CLEAN or N/A']
-16:41:14 INFO      dropdown now shows 'CLEAN or N/A'
-16:41:14 INFO    Selecting 'wiped down or n/a' in dropdown 'Instruction3'
-16:41:15 DEBUG     options seen: ['', 'WIPED DOWN or N/A', 'NOT WIPED DOWN']
-16:41:16 INFO      dropdown now shows 'WIPED DOWN or N/A'
-16:41:16 INFO    Selecting 'verified against prcd or n/a' in dropdown 'Instruction4'
-16:41:17 DEBUG     options seen: ['', 'Verified against PRCD or N/A', 'Not Verified']
-16:41:18 INFO      dropdown now shows 'Verified against PRCD or N/A'
-16:41:18 INFO    Selecting 'no or n/a' in dropdown 'Instruction6'
-16:41:19 DEBUG     options seen: ['', 'Yes', 'No or N/A']
-16:41:19 INFO      dropdown now shows 'No or N/A'
-16:41:20 INFO    Clicking Button 'Next'
-16:41:20 DEBUG     done with invoke()
-16:41:25 INFO      Setup Wizard closed
-16:41:25 INFO    Waiting for the page to finish loading...
-16:41:27 DEBUG     page has 831 controls
-16:41:32 INFO    Page loaded (831 controls)
-16:41:32 INFO    --- Select Source (lot)
-16:41:34 INFO    Clicking Button ' Select Source'
-16:41:34 DEBUG     done with invoke()
-16:41:34 INFO    Waiting for popup: Select Source signature
-16:41:37 INFO      found: handle=7277948 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=628 program='iexplore.exe'
-16:41:39 INFO    Filling Select Source signature password field (3 characters)
-16:41:39 DEBUG     Select Source signature password set via UI Automation (no typing)
-16:41:39 INFO    Filling Select Source signature text field (2 characters)
-16:41:39 DEBUG     Select Source signature text set via UI Automation (no typing)
-16:41:39 INFO    Filling Select Source signature password field (3 characters)
-16:41:39 DEBUG     Select Source signature password set via UI Automation (no typing)
-16:41:40 INFO    Clicking Button 'OK'
-16:41:40 DEBUG     done with invoke()
-16:41:40 INFO    Waiting for popup: Select Source Container
-16:41:42 INFO      found: handle=7343484 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=628 program='iexplore.exe'
-16:41:44 INFO    Opening 'Available' in the popup tree (click the label)
-16:41:45 INFO      1 item(s) under 'Available': ['80006687_lot300']
-16:41:45 INFO    Clicking first item under 'Available': '80006687_lot300'
-16:41:46 INFO    Opening '80006687_lot300' in the popup tree (click the label)
-16:41:46 INFO      10 item(s) under '80006687_lot300': ['1 Available: -1,000.000 GM', '2 Available: 1,000.000 GM', '3 Available: 1,000.000 GM', '4 Available: 1,000.000 GM', '5 Available: 1,000.000 GM', '6 Available: 1,000.000 GM', '7 Available: 1,000.000 GM', '8 Available: 1,000.000 GM', '9 Available: 1,000.000 GM', '10 Available: 1,000.000 GM']
-16:41:46 INFO    Clicking first item of the new list: '1 Available: -1,000.000 GM'
-16:41:49 INFO    Clicking Button 'Ok'
-16:41:49 DEBUG     done with invoke()
-16:41:49 INFO      Select Source Container closed
-16:41:54 INFO    Lot field now: '80006687_lot300'
-16:41:54 INFO    --- enter Tare and Net weight
-16:41:57 INFO    Required Qty = '500'
-16:41:59 DEBUG     'tare wt' field (by ID): type='Edit' name='' tooltip='' auto_id='txtTareWght' class='' pos=(1391,517) size=140x26
-16:41:59 INFO    Typing '00' into 'txtTareWght'
-16:41:59 DEBUG     field: type='Edit' name='' tooltip='' auto_id='txtTareWght' class='' pos=(1391,517) size=140x26
-16:42:00 DEBUG     field has no focus yet (attempt 1 of 5)
-16:42:01 DEBUG     field has no focus yet (attempt 2 of 5)
-16:42:03 DEBUG     field has no focus yet (attempt 3 of 5)
-16:42:06 DEBUG     field has no focus yet (attempt 4 of 5)
-16:42:09 DEBUG     field has no focus yet (attempt 5 of 5)
-16:42:09 DEBUG     field enabled=False, foreground window=6423898
-16:42:09 INFO      field doesn't report focus; double-clicking it and typing anyway
-16:42:09 ERROR   The script stopped with an error:
+16:45:20 INFO    Log file: C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\edge_login.log
+16:45:20 DEBUG   Python 3.11.4, pywinauto backend uia
+16:45:20 INFO    Monitor 1: main, usable area (0, 0, 1920, 1032)
+16:45:20 INFO    Monitor 2: secondary, usable area (1920, 0, 4480, 1392)
+16:45:20 INFO    Console moved to the secondary monitor at (1920, 0)
+16:45:23 INFO    Order number: BAKA_25NOV26_20005066_SB5
+16:45:23 DEBUG   Username length 2, password length 3 (values not logged)
+16:45:24 INFO    Ignoring 10 window(s) that were already open
+16:45:24 INFO    Starting Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+16:45:24 DEBUG   Command: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --new-window <URL hidden>
+16:45:24 INFO    Edge window moved to the main monitor: handle=3277358 class='Chrome_WidgetWin_1' title='Untitled - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
+16:45:24 INFO    Waiting up to 60 s for the login popup...
+16:45:25 INFO    New window: handle=3277358 class='Chrome_WidgetWin_1' title='Untitled - Work - Microsoft\u200b Edge' pid=4132 program='msedge.exe'
+16:45:25 INFO      contains 2 text field(s)
+16:45:25 DEBUG       type='Edit' name='Address and search bar' class='OmniboxViewViews' auto_id='view_1017' password=False
+16:45:25 DEBUG       type='Edit' name='' class='Textfield' auto_id='' password=False
+16:45:25 DEBUG   New window (ignored, class not in POPUP_CLASSES): handle=3607304 class='PaintPriority' title='' pid=8380 program='iexplore.exe'
+16:45:28 INFO    New window: handle=4787080 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:45:28 INFO      contains 0 text field(s)
+16:45:31 INFO    New window: handle=4787080 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:45:31 INFO      contains 3 text field(s)
+16:45:31 DEBUG       type='Edit' name='' class='' auto_id='txtMessage' password=False
+16:45:31 DEBUG       type='Edit' name='Logon ID:' class='' auto_id='txtLogin' password=False
+16:45:31 DEBUG       type='Edit' name='Password:' class='' auto_id='txtPassword' password=True
+16:45:31 INFO    Login fields found after 6.1 s (5 checks)
+16:45:31 INFO    Using window: handle=4787080 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:45:31 INFO    Filling username field (2 characters)
+16:45:31 DEBUG     username set via UI Automation (no typing)
+16:45:31 INFO    Filling password field (3 characters)
+16:45:31 DEBUG     password set via UI Automation (no typing)
+16:45:31 DEBUG   Buttons in login window: ['Open', 'Change Password', 'Comments', 'OK', 'Cancel', 'Close']
+16:45:31 INFO    Pressing button 'OK'
+16:45:31 INFO    Login submitted.
+16:45:31 INFO    Looking for the 'orders' tab...
+16:45:37 INFO    Clicking Button 'Orders'
+16:45:37 DEBUG     done with invoke()
+16:45:37 INFO    Waiting for the page to finish loading...
+16:45:38 DEBUG     page has 95 controls
+16:45:39 DEBUG     page has 152 controls
+16:45:42 DEBUG     page has 161 controls
+16:45:43 DEBUG     page has 331 controls
+16:45:46 INFO    Page loaded (331 controls)
+16:45:46 INFO    Step 3: Quick Search for order 'BAKA_25NOV26_20005066_SB5'
+16:45:47 DEBUG     magnifier: type='Image' name='' tooltip='' auto_id='' class='' pos=(185,197) size=16x16
+16:45:47 INFO    Clicking Image ''
+16:45:47 DEBUG     invoke() not possible: 
+16:45:47 DEBUG     select() not possible: 
+16:45:47 DEBUG     click() not possible: 'UIAWrapper' object has no attribute 'click'
+16:45:47 DEBUG     done with a mouse click
+16:45:48 INFO    Popup opened: handle=6555552 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:45:49 WARNING No field named like 'order number'; using the first visible field ('')
+16:45:49 INFO    Filling order number field (25 characters)
+16:45:49 DEBUG     order number set via UI Automation (no typing)
+16:45:49 DEBUG   Buttons in Quick Search: ['Find', 'Cancel', 'Minimize', 'Maximize', 'Close']
+16:45:49 INFO    Clicking Button 'Find'
+16:45:49 DEBUG     done with invoke()
+16:45:50 INFO    Quick Search closed
+16:45:50 INFO    Step 4: opening the order in the tree
+16:45:52 INFO    Clicking Text 'BAKA_25NOV26_20005066_SB5'
+16:45:52 DEBUG     invoke() not possible: 
+16:45:52 DEBUG     select() not possible: 
+16:45:52 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
+16:45:52 DEBUG     done with a mouse click
+16:45:54 INFO    Clicking Text 'General'
+16:45:54 DEBUG     invoke() not possible: 
+16:45:54 DEBUG     select() not possible: 
+16:45:54 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
+16:45:54 DEBUG     done with a mouse click
+16:45:55 INFO    Clicking Text 'Components'
+16:45:55 DEBUG     invoke() not possible: 
+16:45:55 DEBUG     select() not possible: 
+16:45:55 DEBUG     click() not possible: 'StaticWrapper' object has no attribute 'click'
+16:45:56 DEBUG     done with a mouse click
+16:45:56 INFO    Components opened
+16:45:57 INFO    Waiting for the page to finish loading...
+16:45:58 DEBUG     page has 537 controls
+16:46:01 INFO    Page loaded (537 controls)
+16:46:04 INFO    Components has 2 item(s): ['80006687', 'I50110']
+16:46:04 INFO    Component 1 of 2: 80006687
+16:46:04 INFO    ======================================================================
+16:46:04 INFO    COMPONENT 80006687
+16:46:06 INFO    --- open Setup Wizard for 80006687
+16:46:06 INFO    Right-clicking component '80006687'
+16:46:09 INFO    Clicking menu entry 'Dispense Component'
+16:46:09 INFO    Waiting for popup: Setup Wizard
+16:46:13 INFO      found: handle=5114760 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:46:13 INFO    --- fill in the Setup Wizard
+16:46:15 DEBUG     field for 'select module': type='ComboBox' name='' tooltip='' auto_id='cboModule' class='' pos=(783,397) size=563x31
+16:46:15 INFO    Selecting 'support' in dropdown 'cboModule'
+16:46:16 DEBUG     options seen: ['', 'Room-46-0040', 'Room-43-0046', 'Room-43-0064', 'Room-46-0200', 'Room-46-0240', 'Room-46-0241', 'Room-46-0251', 'Room-46-0252', 'Room-46-0332', 'Dispensary Room #1', 'Room-43-2043', 'Room-43-2025', 'Room-43-2026', 'Room-43-0040', 'Room-43-0211', 'Room-43-2034', 'Room-45-0201-B', 'Room-45-0403', 'Room-45-2600', 'Room-45-0200', 'Room-45-2401', 'Support', 'WH-6401-70']
+16:46:17 INFO      dropdown now shows 'Support'
+16:46:17 INFO    Clicking Button 'Next'
+16:46:17 DEBUG     done with invoke()
+16:46:21 DEBUG     field for 'container type': type='ComboBox' name='' tooltip='' auto_id='cboVesselType' class='' pos=(783,467) size=563x31
+16:46:21 INFO    Selecting 'no disp container' in dropdown 'cboVesselType'
+16:46:22 DEBUG     options seen: ['', '100L Trolley', '7 Day Container', 'Amber Nalgene Bottles', 'Amber Nalgene Carboys', 'Carboy', 'Glass Bottle', 'IBC', 'Nalgene Carboy', 'No Disp Container', 'Plastic Weigh Container', 'Powder Bag', 'Tube']
+16:46:22 INFO      dropdown now shows 'No Disp Container'
+16:46:23 DEBUG     field for 'printer': type='ComboBox' name='' tooltip='' auto_id='cboPrinter' class='' pos=(783,502) size=563x31
+16:46:23 INFO    Selecting 'hil205l' in dropdown 'cboPrinter'
+16:46:24 DEBUG     options seen: ['', 'FDBD230L', 'HIL205L', 'HIL206L']
+16:46:24 INFO      dropdown now shows 'HIL205L'
+16:46:25 INFO    Clicking Button 'Next'
+16:46:25 DEBUG     done with invoke()
+16:46:25 INFO    Waiting for popup: Comments
+16:46:29 INFO      found: handle=5770292 class='Internet Explorer_TridentDlgFrame' title='Comments\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0 -- Webpage Dialog' pid=8380 program='iexplore.exe'
+16:46:31 INFO    Filling comment field (4 characters)
+16:46:31 DEBUG     comment set via UI Automation (no typing)
+16:46:33 INFO    Clicking Button 'Ok'
+16:46:33 DEBUG     done with invoke()
+16:46:33 INFO    Waiting for popup: Electronic Signature
+16:46:37 INFO      found: handle=6555014 class='Internet Explorer_TridentDlgFrame' title='Electronic Signature - DMI WD\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0\xa0 -- Webpage Dialog' pid=8380 program='iexplore.exe'
+16:46:39 INFO    Filling Electronic Signature password field (3 characters)
+16:46:39 DEBUG     Electronic Signature password set via UI Automation (no typing)
+16:46:41 INFO    Clicking Button 'OK'
+16:46:41 DEBUG     done with invoke()
+16:46:41 INFO      Electronic Signature closed
+16:46:45 INFO    Clicking Button 'Next'
+16:46:45 DEBUG     done with invoke()
+16:46:48 INFO    Selecting 'clean or n/a' in dropdown 'Instruction1'
+16:46:49 DEBUG     options seen: ['', 'NOT CLEAN', 'CLEAN or N/A']
+16:46:50 INFO      dropdown now shows 'CLEAN or N/A'
+16:46:50 INFO    Selecting 'wiped down or n/a' in dropdown 'Instruction3'
+16:46:51 DEBUG     options seen: ['', 'WIPED DOWN or N/A', 'NOT WIPED DOWN']
+16:46:52 INFO      dropdown now shows 'WIPED DOWN or N/A'
+16:46:52 INFO    Selecting 'verified against prcd or n/a' in dropdown 'Instruction4'
+16:46:53 DEBUG     options seen: ['', 'Verified against PRCD or N/A', 'Not Verified']
+16:46:53 INFO      dropdown now shows 'Verified against PRCD or N/A'
+16:46:53 INFO    Selecting 'no or n/a' in dropdown 'Instruction6'
+16:46:54 DEBUG     options seen: ['', 'Yes', 'No or N/A']
+16:46:55 INFO      dropdown now shows 'No or N/A'
+16:46:55 INFO    Clicking Button 'Next'
+16:46:55 DEBUG     done with invoke()
+16:46:56 INFO      Setup Wizard closed
+16:46:56 INFO    Waiting for the page to finish loading...
+16:46:59 DEBUG     page has 833 controls
+16:47:03 INFO    Page loaded (833 controls)
+16:47:03 INFO    --- Select Source (lot)
+16:47:06 INFO    Clicking Button ' Select Source'
+16:47:06 DEBUG     done with invoke()
+16:47:06 INFO    Waiting for popup: Select Source signature
+16:47:08 INFO      found: handle=5770926 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:47:10 INFO    Filling Select Source signature password field (3 characters)
+16:47:10 DEBUG     Select Source signature password set via UI Automation (no typing)
+16:47:10 INFO    Filling Select Source signature text field (2 characters)
+16:47:10 DEBUG     Select Source signature text set via UI Automation (no typing)
+16:47:10 INFO    Filling Select Source signature password field (3 characters)
+16:47:10 DEBUG     Select Source signature password set via UI Automation (no typing)
+16:47:11 INFO    Clicking Button 'OK'
+16:47:11 DEBUG     done with invoke()
+16:47:11 INFO    Waiting for popup: Select Source Container
+16:47:12 INFO      found: handle=5836462 class='Alternate Modal Top Most' title='»DSM 1-2« Syncade VAL 6.8.3 AP02 On-Call:41703570 - Work - Microsoft\u200b Edge' pid=8380 program='iexplore.exe'
+16:47:15 INFO    Opening 'Available' in the popup tree (click the label)
+16:47:15 INFO      1 item(s) under 'Available': ['80006687_lot300']
+16:47:15 INFO    Clicking first item under 'Available': '80006687_lot300'
+16:47:16 INFO    Opening '80006687_lot300' in the popup tree (click the label)
+16:47:17 INFO      10 item(s) under '80006687_lot300': ['1 Available: -1,000.000 GM', '2 Available: 1,000.000 GM', '3 Available: 1,000.000 GM', '4 Available: 1,000.000 GM', '5 Available: 1,000.000 GM', '6 Available: 1,000.000 GM', '7 Available: 1,000.000 GM', '8 Available: 1,000.000 GM', '9 Available: 1,000.000 GM', '10 Available: 1,000.000 GM']
+16:47:17 INFO    Clicking first item of the new list: '1 Available: -1,000.000 GM'
+16:47:19 INFO    Clicking Button 'Ok'
+16:47:19 DEBUG     done with invoke()
+16:47:20 INFO      Select Source Container closed
+16:47:23 INFO    Lot field now: '80006687_lot300'
+16:47:23 INFO    --- enter Tare and Net weight
+16:47:27 INFO    Required Qty = '500'
+16:47:30 DEBUG     'tare wt' field (by ID): type='Edit' name='' tooltip='' auto_id='txtTareWght' class='' pos=(1391,517) size=140x26
+16:47:30 INFO    Typing '00' into 'txtTareWght'
+16:47:30 DEBUG     field: type='Edit' name='' tooltip='' auto_id='txtTareWght' class='' pos=(1391,517) size=140x26
+16:47:31 DEBUG     field has no focus yet (attempt 1 of 5)
+16:47:33 DEBUG     field has no focus yet (attempt 2 of 5)
+16:47:35 DEBUG     field has no focus yet (attempt 3 of 5)
+16:47:37 DEBUG     field has no focus yet (attempt 4 of 5)
+16:47:40 DEBUG     field has no focus yet (attempt 5 of 5)
+16:47:40 DEBUG     field enabled=False, foreground window=3277358
+16:47:40 INFO      field doesn't report focus; double-clicking it and typing anyway
+16:47:41 INFO      tare wt now shows ''
+16:47:43 DEBUG     'net wt' field (by ID): type='Edit' name='' tooltip='' auto_id='txtNetWt' class='' pos=(1387,563) size=138x26
+16:47:44 INFO    Typing '500' into 'txtNetWt'
+16:47:44 DEBUG     field: type='Edit' name='' tooltip='' auto_id='txtNetWt' class='' pos=(1387,563) size=138x26
+16:47:45 INFO      net wt now shows ''
+16:48:03 WARNING 'Press Complete' message not seen - check the weights!
+16:48:03 ERROR   The script stopped with an error:
 Traceback (most recent call last):
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 2128, in <module>
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 2146, in <module>
     main()
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 2120, in main
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 2138, in main
     dispense_component(edge_win, order_no, item_name,
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 2038, in dispense_component
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 2056, in dispense_component
     enter_weights(edge_win)
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 1736, in enter_weights
-    type_into(edge_win, field, value)
-  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 1235, in type_into
-    edit.type_keys(keys, with_spaces=True, pause=0.01, set_foreground=False)
-  File "C:\Users\dkbkalus\AppData\Roaming\Python\Python311\site-packages\pywinauto\base_wrapper.py", line 937, in type_keys
-    self.verify_actionable()
-  File "C:\Users\dkbkalus\AppData\Roaming\Python\Python311\site-packages\pywinauto\base_wrapper.py", line 681, in verify_actionable
-    self.verify_enabled()
-  File "C:\Users\dkbkalus\AppData\Roaming\Python\Python311\site-packages\pywinauto\base_wrapper.py", line 692, in verify_enabled
-    raise ElementNotEnabled()
-pywinauto.base_wrapper.ElementNotEnabled
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 1772, in enter_weights
+    wait_for(lambda: page_controls(edge_win),
+  File "C:\Users\dkbkalus\OneDrive - FUJIFILM\pythonS\Scripts\Automated Browser Functions\dispensing.py", line 1116, in wait_for
+    raise TimeoutError(f"{desc} not found within {timeout} s")
+TimeoutError: 'Press Complete' message not found within 15 s
