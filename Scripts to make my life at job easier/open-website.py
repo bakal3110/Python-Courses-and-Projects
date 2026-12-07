@@ -37,6 +37,11 @@ try:
     from site_config import URL          # keep the real link in site_config.py
 except ImportError:
     URL = "https://your-site-here"       # placeholder if site_config.py is missing
+try:
+    # Optional, also in site_config.py: the second (verifier) user's login
+    from site_config import VERIFIER_ID, VERIFIER_PASSWORD
+except ImportError:
+    pass                                  # asked for in the console instead
 LOGIN_TIMEOUT = 60                       # seconds to wait for the popup
 POLL_INTERVAL = 1.0                      # seconds between checks
 
@@ -76,6 +81,22 @@ TREE_PANE_SUFFIX = "/om/main/tree.aspx"
 SEARCH_RESULTS_NODE = "search results"
 TREE_PATH_AFTER_ORDER = ["general", "components"]
 TREE_TIMEOUT = 30                     # seconds to wait for each tree node
+
+# Step 5: dispensing each component ------------------------------------------
+MAX_ITEMS = 1            # how many components to process (None = all). Start with 1!
+CONFIRM_STEPS = True     # pause in the console before each step (press Enter)
+STEP_TIMEOUT = 60        # seconds to wait for each popup / view
+
+CONTEXT_MENU_ITEM = "dispense component"
+WIZARD_MODULE = "support"
+WIZARD_CONTAINER_TYPE = "no disp container"
+WIZARD_PRINTER = "hil205l"
+COMMENT_TEXT = "Test"
+# Answers for the 6 checklist dropdowns, top to bottom (None = leave as is):
+CHECKLIST_ANSWERS = ["clean or n/a", None, "wiped down or n/a",
+                     "verified against prcd or n/a", None, "no or n/a"]
+TARE_WEIGHT = "00"
+COMPLETE_MESSAGE = "to finish the dispensing operation"
 
 USERNAME_NAMES = {"username", "user name", "user", "email", "brugernavn"}
 PASSWORD_NAMES = {"password", "adgangskode"}
@@ -881,6 +902,482 @@ def submit(win, pass_edit) -> None:
         log.warning("Password field lost focus; Enter was NOT sent")
 
 
+# ======================================================= step 5: dispensing ===
+# Generic helpers -------------------------------------------------------------
+def name_of(ctrl) -> str:
+    try:
+        return (ctrl.element_info.name or "").strip()
+    except Exception:
+        return ""
+
+
+def ctype(ctrl) -> str:
+    try:
+        return ctrl.element_info.control_type
+    except Exception:
+        return ""
+
+
+def safe_descendants(win) -> list:
+    try:
+        return win.descendants()
+    except Exception:
+        return []
+
+
+def find_by_name(controls, text: str, types=None, exact: bool = False):
+    want = text.lower()
+    for c in controls:
+        try:
+            if types and ctype(c) not in types:
+                continue
+            if not is_shown(c):
+                continue
+            n = name_of(c).lower()
+            if (n == want) if exact else (want in n):
+                return c
+        except Exception:
+            continue
+    return None
+
+
+def has_text(win, text: str) -> bool:
+    return find_by_name(safe_descendants(win), text) is not None
+
+
+def field_by_label(controls, label: str, types):
+    """A field whose own name contains `label`, or the nearest field to the
+    right of (or just below) a text label containing `label`."""
+    direct = find_by_name(controls, label, types=types)
+    if direct is not None:
+        return direct
+    lab = find_by_name(controls, label, types=("Text",))
+    if lab is None:
+        return None
+    lx, ly, lr, lb = rect_of(lab)
+    lmid = (ly + lb) / 2
+    best, best_d = None, 10**9
+    for f in controls:
+        try:
+            if ctype(f) not in types or not is_shown(f):
+                continue
+            fl, ft, fr, fb = rect_of(f)
+            if fl >= lr - 5 and abs((ft + fb) / 2 - lmid) <= 15:
+                d = fl - lr                      # same row, to the right
+            elif ft >= lb - 5 and abs(fl - lx) <= 60:
+                d = 1000 + (ft - lb)             # just below
+            else:
+                continue
+            if d < best_d:
+                best, best_d = f, d
+        except Exception:
+            continue
+    return best
+
+
+def wait_for(get_controls, finder, desc: str, timeout: float = STEP_TIMEOUT):
+    """Call finder(controls) until it returns something."""
+    end = time.time() + timeout
+    while time.time() < end:
+        result = finder(get_controls())
+        if result is not None:
+            return result
+        time.sleep(0.5)
+    raise TimeoutError(f"{desc} not found within {timeout} s")
+
+
+def window_stable(win, timeout: float = 30, checks: int = 2) -> None:
+    """Wait until a popup's content stops changing (view finished loading)."""
+    end = time.time() + timeout
+    last, stable = -1, 0
+    while time.time() < end:
+        n = len(safe_descendants(win))
+        if n == last and n > 0:
+            stable += 1
+            if stable >= checks:
+                return
+        else:
+            stable = 0
+        last = n
+        time.sleep(1)
+
+
+def edits_of(win) -> list:
+    return [e for e in safe_descendants(win) if ctype(e) == "Edit" and is_shown(e)]
+
+
+def wait_popup(before: set, predicate, desc: str, timeout: float = STEP_TIMEOUT):
+    """Wait for a new popup window for which predicate(window) is true."""
+    log.info("Waiting for popup: %s", desc)
+    end = time.time() + timeout
+    while time.time() < end:
+        for win in new_windows(before):
+            try:
+                if (win.element_info.class_name in POPUP_CLASSES
+                        and win.is_visible() and predicate(win)):
+                    log.info("  found: %s", describe_window(win))
+                    return win
+            except Exception:
+                continue
+        time.sleep(0.5)
+    for win in new_windows(before):
+        try:
+            if win.element_info.class_name in POPUP_CLASSES:
+                dump_window(win, f"while waiting for {desc}")
+        except Exception:
+            pass
+    raise TimeoutError(f"Popup '{desc}' did not appear within {timeout} s")
+
+
+def wait_closed(win, desc: str, timeout: float = STEP_TIMEOUT) -> None:
+    end = time.time() + timeout
+    while window_alive(win) and time.time() < end:
+        time.sleep(0.5)
+    if window_alive(win):
+        dump_window(win, f"{desc} still open")
+        raise TimeoutError(f"{desc} did not close within {timeout} s")
+    log.info("  %s closed", desc)
+
+
+def press_button(win, names, desc: str = "") -> None:
+    """Click the first visible button whose name starts with one of `names`."""
+    names = [n.lower() for n in names]
+    buttons = [b for b in safe_descendants(win)
+               if ctype(b) == "Button" and is_shown(b)]
+    for b in buttons:
+        n = name_of(b).lower()
+        if any(n.startswith(x) for x in names):
+            click(win, b)
+            return
+    log.debug("Buttons available: %s", [name_of(b) for b in buttons])
+    raise LookupError(f"Button {names} not found {desc}")
+
+
+def type_into(win, edit, text: str, tab_after: bool = True) -> None:
+    """Real keystrokes (fires the page's change events), then Tab to leave."""
+    log.info("Typing %r into %r", text, name_of(edit))
+    win.set_focus()
+    edit.click_input(double=True)
+    time.sleep(0.2)
+    if not edit.has_keyboard_focus():
+        raise RuntimeError(f"Field {name_of(edit)!r} did not get focus - not typing")
+    keys = "^a{BACKSPACE}" + escape_keys(text) + ("{TAB}" if tab_after else "")
+    edit.type_keys(keys, with_spaces=True, pause=0.03, set_foreground=False)
+
+
+def read_value(edit) -> str:
+    for getter in (lambda: edit.get_value(),
+                   lambda: edit.iface_value.CurrentValue,
+                   lambda: edit.window_text()):
+        try:
+            value = getter()
+            if value is not None:
+                return str(value).strip()
+        except Exception:
+            continue
+    return ""
+
+
+def select_option(win, combo, option: str) -> None:
+    """Pick an entry in a dropdown, like a user would (open + click)."""
+    want = option.lower()
+    log.info("Selecting %r in dropdown %r", option, name_of(combo))
+    try:
+        combo.set_focus()            # also scrolls it into view
+    except Exception:
+        pass
+    try:
+        combo.expand()
+    except Exception as exc:
+        log.debug("  expand() failed: %s", exc)
+    time.sleep(0.5)
+
+    items = [i for i in safe_descendants(combo) if ctype(i) == "ListItem"]
+    target = (next((i for i in items if name_of(i).lower() == want), None)
+              or next((i for i in items if want in name_of(i).lower()), None))
+    if target is None:
+        log.debug("  options: %s", [name_of(i) for i in items])
+        try:
+            combo.collapse()
+        except Exception:
+            pass
+        raise LookupError(f"Option {option!r} not in dropdown {name_of(combo)!r}")
+
+    try:
+        if is_shown(target):
+            target.click_input()          # real click fires the page's events
+        else:
+            target.select()
+    except Exception as exc:
+        log.debug("  click failed (%s); using select()", exc)
+        target.select()
+    time.sleep(0.5)
+    try:
+        combo.collapse()
+    except Exception:
+        pass
+    log.debug("  dropdown now shows %r", read_value(combo) or name_of(combo))
+
+
+def confirm(step: str) -> None:
+    if not CONFIRM_STEPS:
+        log.info("--- %s", step)
+        return
+    answer = input(f"\n>>> Next: {step}. Press Enter to run it, or type s to stop: ")
+    if answer.strip().lower() == "s":
+        raise KeyboardInterrupt("Stopped by user")
+    log.info("--- %s", step)
+
+
+# Signature popups --------------------------------------------------------------
+def has_password(win) -> bool:
+    return any(is_password_field(e) for e in edits_of(win))
+
+
+def sign(before: set, fields: list, desc: str):
+    """
+    Fill an electronic-signature popup.
+    `fields` is a list of ("password" | "text", value) in tab order, starting
+    at the first password field (the one that has focus).
+    """
+    win = wait_popup(before, has_password, desc)
+    window_stable(win, timeout=10)
+    edits = edits_of(win)
+    start = next(i for i, e in enumerate(edits) if is_password_field(e))
+    if fields[0][0] == "text":
+        # Signature starting with a Logon ID: the text field before the password
+        start = max(0, start - 1)
+    targets = edits[start:start + len(fields)]
+    if len(targets) < len(fields):
+        dump_window(win, desc)
+        raise LookupError(f"{desc}: expected {len(fields)} fields, found {len(targets)}")
+    for (kind, value), edit in zip(fields, targets):
+        fill(win, edit, value, f"{desc} {kind}")
+    before_ok = current_window_handles()
+    try:
+        press_button(win, ["ok", "sign", "submit"], desc)
+    except LookupError:
+        targets[-1].type_keys("{ENTER}", set_foreground=False)
+    return win, before_ok
+
+
+# The dispensing flow for one component --------------------------------------
+def tree_components(edge_win, order_no: str):
+    """Make sure order > General > Components is open; return the node."""
+    for item in tree_items(edge_win):
+        if name_of(item).lower() == "components":
+            return item
+    return open_components(edge_win, order_no)
+
+
+def start_dispense(edge_win, item) -> object:
+    """Right-click the component, choose 'Dispense Component', return wizard."""
+    before = current_window_handles()
+    log.info("Right-clicking component %r", name_of(item))
+    edge_win.set_focus()
+    item.click_input(button="right")
+    time.sleep(1)
+
+    def menu_entry(_):
+        hit = find_by_name(page_controls(edge_win), CONTEXT_MENU_ITEM)
+        if hit is not None:
+            return hit
+        for win in new_windows(before):          # menu as its own window
+            hit = find_by_name(safe_descendants(win), CONTEXT_MENU_ITEM)
+            if hit is not None:
+                return hit
+        return None
+
+    entry = wait_for(lambda: None, menu_entry, "context menu entry", timeout=10)
+    log.info("Clicking menu entry %r", name_of(entry))
+    entry.click_input()
+    return wait_popup(before, lambda w: has_text(w, "select module"), "Setup Wizard")
+
+
+def wizard_select(wizard, label: str, option: str) -> None:
+    combo = wait_for(lambda: safe_descendants(wizard),
+                     lambda cs: field_by_label(cs, label, ("ComboBox",)),
+                     f"dropdown '{label}'")
+    select_option(wizard, combo, option)
+
+
+def run_wizard(wizard, password: str) -> None:
+    window_stable(wizard, timeout=20)
+    wizard_select(wizard, "select module", WIZARD_MODULE)
+    press_button(wizard, ["next"], "in Setup Wizard")
+
+    # View 2: container type + printer
+    wait_for(lambda: safe_descendants(wizard),
+             lambda cs: find_by_name(cs, "container type"), "'Container Type' view")
+    window_stable(wizard, timeout=20)
+    wizard_select(wizard, "container type", WIZARD_CONTAINER_TYPE)
+    wizard_select(wizard, "printer", WIZARD_PRINTER)
+
+    before = current_window_handles()
+    press_button(wizard, ["next"], "in Setup Wizard")
+    comments = wait_popup(before, lambda w: not has_password(w) and edits_of(w),
+                          "Comments")
+    window_stable(comments, timeout=10)
+    def area(e):
+        left, top, right, bottom = rect_of(e)
+        return (right - left) * (bottom - top)
+    big = max(edits_of(comments), key=area)      # the big comment box
+    fill(comments, big, COMMENT_TEXT, "comment")
+    before = current_window_handles()
+    press_button(comments, ["ok"], "in Comments")
+    esig, _ = sign(before, [("password", password)], "Electronic Signature")
+    wait_closed(esig, "Electronic Signature")
+    if window_alive(comments):
+        wait_closed(comments, "Comments")
+
+    # View 3: just press Next once it has loaded
+    window_stable(wizard, timeout=30)
+    press_button(wizard, ["next"], "in Setup Wizard")
+
+    # View 4: six checklist dropdowns
+    def six_combos(cs):
+        combos = [c for c in cs if ctype(c) == "ComboBox"]
+        return combos if len(combos) >= len(CHECKLIST_ANSWERS) else None
+    combos = wait_for(lambda: safe_descendants(wizard), six_combos, "checklist dropdowns")
+    window_stable(wizard, timeout=20)
+    combos = sorted(six_combos(safe_descendants(wizard)), key=lambda c: rect_of(c)[1])
+    for combo, answer in zip(combos, CHECKLIST_ANSWERS):
+        if answer:
+            select_option(wizard, combo, answer)
+    press_button(wizard, ["next"], "in Setup Wizard")
+
+    # Optional 'hygroscopic' view, then the wizard closes.
+    end = time.time() + STEP_TIMEOUT
+    while window_alive(wizard) and time.time() < end:
+        if has_text(wizard, "hygroscopic"):
+            log.info("Hygroscopic view shown - pressing Next")
+            window_stable(wizard, timeout=10)
+            press_button(wizard, ["next"], "on hygroscopic view")
+            time.sleep(2)
+        time.sleep(1)
+    wait_closed(wizard, "Setup Wizard", timeout=5)
+
+
+def select_source(edge_win, password: str, verifier_id: str, verifier_pw: str) -> None:
+    btn = wait_for(lambda: page_controls(edge_win),
+                   lambda cs: find_by_name(cs, "select source", types=("Button",)),
+                   "'Select Source' button")
+    before = current_window_handles()
+    click(edge_win, btn)
+    esig, before_ok = sign(before, [("password", password), ("text", verifier_id),
+                                    ("password", verifier_pw)],
+                           "Select Source signature")
+
+    src = wait_popup(before_ok, lambda w: has_text(w, "available"),
+                     "Select Source Container")
+    window_stable(src, timeout=15)
+    available = find_by_name(safe_descendants(src), "available")
+    click(src, available)
+    window_stable(src, timeout=15)
+    dump_window(src, "Select Source Container after 'Available'")
+
+    row_types = ("ListItem", "DataItem", "TreeItem", "Hyperlink")
+
+    def rows():
+        return [c for c in safe_descendants(src)
+                if ctype(c) in row_types and is_shown(c)
+                and rect_of(c)[1] > rect_of(available)[3]]
+
+    first = wait_for(lambda: None, lambda _: (sorted(rows(), key=lambda c: (
+        rect_of(c)[1], rect_of(c)[0])) or [None])[0], "first item in list")
+    known = {(name_of(c), rect_of(c)) for c in rows()}
+    log.info("Clicking first item %r", name_of(first))
+    first.click_input()
+    window_stable(src, timeout=15)
+    dump_window(src, "Select Source Container after first item")
+
+    new_rows = sorted([c for c in rows() if (name_of(c), rect_of(c)) not in known],
+                      key=lambda c: (rect_of(c)[1], rect_of(c)[0]))
+    if not new_rows:
+        raise LookupError("No new list appeared after clicking the first item "
+                          "(see the popup dump in the log)")
+    log.info("Clicking first item of the new list %r", name_of(new_rows[0]))
+    new_rows[0].click_input()
+    time.sleep(1)
+    press_button(src, ["ok"], "in Select Source Container")
+    wait_closed(src, "Select Source Container")
+
+    lot = field_by_label(page_controls(edge_win), "lot", ("Edit",))
+    log.info("Lot field now: %r", read_value(lot) if lot else "<not found>")
+
+
+def enter_weights(edge_win) -> None:
+    controls = page_controls(edge_win)
+    qty_field = field_by_label(controls, "required qty", ("Edit",))
+    if qty_field is None:
+        raise LookupError("'Required Qty' field not found")
+    qty = read_value(qty_field)
+    log.info("Required Qty = %r", qty)
+    if not qty:
+        raise ValueError("Required Qty is empty")
+
+    tare = field_by_label(page_controls(edge_win), "tare wt", ("Edit",))
+    type_into(edge_win, tare, TARE_WEIGHT)
+    time.sleep(1.5)
+    net = field_by_label(page_controls(edge_win), "net wt", ("Edit",))
+    type_into(edge_win, net, qty)
+    time.sleep(1.5)
+
+    try:
+        wait_for(lambda: page_controls(edge_win),
+                 lambda cs: find_by_name(cs, COMPLETE_MESSAGE),
+                 "'Press Complete' message", timeout=15)
+        log.info("'Press Complete' message is shown")
+    except TimeoutError:
+        log.warning("'Press Complete' message not seen - check the weights!")
+        raise
+
+
+def complete(edge_win, password: str, verifier_id: str, verifier_pw: str) -> None:
+    btn = wait_for(lambda: page_controls(edge_win),
+                   lambda cs: find_by_name(cs, "complete", types=("Button",), exact=True),
+                   "'Complete' button")
+    before = current_window_handles()
+    click(edge_win, btn)
+    comments = wait_popup(before, lambda w: has_text(w, "return to inv"), "Comments")
+    window_stable(comments, timeout=10)
+    before = current_window_handles()
+    press_button(comments, ["return to inv"], "in Comments")
+
+    esig1, before_ok = sign(before, [("password", password)], "Electronic Signature")
+    esig2, _ = sign(before_ok | {esig1.handle},
+                    [("text", verifier_id), ("password", verifier_pw)],
+                    "Electronic Signature (verifier)")
+    wait_closed(esig2, "Verifier signature")
+
+
+def dispense_component(edge_win, order_no: str, item_name: str,
+                       password: str, verifier_id: str, verifier_pw: str) -> None:
+    log.info("=" * 70)
+    log.info("COMPONENT %s", item_name)
+    components = tree_components(edge_win, order_no)
+    item = next((c for c in children_of(edge_win, components)
+                 if name_of(c) == item_name), None)
+    if item is None:
+        raise LookupError(f"Component {item_name!r} not found under Components")
+
+    confirm(f"open Setup Wizard for {item_name}")
+    wizard = start_dispense(edge_win, item)
+    confirm("fill in the Setup Wizard")
+    run_wizard(wizard, password)
+
+    wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    confirm("Select Source (lot)")
+    select_source(edge_win, password, verifier_id, verifier_pw)
+    confirm("enter Tare and Net weight")
+    enter_weights(edge_win)
+    confirm("press Complete and sign")
+    complete(edge_win, password, verifier_id, verifier_pw)
+
+    wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    log.info("COMPONENT %s done", item_name)
+
+
 # -------------------------------------------------------------------- main ---
 def main() -> None:
     log.info("Log file: %s", LOG_FILE)
@@ -895,6 +1392,8 @@ def main() -> None:
 
     username = os.environ.get("SITE_USER") or input("Username: ")
     password = os.environ.get("SITE_PASS") or getpass("Password: ")
+    verifier_id = globals().get("VERIFIER_ID") or input("Verifier Logon ID: ")
+    verifier_pw = globals().get("VERIFIER_PASSWORD") or getpass("Verifier password: ")
     order_no = ""
     while not order_no:
         order_no = input("Order number: ").strip()
@@ -937,26 +1436,29 @@ def main() -> None:
     # ---- Step 4: Search Results > order > General > Components ------------
     components = open_components(edge_win, order_no)
 
-    # ---- Step 5 (preparation): record what the component list looks like --
+    # ---- Step 5: dispense every component ---------------------------------
     time.sleep(3)
     wait_for_page_stable(edge_win, PAGE_TIMEOUT)
     log_tree(edge_win, "after opening Components")
-    # The tree may have redrawn: look the Components node up again.
-    try:
-        rect_of(components)
-    except Exception:
-        components = wait_tree_item(edge_win, "components")
-    items = children_of(edge_win, components)
-    log.info("Components has %d item(s) in the tree:", len(items))
-    for i, item in enumerate(items, 1):
-        log.info("  %d. %s", i, item.element_info.name)
-    dump_page(edge_win, "after opening Components")
-    log.info("Done.")
+    components = tree_components(edge_win, order_no)
+    names = [name_of(c) for c in children_of(edge_win, components)]
+    log.info("Components has %d item(s): %s", len(names), names)
+    if MAX_ITEMS is not None:
+        names = names[:MAX_ITEMS]
+        log.info("Processing %d of them (MAX_ITEMS = %s)", len(names), MAX_ITEMS)
+
+    for i, item_name in enumerate(names, 1):
+        log.info("Component %d of %d: %s", i, len(names), item_name)
+        dispense_component(edge_win, order_no, item_name,
+                           password, verifier_id, verifier_pw)
+    log.info("All done: %d component(s) processed.", len(names))
 
 
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        log.warning("Stopped by the user.")
     except Exception:
         log.exception("The script stopped with an error:")
     finally:
