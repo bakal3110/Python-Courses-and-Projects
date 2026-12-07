@@ -23,19 +23,20 @@ Credentials:
 """
 
 import ctypes
-import io
 import logging
 import os
 import subprocess
 import sys
 import time
-from contextlib import redirect_stdout
 from ctypes import wintypes
 from getpass import getpass
 from pathlib import Path
 
 # ---------------------------------------------------------------- settings ---
-URL = "https://your-site-here"          # <- change this
+try:
+    from site_config import URL          # keep the real link in site_config.py
+except ImportError:
+    URL = "https://your-site-here"       # placeholder if site_config.py is missing
 LOGIN_TIMEOUT = 60                       # seconds to wait for the popup
 POLL_INTERVAL = 1.0                      # seconds between checks
 
@@ -53,8 +54,11 @@ EDGE_PATHS = [
 
 # Window classes that can host the login fields:
 #   Chrome_WidgetWin_1           -> Edge windows and Edge's own sign-in dialog
-#   Credential Dialog Xaml Host  -> Windows Security credential prompt
-POPUP_CLASSES = {"Chrome_WidgetWin_1", "Credential Dialog Xaml Host"}
+#   Credential Dialog Xaml Host  -> Windows Security credential prompt (older)
+#   Alternate Modal Top Most     -> Windows Security credential prompt (Windows 11,
+#                                   shown when the site uses Windows login / NTLM)
+POPUP_CLASSES = {"Chrome_WidgetWin_1", "Credential Dialog Xaml Host",
+                 "Alternate Modal Top Most"}
 
 USERNAME_NAMES = {"username", "user name", "user", "email", "brugernavn"}
 PASSWORD_NAMES = {"password", "adgangskode"}
@@ -222,12 +226,11 @@ def describe_control(ctrl) -> str:
 
 
 def current_window_handles() -> set:
-    """Handles of all candidate windows that exist right now."""
+    """Handles of ALL top-level windows that exist right now."""
     handles = set()
     for win in Desktop(backend="uia").windows():
         try:
-            if win.element_info.class_name in POPUP_CLASSES:
-                handles.add(win.handle)
+            handles.add(win.handle)
         except Exception:
             pass
     return handles
@@ -248,7 +251,7 @@ def new_windows(ignore_handles: set) -> list:
 def launch_edge(url: str) -> None:
     edge = find_edge()
     log.info("Starting Edge: %s", edge)
-    log.debug("Command: %s --new-window %s", edge, url)
+    log.debug("Command: %s --new-window <URL hidden>", edge)
     # Edge opens a new window in the normal user context: no elevation needed.
     subprocess.Popen([edge, "--new-window", url])
 
@@ -341,22 +344,29 @@ def find_login_fields(ignore_handles: set, seen: dict):
 
 
 def dump_new_windows(ignore_handles: set) -> None:
-    """Write the full control tree of every new window to the log file."""
-    log.info("Writing a full dump of all new windows to %s", LOG_FILE)
-    wins = new_windows(ignore_handles)
+    """Write every control of the new candidate windows to the log file.
+    Only windows of POPUP_CLASSES are dumped, so other apps stay private."""
+    log.info("Writing a dump of the new browser/login windows to %s", LOG_FILE)
+    wins = []
+    for win in new_windows(ignore_handles):
+        try:
+            if win.element_info.class_name in POPUP_CLASSES:
+                wins.append(win)
+        except Exception:
+            pass
     if not wins:
-        log.warning("No new windows at all appeared after starting Edge.")
+        log.warning("No new browser or login windows appeared after starting Edge.")
     for win in wins:
         log.debug("=" * 70)
         log.debug("WINDOW %s", describe_window(win))
-        buf = io.StringIO()
         try:
-            with redirect_stdout(buf):
-                win.print_control_identifiers(depth=None)
+            for ctrl in win.descendants():
+                info = ctrl.element_info
+                log.debug("  type=%r name=%r class=%r auto_id=%r",
+                          info.control_type, info.name, info.class_name,
+                          info.automation_id)
         except Exception as exc:
-            buf.write(f"<could not dump controls: {exc}>")
-        for line in buf.getvalue().splitlines():
-            log.debug("  %s", line)
+            log.debug("  <could not dump controls: %s>", exc)
 
 
 def wait_for_login_fields(ignore_handles: set, timeout: float):
