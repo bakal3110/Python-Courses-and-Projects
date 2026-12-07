@@ -103,6 +103,9 @@ CHECKLIST_ANSWERS = ["clean or n/a", None, "wiped down or n/a",
                      "verified against prcd or n/a", None, "no or n/a"]
 TARE_WEIGHT = "00"
 COMPLETE_MESSAGE = "to finish the dispensing operation"
+# Destination Container fields (the Source Container has its own Tare/Net Wt
+# fields, txtSourceTareWt / txtSourceNetWt, which must NOT be used)
+DEST_FIELD_IDS = {"tare wt": "txtTareWght", "net wt": "txtNetWt"}
 # Syncade error popups ("DMI Message Dialog" / "Syncade System Message").
 # When one appears, the script logs its message, closes it and carries on.
 ERROR_DIALOG_TITLES = ("dmi message dialog",)
@@ -1609,16 +1612,29 @@ def destination_field(edge_win, label: str):
     """The Edit to the right of `label` inside the 'Destination Container'
     group (Tare Wt / Net Wt)."""
     controls = page_controls(edge_win)
+    auto_id = DEST_FIELD_IDS.get(label.lower())
+    for c in controls:
+        try:
+            if (auto_id and ctype(c) == "Edit"
+                    and c.element_info.automation_id == auto_id and is_shown(c)):
+                log_control(c, f"  '{label}' field (by ID): ")
+                return c
+        except Exception:
+            continue
+    log.warning("No field with ID %r; looking next to the label instead", auto_id)
     group = find_by_name(controls, "destination container", types=("Text",))
     gtop = rect_of(group)[1] if group is not None else -10**9
+    # The group's left edge: labels left of it belong to Source Container.
+    gleft = rect_of(group)[0] - 60 if group is not None else -10**9
     if group is None:
         log.warning("'Destination Container' group not found; searching the whole page")
     want = label.lower()
     labels = [c for c in controls
               if ctype(c) == "Text" and is_shown(c) and rect_of(c)[1] > gtop
+              and rect_of(c)[0] >= gleft
               and name_of(c).replace("\xa0", " ").strip().lower().startswith(want)]
     edits = [e for e in controls if ctype(e) == "Edit" and is_shown(e)
-             and rect_of(e)[1] > gtop]
+             and rect_of(e)[1] > gtop and rect_of(e)[0] >= gleft]
     best, best_d = None, 10**9
     for lab in labels:
         lx, ly, lr, lb = rect_of(lab)
