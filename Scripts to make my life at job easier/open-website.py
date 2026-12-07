@@ -1165,15 +1165,37 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
     """Real keystrokes (fires the page's change events), then Tab to leave."""
     log.info("Typing %r into %r", text, name_of(edit) or edit.element_info.automation_id)
     log_control(edit, "  field: ")
-    win.set_focus()
-    try:
-        edit.set_focus()
-    except Exception:
-        pass
-    if not edit.has_keyboard_focus():
-        edit.click_input()
+    # The page can still be busy for a moment, or another window can be in
+    # front: try a few times (bring Edge forward, focus, click) before giving up.
+    focused = False
+    for attempt in range(1, 6):
+        try:
+            win.set_focus()
+        except Exception:
+            pass
+        try:
+            edit.set_focus()
+        except Exception:
+            pass
         time.sleep(0.3)
-    if not edit.has_keyboard_focus():
+        if edit.has_keyboard_focus():
+            focused = True
+            break
+        try:
+            edit.click_input()
+        except Exception as exc:
+            log.debug("  click failed: %s", exc)
+        time.sleep(0.5 * attempt)
+        if edit.has_keyboard_focus():
+            focused = True
+            break
+        log.debug("  field has no focus yet (attempt %d of 5)", attempt)
+    if not focused:
+        try:
+            log.debug("  field enabled=%s, foreground window=%r", edit.is_enabled(),
+                      user32.GetForegroundWindow())
+        except Exception:
+            pass
         raise RuntimeError(f"Field {name_of(edit)!r} did not get focus - not typing")
     # No BACKSPACE: if focus were lost, Backspace means "go back" in IE and
     # tries to leave the page. Ctrl+A then typing replaces the old value.
