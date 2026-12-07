@@ -91,7 +91,10 @@ TREE_TIMEOUT = 30                     # seconds to wait for each tree node
 # Step 5: dispensing each component ------------------------------------------
 MAX_ITEMS = None         # how many components to process (None = all)
 CONFIRM_STEPS = False    # True = pause in the console before each step (press Enter)
-PAUSE_AFTER_QTY = True   # pause after reading Required Qty so you can take over by hand
+PAUSE_AFTER_QTY = False  # True = pause after reading Required Qty to take over by hand
+# DEBUG_MODE = True writes full dumps of every page/popup to the log (slower).
+# False (normal) only dumps when something goes wrong.
+DEBUG_MODE = False
 STEP_TIMEOUT = 60        # seconds to wait for each popup / view
 
 CONTEXT_MENU_ITEM = "dispense component"
@@ -99,9 +102,10 @@ CONTEXT_MENU_ITEM = "dispense component"
 DO_CHECK_IN = True
 CHECK_IN_MENU_ITEM = "check in"
 CHECK_IN_LOCATION = "RM43-2027-FZ-10Y10_11"
+LOCATION_SCROLLS = 4     # mouse-wheel scrolls needed to bring it into view
 # TEMPORARY, for testing check-in: the first component is already dispensed,
 # so skip its dispensing and only check it in. Set back to False afterwards.
-SKIP_FIRST_DISPENSE = True
+SKIP_FIRST_DISPENSE = False
 WIZARD_MODULE = "support"
 WIZARD_CONTAINER_TYPE = "no disp container"
 WIZARD_PRINTER = "hil205l"
@@ -454,9 +458,11 @@ def log_control(ctrl, indent: str = "  ") -> None:
               r.left, r.top, r.width(), r.height())
 
 
-def dump_page(edge_win, label: str) -> None:
+def dump_page(edge_win, label: str, debug_only: bool = False) -> None:
     """Log the page's controls (type, name, id, position) to find buttons.
     Only controls with a name, plus buttons/links/tabs/images, are listed."""
+    if debug_only and not DEBUG_MODE:
+        return
     log.info("Writing page dump '%s' to the log file", label)
     log.debug("=" * 70)
     log.debug("PAGE DUMP: %s", label)
@@ -511,7 +517,7 @@ def click(edge_win, ctrl) -> None:
     log.debug("  done with a mouse click")
 
 
-def wait_for_page_stable(edge_win, timeout: float, settle_checks: int = 3) -> None:
+def wait_for_page_stable(edge_win, timeout: float, settle_checks: int = 2) -> None:
     """Wait until the page (all its frames) stops growing, i.e. has loaded."""
     log.info("Waiting for the page to finish loading...")
     end = time.time() + timeout
@@ -529,7 +535,7 @@ def wait_for_page_stable(edge_win, timeout: float, settle_checks: int = 3) -> No
             log.debug("  page has %d controls", count)
             stable = 0
         last = count
-        time.sleep(1)
+        time.sleep(0.5)
     log.warning("Page still changing after %d s; continuing anyway", timeout)
 
 
@@ -565,8 +571,16 @@ def is_error_dialog(win) -> bool:
         return False
 
 
+_last_error_scan = 0.0
+
+
 def close_error_dialogs() -> bool:
-    """Close any Syncade error popup; log its message. Returns True if one was closed."""
+    """Close any Syncade error popup; log its message. Returns True if one was closed.
+    Scans at most every 2 s (it is called from every wait loop)."""
+    global _last_error_scan
+    if time.time() - _last_error_scan < 2:
+        return False
+    _last_error_scan = time.time()
     closed = False
     for win in Desktop(backend="uia").windows():
         try:
@@ -615,8 +629,10 @@ def wait_for_new_popup(before: set, timeout: float):
     return None
 
 
-def dump_window(win, label: str) -> None:
+def dump_window(win, label: str, debug_only: bool = False) -> None:
     """Log the controls of a popup window."""
+    if debug_only and not DEBUG_MODE:
+        return
     log.info("Writing dump of popup '%s' to the log file", label)
     log.debug("=" * 70)
     log.debug("POPUP DUMP: %s  %s", label, describe_window(win))
@@ -767,7 +783,9 @@ def wait_tree_item(edge_win, name: str, below=None, timeout: float = TREE_TIMEOU
     raise TimeoutError(f"Tree item {name!r} did not appear within {timeout} s")
 
 
-def log_tree(edge_win, label: str) -> None:
+def log_tree(edge_win, label: str, debug_only: bool = False) -> None:
+    if debug_only and not DEBUG_MODE:
+        return
     log.debug("=" * 70)
     log.debug("TREE: %s", label)
     for item in tree_items(edge_win):
@@ -1094,7 +1112,7 @@ def wait_for(get_controls, finder, desc: str, timeout: float = STEP_TIMEOUT):
         result = finder(get_controls())
         if result is not None:
             return result
-        time.sleep(0.5)
+        time.sleep(0.3)
     raise TimeoutError(f"{desc} not found within {timeout} s")
 
 
@@ -1111,7 +1129,7 @@ def window_stable(win, timeout: float = 30, checks: int = 2) -> None:
         else:
             stable = 0
         last = n
-        time.sleep(1)
+        time.sleep(0.4)
 
 
 def edits_of(win) -> list:
@@ -1214,7 +1232,7 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
     # No BACKSPACE: if focus were lost, Backspace means "go back" in IE and
     # tries to leave the page. Ctrl+A then typing replaces the old value.
     keys = "^a" + escape_keys(text) + ("{TAB}" if tab_after else "")
-    edit.type_keys(keys, with_spaces=True, pause=0.03, set_foreground=False)
+    edit.type_keys(keys, with_spaces=True, pause=0.01, set_foreground=False)
 
 
 def read_value(edit) -> str:
@@ -1401,7 +1419,7 @@ def context_menu(edge_win, item, entry_name: str, before: set) -> None:
     log.info("Right-clicking component %r", name_of(item))
     edge_win.set_focus()
     item.click_input(button="right")
-    time.sleep(1)
+    time.sleep(0.5)
 
     def menu_entry(_):
         hit = find_by_name(page_controls(edge_win), entry_name)
@@ -1464,7 +1482,7 @@ def select_custom_dropdown(win, field, option: str) -> None:
     before = current_window_handles()
     win.set_focus()
     opener.click_input()
-    time.sleep(1)
+    time.sleep(0.5)
 
     def option_ctrl(_):
         places = [safe_descendants(win)] + [safe_descendants(w)
@@ -1487,13 +1505,13 @@ def select_custom_dropdown(win, field, option: str) -> None:
         raise
     log_control(entry, "  clicking option: ")
     entry.click_input()
-    time.sleep(1)
+    time.sleep(0.5)
     log.info("  field now shows %r", read_value(field) or name_of(field))
 
 
 def run_wizard(wizard, password: str) -> None:
     window_stable(wizard, timeout=20)
-    dump_window(wizard, "Setup Wizard opened")
+    dump_window(wizard, "Setup Wizard opened", debug_only=True)
     wizard_select(wizard, "select module", WIZARD_MODULE)
     press_button(wizard, ["next"], "in Setup Wizard")
 
@@ -1546,8 +1564,8 @@ def run_wizard(wizard, password: str) -> None:
             log.info("Hygroscopic view shown - pressing Next")
             window_stable(wizard, timeout=10)
             press_button(wizard, ["next"], "on hygroscopic view")
-            time.sleep(2)
-        time.sleep(1)
+            time.sleep(1)
+        time.sleep(0.5)
     wait_closed(wizard, "Setup Wizard", timeout=5)
 
 
@@ -1640,9 +1658,9 @@ def select_source(edge_win, password: str, verifier_id: str, verifier_pw: str) -
     level2 = expand_popup_node(src, level1[0], name_of(level1[0]))
     log.info("Clicking first item of the new list: %r", name_of(level2[0]))
     level2[0].click_input()
-    time.sleep(1)
+    time.sleep(0.5)
     window_stable(src, timeout=10)
-    dump_window(src, "Select Source Container before OK")
+    dump_window(src, "Select Source Container before OK", debug_only=True)
     press_button(src, ["ok"], "in Select Source Container")
     wait_closed(src, "Select Source Container")
 
@@ -1693,7 +1711,7 @@ def destination_field(edge_win, label: str):
 
 
 def enter_weights(edge_win) -> None:
-    dump_page(edge_win, "dispensing page before weights")
+    dump_page(edge_win, "dispensing page before weights", debug_only=True)
     controls = page_controls(edge_win)
     qty_field = field_by_label(controls, "required qty", ("Edit",))
     if qty_field is None:
@@ -1716,7 +1734,7 @@ def enter_weights(edge_win) -> None:
         field = destination_field(edge_win, label)
         before = current_window_handles()
         type_into(edge_win, field, value)
-        time.sleep(1.5)
+        time.sleep(0.7)
         shown = read_value(field)
         log.info("  %s now shows %r", label, shown)
         try:
@@ -1772,7 +1790,7 @@ def find_component(edge_win, order_no: str, item_name: str):
         if item is None:
             log.info("  %r not visible under Components; clicking Components", item_name)
             click(edge_win, components)
-            time.sleep(3)
+            time.sleep(1.5)
             wait_for_page_stable(edge_win, PAGE_TIMEOUT)
     if item is None:
         log_tree(edge_win, f"{item_name} not found")
@@ -1883,7 +1901,13 @@ def pick_tree_node(win, text: str, max_scrolls: int = 80) -> None:
     except Exception:
         pass
     mouse.click(coords=blank)
-    time.sleep(0.5)
+    time.sleep(0.3)
+    # Known position: it is always LOCATION_SCROLLS wheel scrolls down.
+    if not visible(node() or target):
+        for _ in range(LOCATION_SCROLLS):
+            mouse.scroll(coords=blank, wheel_dist=-3)
+            time.sleep(0.15)
+        time.sleep(0.3)
 
     methods = ["wheel", "pagedown", "uia"]
     method, stuck = methods[0], 0
@@ -1923,7 +1947,7 @@ def pick_tree_node(win, text: str, max_scrolls: int = 80) -> None:
 
     log_control(target, "  node: ")
     target.click_input()
-    time.sleep(1)
+    time.sleep(0.5)
 
 
 def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
@@ -1935,7 +1959,7 @@ def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
     popup = wait_popup(before, lambda w: has_text(w, "check-in dispense containers")
                        or has_text(w, "select location"), "Check In")
     window_stable(popup, timeout=15)
-    dump_window(popup, "Check In opened")
+    dump_window(popup, "Check In opened", debug_only=True)
 
     before_loc = current_window_handles()
     # "Select Location." is a link-like text with an icon, not a button.
@@ -1967,14 +1991,14 @@ def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
         raise TimeoutError("The location list did not appear")
     log.info("  location list: %s", describe_window(loc))
     window_stable(loc, timeout=20)
-    dump_window(loc, "location list")
+    dump_window(loc, "location list", debug_only=True)
     pick_tree_node(loc, CHECK_IN_LOCATION)
     if loc is not popup:
         press_button(loc, ["ok"], "in the location list")
         wait_closed(loc, "location list")
 
     window_stable(popup, timeout=15)
-    dump_window(popup, "Check In after choosing location")
+    dump_window(popup, "Check In after choosing location", debug_only=True)
     if not has_text(popup, CHECK_IN_LOCATION):
         log.warning("Check In popup doesn't show %r - check the screen", CHECK_IN_LOCATION)
     before_sig = current_window_handles()
@@ -1992,6 +2016,7 @@ def dispense_component(edge_win, order_no: str, item_name: str,
                        skip_dispense: bool = False) -> None:
     log.info("=" * 70)
     log.info("COMPONENT %s", item_name)
+    started = time.time()
     if skip_dispense:
         log.info("Skipping dispensing of %s (SKIP_FIRST_DISPENSE) - check-in only",
                  item_name)
@@ -2018,7 +2043,7 @@ def dispense_component(edge_win, order_no: str, item_name: str,
     log.info("COMPONENT %s dispensed", item_name)
     if DO_CHECK_IN:
         check_in(edge_win, order_no, item_name, password)
-    log.info("COMPONENT %s done", item_name)
+    log.info("COMPONENT %s done in %.0f s", item_name, time.time() - started)
 
 
 # -------------------------------------------------------------------- main ---
@@ -2071,7 +2096,7 @@ def main() -> None:
 
     # Wait until all frames of the Orders page have loaded, then record them.
     wait_for_page_stable(edge_win, PAGE_TIMEOUT)
-    dump_page(edge_win, "Orders page loaded")
+    dump_page(edge_win, "Orders page loaded", debug_only=True)
 
     # ---- Step 3: Quick Search for the order -------------------------------
     quick_search(edge_win, order_no)
@@ -2080,9 +2105,9 @@ def main() -> None:
     components = open_components(edge_win, order_no)
 
     # ---- Step 5: dispense every component ---------------------------------
-    time.sleep(3)
+    time.sleep(1)
     wait_for_page_stable(edge_win, PAGE_TIMEOUT)
-    log_tree(edge_win, "after opening Components")
+    log_tree(edge_win, "after opening Components", debug_only=True)
     components = tree_components(edge_win, order_no)
     names = [name_of(c) for c in children_of(edge_win, components)]
     log.info("Components has %d item(s): %s", len(names), names)
