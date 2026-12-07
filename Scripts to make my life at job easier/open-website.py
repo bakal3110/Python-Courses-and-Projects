@@ -1847,30 +1847,76 @@ def pick_tree_node(win, text: str, max_scrolls: int = 80) -> None:
 
     target = wait_for(lambda: None, lambda _: node(), f"tree node {text!r}", timeout=20)
 
-    # Visible tree area: from the first visible '+' node down to the OK button.
+    # Visible tree area: the scrolling box that holds the nodes (the DataItem
+    # whose name is all the node names glued together, '+NODE1+NODE2...').
     controls = safe_descendants(win)
-    plus = [c for c in controls if ctype(c) == "Text" and name_of(c).strip() == "+"
-            and is_shown(c)]
-    ok = find_by_name(controls, "ok", types=("Button",), exact=True)
-    top = min(rect_of(c)[1] for c in plus) - 5 if plus else rect_of(win)[1] + 100
-    bottom = rect_of(ok)[1] - 5 if ok is not None else rect_of(win)[3] - 60
-    left = min(rect_of(c)[0] for c in plus) if plus else rect_of(win)[0] + 20
-    point = (left + 60, int((top + bottom) / 2))
-    log.info("Looking for %r in the tree (area y %d-%d)", text, top, bottom)
+    boxes = [c for c in controls if ctype(c) == "DataItem" and is_shown(c)
+             and name_of(c).startswith("+") and name_of(c).count("+") > 3]
+    if boxes:
+        left, top, right, bottom = rect_of(max(boxes, key=lambda c: len(name_of(c))))
+    else:
+        ok = find_by_name(controls, "ok", types=("Button",), exact=True)
+        l, t, r, b = rect_of(win)
+        left, top, right = l + 10, t + 120, r - 10
+        bottom = rect_of(ok)[1] - 5 if ok is not None else b - 60
+    log.info("Looking for %r in the tree (box x %d-%d, y %d-%d)",
+             text, left, right, top, bottom)
+    # A blank spot inside the box: right side (labels are short), but left of
+    # the scrollbar.
+    blank = (right - 45, int((top + bottom) / 2))
 
     def visible(c):
         l, t, r, b = rect_of(c)
         return r > l and b > t and t >= top and b <= bottom
 
+    def first_label_pos():
+        for c in safe_descendants(win):
+            if (ctype(c) == "Text" and name_of(c).strip() not in ("+", "", "\xa0")
+                    and is_shown(c) and top <= rect_of(c)[1] <= bottom):
+                return name_of(c), rect_of(c)[1]
+        return None
+
+    # Wheel messages go to the window that has focus: click a blank spot in
+    # the tree box first so the dialog (and the box) gets it.
+    try:
+        win.set_focus()
+    except Exception:
+        pass
+    mouse.click(coords=blank)
+    time.sleep(0.5)
+
+    methods = ["wheel", "pagedown", "uia"]
+    method, stuck = methods[0], 0
     for i in range(max_scrolls):
         target = node() or target
         if visible(target):
             break
-        # Scroll towards the node: down if it's below the area or not rendered.
         t = rect_of(target)[1]
-        direction = 1 if (is_shown(target) and t < top) else -1
-        mouse.scroll(coords=point, wheel_dist=direction * 3)
-        time.sleep(0.3)
+        down = not (is_shown(target) and t < top)
+        before_pos = first_label_pos()
+        try:
+            if method == "wheel":
+                mouse.scroll(coords=blank, wheel_dist=-3 if down else 3)
+            elif method == "pagedown":
+                win.type_keys("{PGDN}" if down else "{PGUP}", set_foreground=False)
+            else:
+                for c in [win] + safe_descendants(win):
+                    try:
+                        c.iface_scroll.Scroll(0, 3 if down else 1)  # vertical: large step
+                        break
+                    except Exception:
+                        continue
+        except Exception as exc:
+            log.debug("  scroll by %s failed: %s", method, exc)
+        time.sleep(0.4)
+        if first_label_pos() == before_pos:
+            stuck += 1
+            if stuck >= 3 and methods.index(method) < len(methods) - 1:
+                method = methods[methods.index(method) + 1]
+                log.info("  the tree didn't move; trying to scroll with %s", method)
+                stuck = 0
+        else:
+            stuck = 0
     else:
         dump_window(win, f"tree node {text!r} never became visible")
         raise LookupError(f"Could not scroll {text!r} into view")
