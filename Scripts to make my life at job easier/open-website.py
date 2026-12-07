@@ -1145,10 +1145,46 @@ def read_value(edit) -> str:
     return ""
 
 
+def _dropdown_items(win, combo) -> list:
+    """Find the entries of an open dropdown.
+
+    In IE mode the open list is often NOT inside the ComboBox: it is a
+    separate popup window. So look in the combo, the dialog and every
+    top-level window of the same process.
+    """
+    items = [i for i in safe_descendants(combo) if ctype(i) == "ListItem"]
+    if items:
+        return items
+    items = [i for i in safe_descendants(win) if ctype(i) == "ListItem"]
+    if items:
+        return items
+    try:
+        pid = win.element_info.process_id
+        for w in Desktop(backend="uia").windows():
+            try:
+                if w.element_info.process_id == pid and w.handle != win.handle:
+                    items += [i for i in safe_descendants(w) if ctype(i) == "ListItem"]
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return items
+
+
+def _value_matches(combo, want: str) -> bool:
+    value = (read_value(combo) or name_of(combo)).strip().lower()
+    return bool(value) and (value == want or want in value)
+
+
 def select_option(win, combo, option: str) -> None:
-    """Pick an entry in a dropdown, like a user would (open + click)."""
+    """Pick an entry in a dropdown, like a user would (open + click).
+
+    If the entries can't be seen through UI Automation (IE-mode HTML
+    dropdowns), fall back to the keyboard: type the entry's name, which jumps
+    to it, then check what the dropdown shows.
+    """
     want = option.lower()
-    log.info("Selecting %r in dropdown %r", option, name_of(combo))
+    log.info("Selecting %r in dropdown %r", option, name_of(combo) or combo.element_info.automation_id)
     try:
         combo.set_focus()            # also scrolls it into view
     except Exception:
@@ -1157,33 +1193,71 @@ def select_option(win, combo, option: str) -> None:
         combo.expand()
     except Exception as exc:
         log.debug("  expand() failed: %s", exc)
-    time.sleep(0.5)
 
-    items = [i for i in safe_descendants(combo) if ctype(i) == "ListItem"]
-    target = (next((i for i in items if name_of(i).lower() == want), None)
-              or next((i for i in items if want in name_of(i).lower()), None))
-    if target is None:
-        log.debug("  options: %s", [name_of(i) for i in items])
+    target, items = None, []
+    end = time.time() + 3
+    while time.time() < end and target is None:
+        time.sleep(0.5)
+        items = _dropdown_items(win, combo)
+        target = (next((i for i in items if name_of(i).strip().lower() == want), None)
+                  or next((i for i in items if want in name_of(i).lower()), None))
+    log.debug("  options seen: %s", [name_of(i) for i in items])
+
+    if target is not None:
+        try:
+            if is_shown(target):
+                target.click_input()          # real click fires the page's events
+            else:
+                target.select()
+        except Exception as exc:
+            log.debug("  click failed (%s); using select()", exc)
+            target.select()
+        time.sleep(0.5)
         try:
             combo.collapse()
         except Exception:
             pass
-        raise LookupError(f"Option {option!r} not in dropdown {name_of(combo)!r}")
+        log.info("  dropdown now shows %r", read_value(combo) or name_of(combo))
+        return
 
-    try:
-        if is_shown(target):
-            target.click_input()          # real click fires the page's events
-        else:
-            target.select()
-    except Exception as exc:
-        log.debug("  click failed (%s); using select()", exc)
-        target.select()
-    time.sleep(0.5)
+    # --- keyboard fallback ------------------------------------------------
+    log.info("  entries not visible to the script; selecting with the keyboard")
     try:
         combo.collapse()
     except Exception:
+        combo.type_keys("{ESC}", set_foreground=False)
+    time.sleep(0.3)
+    try:
+        combo.set_focus()
+    except Exception:
         pass
-    log.debug("  dropdown now shows %r", read_value(combo) or name_of(combo))
+    # Typing the text quickly jumps straight to the matching entry.
+    combo.type_keys(escape_keys(option), with_spaces=True, pause=0.01,
+                    set_foreground=False)
+    time.sleep(0.5)
+    if not _value_matches(combo, want):
+        # Step through the list from the top until it matches.
+        combo.type_keys("{HOME}", set_foreground=False)
+        time.sleep(0.2)
+        last = None
+        for _ in range(300):
+            if _value_matches(combo, want):
+                break
+            value = read_value(combo) or name_of(combo)
+            if value == last:
+                break                      # end of the list
+            last = value
+            combo.type_keys("{DOWN}", set_foreground=False)
+            time.sleep(0.1)
+    shown = read_value(combo) or name_of(combo)
+    log.info("  dropdown now shows %r", shown)
+    if not shown:
+        log.warning("  can't read the dropdown's value; assuming %r was selected "
+                    "by typing it - check the screen", option)
+        return
+    if not _value_matches(combo, want):
+        dump_window(win, f"option '{option}' not selected")
+        raise LookupError(f"Could not select {option!r}; dropdown shows {shown!r}")
 
 
 def confirm(step: str) -> None:
