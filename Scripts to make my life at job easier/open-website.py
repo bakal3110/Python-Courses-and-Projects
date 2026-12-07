@@ -1250,8 +1250,12 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
     else:
         # The element claims to be disabled, so pywinauto refuses to type "into"
         # it. Send the keys to whatever has focus (the field we double-clicked).
+        # No Ctrl+A here: the double-click already selected the old value (as
+        # it does by hand), and if the click did NOT land in the field, Ctrl+A
+        # would select the whole page.
         from pywinauto import keyboard
-        keyboard.send_keys(keys, with_spaces=True, pause=0.03)
+        keyboard.send_keys(escape_keys(text) + ("{TAB}" if tab_after else ""),
+                           with_spaces=True, pause=0.03)
 
 
 def read_value(edit) -> str:
