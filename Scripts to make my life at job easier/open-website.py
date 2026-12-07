@@ -89,8 +89,8 @@ TREE_PATH_AFTER_ORDER = ["general", "components"]
 TREE_TIMEOUT = 30                     # seconds to wait for each tree node
 
 # Step 5: dispensing each component ------------------------------------------
-MAX_ITEMS = 1            # how many components to process (None = all). Start with 1!
-CONFIRM_STEPS = True     # pause in the console before each step (press Enter)
+MAX_ITEMS = None         # how many components to process (None = all)
+CONFIRM_STEPS = False    # True = pause in the console before each step (press Enter)
 STEP_TIMEOUT = 60        # seconds to wait for each popup / view
 
 CONTEXT_MENU_ITEM = "dispense component"
@@ -1707,10 +1707,21 @@ def dispense_component(edge_win, order_no: str, item_name: str,
                        password: str, verifier_id: str, verifier_pw: str) -> None:
     log.info("=" * 70)
     log.info("COMPONENT %s", item_name)
-    components = tree_components(edge_win, order_no)
-    item = next((c for c in children_of(edge_win, components)
-                 if name_of(c) == item_name), None)
+    # After the previous dispense the tree may have been reloaded or collapsed:
+    # if the item isn't visible, click Components again and wait.
+    item = None
+    end = time.time() + TREE_TIMEOUT
+    while item is None and time.time() < end:
+        components = tree_components(edge_win, order_no)
+        item = next((c for c in children_of(edge_win, components)
+                     if name_of(c) == item_name), None)
+        if item is None:
+            log.info("  %r not visible under Components; clicking Components", item_name)
+            click(edge_win, components)
+            time.sleep(3)
+            wait_for_page_stable(edge_win, PAGE_TIMEOUT)
     if item is None:
+        log_tree(edge_win, f"{item_name} not found")
         raise LookupError(f"Component {item_name!r} not found under Components")
 
     confirm(f"open Setup Wizard for {item_name}")
