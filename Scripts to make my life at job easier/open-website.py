@@ -1825,6 +1825,61 @@ def pick_from_list(win, text: str, timeout: float = 30):
     time.sleep(1)
 
 
+def pick_tree_node(win, text: str, max_scrolls: int = 80) -> None:
+    """Select a node in a long tree inside a popup (e.g. Select Location).
+
+    The filter box doesn't work there, and nodes that are scrolled out of view
+    have no position (0x0). So scroll the tree with the mouse wheel until the
+    node is visible, then click its label.
+    """
+    from pywinauto import mouse
+    want = text.lower()
+
+    def node():
+        for c in safe_descendants(win):
+            try:
+                if (ctype(c) == "Text"
+                        and name_of(c).replace("\xa0", " ").strip().lower() == want):
+                    return c
+            except Exception:
+                continue
+        return None
+
+    target = wait_for(lambda: None, lambda _: node(), f"tree node {text!r}", timeout=20)
+
+    # Visible tree area: from the first visible '+' node down to the OK button.
+    controls = safe_descendants(win)
+    plus = [c for c in controls if ctype(c) == "Text" and name_of(c).strip() == "+"
+            and is_shown(c)]
+    ok = find_by_name(controls, "ok", types=("Button",), exact=True)
+    top = min(rect_of(c)[1] for c in plus) - 5 if plus else rect_of(win)[1] + 100
+    bottom = rect_of(ok)[1] - 5 if ok is not None else rect_of(win)[3] - 60
+    left = min(rect_of(c)[0] for c in plus) if plus else rect_of(win)[0] + 20
+    point = (left + 60, int((top + bottom) / 2))
+    log.info("Looking for %r in the tree (area y %d-%d)", text, top, bottom)
+
+    def visible(c):
+        l, t, r, b = rect_of(c)
+        return r > l and b > t and t >= top and b <= bottom
+
+    for i in range(max_scrolls):
+        target = node() or target
+        if visible(target):
+            break
+        # Scroll towards the node: down if it's below the area or not rendered.
+        t = rect_of(target)[1]
+        direction = 1 if (is_shown(target) and t < top) else -1
+        mouse.scroll(coords=point, wheel_dist=direction * 3)
+        time.sleep(0.3)
+    else:
+        dump_window(win, f"tree node {text!r} never became visible")
+        raise LookupError(f"Could not scroll {text!r} into view")
+
+    log_control(target, "  node: ")
+    target.click_input()
+    time.sleep(1)
+
+
 def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
     """Right-click > Check In > Select Location > location > OK > OK > e-sign."""
     log.info("--- Check-in for %s", item_name)
@@ -1867,7 +1922,7 @@ def check_in(edge_win, order_no: str, item_name: str, password: str) -> None:
     log.info("  location list: %s", describe_window(loc))
     window_stable(loc, timeout=20)
     dump_window(loc, "location list")
-    pick_from_list(loc, CHECK_IN_LOCATION)
+    pick_tree_node(loc, CHECK_IN_LOCATION)
     if loc is not popup:
         press_button(loc, ["ok"], "in the location list")
         wait_closed(loc, "location list")
