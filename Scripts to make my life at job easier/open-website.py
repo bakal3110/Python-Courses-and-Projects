@@ -65,13 +65,17 @@ ORDERS_TAB_NAME = "orders"    # visible text of the tab (not case-sensitive)
 ORDERS_TAB_INDEX = 5          # fallback: its position from the left (1 = first)
 PAGE_TIMEOUT = 30             # seconds to wait for the page after login
 
-# Step 3: the magnifying-glass button on the Orders page.
-# Words looked for in the button's name, tooltip or id (lower case):
-SEARCH_KEYWORDS = ("search", "find", "lookup", "look up", "query", "magnif", "søg")
-# If automatic detection fails, put the button's auto_id from the page dump here
-# (e.g. "imgSearch") and the script will use exactly that button:
-SEARCH_BUTTON_AUTO_ID = ""
-POPUP_TIMEOUT = 20            # seconds to wait for the popup after clicking
+# Step 3: Quick Search. The magnifying-glass icon sits right of the "Find:" box.
+FIND_FIELD_AUTO_ID = "txtFind"
+QUICK_SEARCH_FIELD = "order number"   # part of the popup field's name (lower case)
+QUICK_SEARCH_BUTTON = "find"          # popup button to press (lower case)
+POPUP_TIMEOUT = 20                    # seconds to wait for a popup
+
+# Step 4: the tree on the left (Search Results > <order> > General > Components)
+TREE_PANE_SUFFIX = "/om/main/tree.aspx"
+SEARCH_RESULTS_NODE = "search results"
+TREE_PATH_AFTER_ORDER = ["general", "components"]
+TREE_TIMEOUT = 30                     # seconds to wait for each tree node
 
 USERNAME_NAMES = {"username", "user name", "user", "email", "brugernavn"}
 PASSWORD_NAMES = {"password", "adgangskode"}
@@ -451,37 +455,21 @@ def wait_for_page_stable(edge_win, timeout: float, settle_checks: int = 3) -> No
     log.warning("Page still changing after %d s; continuing anyway", timeout)
 
 
-def find_search_button(edge_win):
-    """Find the magnifying-glass button by id, name, tooltip or image name."""
-    kinds = {"Button", "Image", "Hyperlink", "SplitButton", "MenuItem"}
-    candidates = []
-    for ctrl in page_controls(edge_win):
-        try:
-            info = ctrl.element_info
-            if info.control_type not in kinds:
-                continue
-            r = info.rectangle
-            if r.width() == 0 or r.height() == 0:
-                continue  # invisible
-            if SEARCH_BUTTON_AUTO_ID:
-                if info.automation_id == SEARCH_BUTTON_AUTO_ID:
-                    return ctrl
-                continue
-            text = " ".join((info.name or "", help_text(info),
-                             info.automation_id or "")).lower()
-            if any(k in text for k in SEARCH_KEYWORDS):
-                candidates.append(ctrl)
-        except Exception:
-            continue
+def rect_of(ctrl):
+    r = ctrl.element_info.rectangle
+    return r.left, r.top, r.right, r.bottom
 
-    for c in candidates:
-        log_control(c, "  search candidate: ")
-    if not candidates:
-        return None
-    # Prefer real buttons/links over plain images.
-    candidates.sort(key=lambda c: {"Button": 0, "Hyperlink": 1}.get(
-        c.element_info.control_type, 2))
-    return candidates[0]
+
+def is_shown(ctrl) -> bool:
+    r = ctrl.element_info.rectangle
+    return r.width() > 0 and r.height() > 0
+
+
+def window_alive(win) -> bool:
+    try:
+        return bool(user32.IsWindow(win.handle)) and win.is_visible()
+    except Exception:
+        return False
 
 
 def wait_for_new_popup(before: set, timeout: float):
@@ -500,7 +488,7 @@ def wait_for_new_popup(before: set, timeout: float):
 
 
 def dump_window(win, label: str) -> None:
-    """Log the controls of a popup window (for the next step)."""
+    """Log the controls of a popup window."""
     log.info("Writing dump of popup '%s' to the log file", label)
     log.debug("=" * 70)
     log.debug("POPUP DUMP: %s  %s", label, describe_window(win))
@@ -515,36 +503,180 @@ def dump_window(win, label: str) -> None:
         log.debug("    <could not read popup: %s>", exc)
 
 
-def open_search_popup(edge_win):
-    """Click the magnifying-glass button and return the popup that opens."""
-    log.info("Looking for the magnifying-glass (search) button...")
-    btn = None
+# ------------------------------------------------------ step 3: Quick Search ---
+def find_magnifier(edge_win):
+    """The icon directly to the right of the 'Find:' text box."""
+    controls = page_controls(edge_win)
+    find_box = next((c for c in controls
+                     if c.element_info.automation_id == FIND_FIELD_AUTO_ID), None)
+    if find_box is None:
+        return None
+    _, f_top, f_right, f_bottom = rect_of(find_box)
+    f_mid = (f_top + f_bottom) / 2
+    icons = []
+    for c in controls:
+        try:
+            if c.element_info.control_type not in ("Image", "Button", "Hyperlink"):
+                continue
+            if not is_shown(c):
+                continue
+            left, top, _, bottom = rect_of(c)
+            if 0 <= left - f_right <= 40 and abs((top + bottom) / 2 - f_mid) <= 12:
+                icons.append(c)
+        except Exception:
+            continue
+    icons.sort(key=lambda c: rect_of(c)[0])
+    return icons[0] if icons else None
+
+
+def quick_search(edge_win, order_no: str) -> None:
+    """Magnifier -> 'Quick Search' popup -> type order number -> Find."""
+    log.info("Step 3: Quick Search for order %r", order_no)
+    icon = None
     end = time.time() + PAGE_TIMEOUT
-    while time.time() < end and btn is None:
-        btn = find_search_button(edge_win)
-        if btn is None:
+    while icon is None and time.time() < end:
+        icon = find_magnifier(edge_win)
+        if icon is None:
             time.sleep(1)
-    if btn is None:
-        dump_page(edge_win, "search button not found")
-        raise LookupError(
-            "Search button not found automatically. Look in the page dump for "
-            "the magnifying-glass button (small Image/Button near the top or "
-            "left of the Orders page) and put its auto_id into "
-            "SEARCH_BUTTON_AUTO_ID, or send me the dump.")
+    if icon is None:
+        dump_page(edge_win, "magnifier not found")
+        raise LookupError("Magnifying-glass icon next to 'Find:' not found")
+    log_control(icon, "  magnifier: ")
 
     before = current_window_handles()
-    click(edge_win, btn)
-    log.info("Waiting up to %d s for the search popup...", POPUP_TIMEOUT)
+    click(edge_win, icon)
     popup = wait_for_new_popup(before, POPUP_TIMEOUT)
     if popup is None:
-        log.warning("No new popup window appeared. It may have opened inside "
-                    "the page instead; dumping the page.")
-        dump_page(edge_win, "after clicking search")
-        return None
-    log.info("Search popup opened: %s", describe_window(popup))
-    time.sleep(2)  # let its content load
-    dump_window(popup, "search popup")
-    return popup
+        dump_page(edge_win, "Quick Search popup did not open")
+        raise TimeoutError("Quick Search popup did not appear")
+    log.info("Popup opened: %s", describe_window(popup))
+
+    # Wait for the popup's text field.
+    field = None
+    end = time.time() + POPUP_TIMEOUT
+    while field is None and time.time() < end:
+        try:
+            edits = [e for e in popup.descendants(control_type="Edit") if is_shown(e)]
+        except Exception:
+            edits = []
+        field = next((e for e in edits if QUICK_SEARCH_FIELD in
+                      (e.element_info.name or "").lower()), None)
+        if field is None and edits:
+            field = edits[0]
+            log.warning("No field named like %r; using the first visible field (%r)",
+                        QUICK_SEARCH_FIELD, field.element_info.name)
+        if field is None:
+            time.sleep(0.5)
+    if field is None:
+        dump_window(popup, "Quick Search (no field found)")
+        raise LookupError("No text field found in the Quick Search popup")
+
+    fill(popup, field, order_no, "order number")
+
+    # Press the 'Find' button.
+    try:
+        buttons = popup.descendants(control_type="Button")
+    except Exception:
+        buttons = []
+    log.debug("Buttons in Quick Search: %s", [b.element_info.name for b in buttons])
+    btn = next((b for b in buttons
+                if (b.element_info.name or "").strip().lower() == QUICK_SEARCH_BUTTON),
+               None)
+    if btn is not None:
+        click(popup, btn)
+    else:
+        log.warning("No %r button found; pressing Enter", QUICK_SEARCH_BUTTON)
+        field.type_keys("{ENTER}", set_foreground=False)
+
+    # Wait for the popup to close.
+    end = time.time() + POPUP_TIMEOUT
+    while window_alive(popup) and time.time() < end:
+        time.sleep(0.5)
+    if window_alive(popup):
+        dump_window(popup, "Quick Search still open")
+        raise TimeoutError("Quick Search popup did not close after Find")
+    log.info("Quick Search closed")
+
+
+# --------------------------------------------------------- step 4: the tree ---
+def tree_items(edge_win) -> list:
+    """Visible text items of the left tree, sorted top to bottom."""
+    controls = page_controls(edge_win)
+    pane = next((c for c in controls
+                 if (c.element_info.name or "").lower().endswith(TREE_PANE_SUFFIX)),
+                None)
+    if pane is None:
+        return []
+    try:
+        items = [c for c in pane.descendants(control_type="Text")
+                 if is_shown(c) and (c.element_info.name or "").strip()
+                 and (c.element_info.name or "").strip() not in ("+", "-")]
+    except Exception:
+        return []
+    # Each label appears twice (same place); keep one per position.
+    unique, seen = [], set()
+    for c in sorted(items, key=lambda c: (rect_of(c)[1], rect_of(c)[0])):
+        key = ((c.element_info.name or "").strip().lower(), rect_of(c)[1] // 4)
+        if key not in seen:
+            seen.add(key)
+            unique.append(c)
+    return unique
+
+
+def wait_tree_item(edge_win, name: str, below=None, timeout: float = TREE_TIMEOUT):
+    """Wait for a tree label `name` (lower case), optionally below another item."""
+    min_top = rect_of(below)[1] + 1 if below is not None else -10**9
+    end = time.time() + timeout
+    while time.time() < end:
+        for item in tree_items(edge_win):
+            label = (item.element_info.name or "").strip().lower()
+            if label == name and rect_of(item)[1] >= min_top:
+                return item
+        time.sleep(1)
+    log_tree(edge_win, f"'{name}' not found")
+    raise TimeoutError(f"Tree item {name!r} did not appear within {timeout} s")
+
+
+def log_tree(edge_win, label: str) -> None:
+    log.debug("=" * 70)
+    log.debug("TREE: %s", label)
+    for item in tree_items(edge_win):
+        left, top, _, _ = rect_of(item)
+        log.debug("  x=%4d y=%4d  %r", left, top, item.element_info.name)
+
+
+def children_of(edge_win, parent) -> list:
+    """Tree items directly under `parent`: lower down and indented further,
+    until the first item that is not indented further."""
+    p_left, p_top, _, _ = rect_of(parent)
+    result = []
+    child_left = None
+    for item in tree_items(edge_win):
+        left, top, _, _ = rect_of(item)
+        if top <= p_top:
+            continue
+        if left <= p_left:
+            break                     # back at the parent's level: done
+        if child_left is None:
+            child_left = left
+        if left == child_left:
+            result.append(item)       # direct child (skip deeper levels)
+    return result
+
+
+def open_components(edge_win, order_no: str):
+    """Search Results > order > General > Components. Returns Components item."""
+    log.info("Step 4: opening the order in the tree")
+    results = wait_tree_item(edge_win, SEARCH_RESULTS_NODE)
+    order = wait_tree_item(edge_win, order_no.strip().lower(), below=results)
+    click(edge_win, order)
+
+    node = order
+    for name in TREE_PATH_AFTER_ORDER:
+        node = wait_tree_item(edge_win, name, below=node)
+        click(edge_win, node)
+    log.info("Components opened")
+    return node
 
 
 def open_tab(edge_win, name: str, index: int, timeout: float) -> None:
@@ -763,6 +895,10 @@ def main() -> None:
 
     username = os.environ.get("SITE_USER") or input("Username: ")
     password = os.environ.get("SITE_PASS") or getpass("Password: ")
+    order_no = ""
+    while not order_no:
+        order_no = input("Order number: ").strip()
+    log.info("Order number: %s", order_no)
     log.debug("Username length %d, password length %d (values not logged)",
               len(username), len(password))
 
@@ -795,8 +931,26 @@ def main() -> None:
     wait_for_page_stable(edge_win, PAGE_TIMEOUT)
     dump_page(edge_win, "Orders page loaded")
 
-    # ---- Step 3: magnifying-glass button -> popup -------------------------
-    open_search_popup(edge_win)
+    # ---- Step 3: Quick Search for the order -------------------------------
+    quick_search(edge_win, order_no)
+
+    # ---- Step 4: Search Results > order > General > Components ------------
+    components = open_components(edge_win, order_no)
+
+    # ---- Step 5 (preparation): record what the component list looks like --
+    time.sleep(3)
+    wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    log_tree(edge_win, "after opening Components")
+    # The tree may have redrawn: look the Components node up again.
+    try:
+        rect_of(components)
+    except Exception:
+        components = wait_tree_item(edge_win, "components")
+    items = children_of(edge_win, components)
+    log.info("Components has %d item(s) in the tree:", len(items))
+    for i, item in enumerate(items, 1):
+        log.info("  %d. %s", i, item.element_info.name)
+    dump_page(edge_win, "after opening Components")
     log.info("Done.")
 
 
