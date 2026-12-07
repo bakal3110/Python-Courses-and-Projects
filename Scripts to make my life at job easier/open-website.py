@@ -1498,6 +1498,70 @@ def run_wizard(wizard, password: str) -> None:
     wait_closed(wizard, "Setup Wizard", timeout=5)
 
 
+def _tree_labels(win) -> list:
+    """Visible node labels (Text) of a small tree in a popup."""
+    result = []
+    for c in safe_descendants(win):
+        try:
+            name = name_of(c).replace("\xa0", " ").strip()
+            if ctype(c) == "Text" and is_shown(c) and name and name not in ("+", "-"):
+                result.append(c)
+        except Exception:
+            continue
+    return result
+
+
+def expand_popup_node(win, node, desc: str, timeout: float = 8) -> list:
+    """Click a tree node in a popup and return its children (the new labels
+    that appear under it, indented further), top to bottom."""
+    nl, nt, nr, nb = rect_of(node)
+    buttons = [b for b in safe_descendants(win) if ctype(b) == "Button" and is_shown(b)]
+    bottom = min([rect_of(b)[1] for b in buttons if rect_of(b)[1] > nb] or [10**9])
+
+    def key(c):
+        return (name_of(c), rect_of(c))
+    known = {key(c) for c in _tree_labels(win)}
+
+    def children():
+        indented, other = [], []
+        for c in _tree_labels(win):
+            l, t, r, b = rect_of(c)
+            if key(c) in known or t < nb - 2 or t >= bottom:
+                continue
+            (indented if l > nl + 3 else other).append(c)
+        # Prefer real children (indented); otherwise any new list below it.
+        kids = indented or other
+        return sorted(kids, key=lambda c: (rect_of(c)[1], rect_of(c)[0])) or None
+
+    # Try: click the label; then the '+' in front of it; then double-click.
+    plus = None
+    for c in safe_descendants(win):
+        try:
+            if (ctype(c) == "Text" and name_of(c).strip() == "+"
+                    and rect_of(c)[2] <= nl and abs(rect_of(c)[1] - nt) <= 8):
+                plus = c
+        except Exception:
+            continue
+    attempts = [("click the label", lambda: node.click_input())]
+    if plus is not None:
+        attempts.append(("click the '+'", lambda: plus.click_input()))
+    attempts.append(("double-click the label", lambda: node.click_input(double=True)))
+
+    for how, action in attempts:
+        log.info("Opening %r in the popup tree (%s)", desc, how)
+        action()
+        try:
+            kids = wait_for(lambda: None, lambda _: children(),
+                            f"items under {desc!r}", timeout=timeout)
+            log.info("  %d item(s) under %r: %s", len(kids), desc,
+                     [name_of(k) for k in kids[:10]])
+            return kids
+        except TimeoutError:
+            continue
+    dump_window(win, f"nothing appeared under {desc!r}")
+    raise LookupError(f"No items appeared under {desc!r} in the popup")
+
+
 def select_source(edge_win, password: str, verifier_id: str, verifier_pw: str) -> None:
     btn = wait_for(lambda: page_controls(edge_win),
                    lambda cs: find_by_name(cs, "select source", types=("Button",)),
@@ -1511,34 +1575,21 @@ def select_source(edge_win, password: str, verifier_id: str, verifier_pw: str) -
     src = wait_popup(before_ok, lambda w: has_text(w, "available"),
                      "Select Source Container")
     window_stable(src, timeout=15)
-    available = find_by_name(safe_descendants(src), "available")
-    click(src, available)
-    window_stable(src, timeout=15)
-    dump_window(src, "Select Source Container after 'Available'")
 
-    row_types = ("ListItem", "DataItem", "TreeItem", "Hyperlink")
-
-    def rows():
-        return [c for c in safe_descendants(src)
-                if ctype(c) in row_types and is_shown(c)
-                and rect_of(c)[1] > rect_of(available)[3]]
-
-    first = wait_for(lambda: None, lambda _: (sorted(rows(), key=lambda c: (
-        rect_of(c)[1], rect_of(c)[0])) or [None])[0], "first item in list")
-    known = {(name_of(c), rect_of(c)) for c in rows()}
-    log.info("Clicking first item %r", name_of(first))
-    first.click_input()
-    window_stable(src, timeout=15)
-    dump_window(src, "Select Source Container after first item")
-
-    new_rows = sorted([c for c in rows() if (name_of(c), rect_of(c)) not in known],
-                      key=lambda c: (rect_of(c)[1], rect_of(c)[0]))
-    if not new_rows:
-        raise LookupError("No new list appeared after clicking the first item "
-                          "(see the popup dump in the log)")
-    log.info("Clicking first item of the new list %r", name_of(new_rows[0]))
-    new_rows[0].click_input()
+    # The popup holds a small tree ("+ Allocations", "+ Available"), like the
+    # Orders tree: every node is its own Text label, so click the label itself.
+    available = wait_for(lambda: safe_descendants(src),
+                         lambda cs: find_by_name(cs, "available", types=("Text",),
+                                                 exact=True),
+                         "'Available' node", timeout=15)
+    level1 = expand_popup_node(src, available, "Available")
+    log.info("Clicking first item under 'Available': %r", name_of(level1[0]))
+    level2 = expand_popup_node(src, level1[0], name_of(level1[0]))
+    log.info("Clicking first item of the new list: %r", name_of(level2[0]))
+    level2[0].click_input()
     time.sleep(1)
+    window_stable(src, timeout=10)
+    dump_window(src, "Select Source Container before OK")
     press_button(src, ["ok"], "in Select Source Container")
     wait_closed(src, "Select Source Container")
 
