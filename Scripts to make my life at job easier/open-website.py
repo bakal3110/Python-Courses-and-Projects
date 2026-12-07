@@ -5,6 +5,9 @@ Works without admin rights. Uses pywinauto's UI Automation backend, which can
 read Edge's own "Sign in to access this site" dialog and the Windows Security
 credential dialog.
 
+Safe with other Edge windows open: the script remembers which windows existed
+before it started Edge and only ever touches windows that appeared afterwards.
+
 Install once (per user, no admin):
     python -m pip install --user pywinauto
 
@@ -31,7 +34,7 @@ EDGE_PATHS = [
 ]
 
 # Window classes that can host the login fields:
-#   Chrome_WidgetWin_1           -> Edge's own sign-in dialog
+#   Chrome_WidgetWin_1           -> Edge windows and Edge's own sign-in dialog
 #   Credential Dialog Xaml Host  -> Windows Security credential prompt
 POPUP_CLASSES = {"Chrome_WidgetWin_1", "Credential Dialog Xaml Host"}
 
@@ -47,6 +50,18 @@ def find_edge() -> str:
     return "msedge"  # fall back to whatever is on PATH / App Paths
 
 
+def current_window_handles() -> set:
+    """Handles of all candidate windows that exist right now."""
+    handles = set()
+    for win in Desktop(backend="uia").windows():
+        try:
+            if win.element_info.class_name in POPUP_CLASSES:
+                handles.add(win.handle)
+        except Exception:
+            pass
+    return handles
+
+
 def launch_edge(url: str) -> None:
     # Edge opens a new window in the normal user context: no elevation needed.
     subprocess.Popen([find_edge(), "--new-window", url])
@@ -58,49 +73,84 @@ def escape_keys(text: str) -> str:
     return "".join("{" + c + "}" if c in special else c for c in text)
 
 
-def find_login_fields():
-    """Return (username_edit, password_edit, window) or None if not visible yet."""
-    desktop = Desktop(backend="uia")
-    for win in desktop.windows():
+def is_password_field(edit) -> bool:
+    name = (edit.element_info.name or "").strip().lower()
+    if name in PASSWORD_NAMES:
+        return True
+    try:
+        return bool(edit.element_info.element.CurrentIsPassword)
+    except Exception:
+        return False
+
+
+def find_login_fields(ignore_handles: set):
+    """
+    Look only in windows that did NOT exist before Edge was started.
+    Return (username_edit, password_edit, window) or None if not visible yet.
+    """
+    for win in Desktop(backend="uia").windows():
         try:
+            if win.handle in ignore_handles:
+                continue  # one of the user's existing windows: never touch it
             if win.element_info.class_name not in POPUP_CLASSES:
                 continue
             edits = win.descendants(control_type="Edit")
         except Exception:
             continue  # window closed or not accessible right now
 
-        user_edit = pass_edit = None
-        for edit in edits:
-            name = (edit.element_info.name or "").strip().lower()
-            if name in PASSWORD_NAMES or getattr(edit.element_info, "is_password", False):
-                pass_edit = edit
-            elif name in USERNAME_NAMES:
-                user_edit = edit
+        pass_edit = next((e for e in edits if is_password_field(e)), None)
+        if pass_edit is None:
+            continue
 
-        # Fallback: dialog with exactly two fields -> first is user, second is password
-        if pass_edit is None and len(edits) == 2:
-            user_edit, pass_edit = edits
+        # Username: a field with a known label, otherwise the field just
+        # before the password field inside the same dialog.
+        user_edit = next(
+            (e for e in edits
+             if (e.element_info.name or "").strip().lower() in USERNAME_NAMES),
+            None,
+        )
+        if user_edit is None:
+            idx = edits.index(pass_edit)
+            if idx > 0:
+                user_edit = edits[idx - 1]
 
-        if pass_edit is not None:
-            return user_edit, pass_edit, win
+        return user_edit, pass_edit, win
     return None
 
 
-def wait_for_login_fields(timeout: float):
+def wait_for_login_fields(ignore_handles: set, timeout: float):
     end = time.time() + timeout
     while time.time() < end:
-        found = find_login_fields()
+        found = find_login_fields(ignore_handles)
         if found:
             return found
         time.sleep(0.5)
     raise PwaTimeoutError(f"Login popup did not appear within {timeout} s")
 
 
-def fill(edit, text: str) -> None:
+def fill(win, edit, text: str) -> None:
+    """Put text into a field without ever typing into another window."""
+    win.set_focus()
+
+    # 1) Preferred: set the value directly through UI Automation.
+    #    No keystrokes are sent, so nothing can land in another window.
+    try:
+        edit.set_edit_text(text)
+        return
+    except Exception:
+        pass
+
+    # 2) Fallback: type, but only after confirming the field has focus.
     edit.set_focus()
-    edit.click_input()
-    edit.type_keys("^a{BACKSPACE}", set_foreground=True)  # clear existing text
-    edit.type_keys(escape_keys(text), with_spaces=True, pause=0.02)
+    time.sleep(0.2)
+    if not edit.has_keyboard_focus():
+        raise RuntimeError(
+            "Login field did not get keyboard focus - stopping instead of "
+            "typing into the wrong window."
+        )
+    edit.type_keys("^a{BACKSPACE}", set_foreground=False)
+    edit.type_keys(escape_keys(text), with_spaces=True, pause=0.02,
+                   set_foreground=False)
 
 
 def submit(win, pass_edit) -> None:
@@ -109,11 +159,13 @@ def submit(win, pass_edit) -> None:
         try:
             btn = win.child_window(title=title, control_type="Button")
             if btn.exists(timeout=0.5):
-                btn.click_input()
+                btn.invoke()
                 return
         except Exception:
             pass
-    pass_edit.type_keys("{ENTER}")
+    pass_edit.set_focus()
+    if pass_edit.has_keyboard_focus():
+        pass_edit.type_keys("{ENTER}", set_foreground=False)
 
 
 # -------------------------------------------------------------------- main ---
@@ -121,15 +173,16 @@ def main() -> None:
     username = os.environ.get("SITE_USER") or input("Username: ")
     password = os.environ.get("SITE_PASS") or getpass("Password: ")
 
+    existing = current_window_handles()   # remember the user's open windows
     launch_edge(URL)
     print("Edge started, waiting for the login popup...")
 
-    user_edit, pass_edit, win = wait_for_login_fields(LOGIN_TIMEOUT)
+    user_edit, pass_edit, win = wait_for_login_fields(existing, LOGIN_TIMEOUT)
     print(f"Login popup found in window: {win.window_text()!r}")
 
     if user_edit is not None:
-        fill(user_edit, username)
-    fill(pass_edit, password)
+        fill(win, user_edit, username)
+    fill(win, pass_edit, password)
     submit(win, pass_edit)
     print("Credentials submitted.")
 
