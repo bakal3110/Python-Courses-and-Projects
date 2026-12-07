@@ -214,11 +214,36 @@ def find_edge() -> str:
     return "msedge"  # fall back to whatever is on PATH / App Paths
 
 
+kernel32.OpenProcess.restype = wintypes.HANDLE
+kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+kernel32.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD,
+                                                wintypes.LPWSTR,
+                                                ctypes.POINTER(wintypes.DWORD)]
+kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+
+
+def process_name(pid: int) -> str:
+    """Program name of a process, e.g. 'msedge.exe' or 'iexplore.exe'."""
+    handle = kernel32.OpenProcess(0x1000, False, pid)  # query limited info
+    if not handle:
+        return "?"
+    try:
+        buf = ctypes.create_unicode_buffer(260)
+        size = wintypes.DWORD(260)
+        if kernel32.QueryFullProcessImageNameW(handle, 0, buf, ctypes.byref(size)):
+            return os.path.basename(buf.value)
+        return "?"
+    finally:
+        kernel32.CloseHandle(handle)
+
+
 def describe_window(win) -> str:
     try:
         info = win.element_info
+        pid = info.process_id
         return (f"handle={win.handle} class={info.class_name!r} "
-                f"title={win.window_text()!r} pid={info.process_id}")
+                f"title={win.window_text()!r} pid={pid} "
+                f"program={process_name(pid)!r}")
     except Exception as exc:
         return f"<window not readable: {exc}>"
 
@@ -290,37 +315,86 @@ CLICKABLE_PRIORITY = {"TabItem": 0, "Hyperlink": 1, "Button": 2,
                       "ListItem": 3, "MenuItem": 4, "Text": 5}
 
 
-def get_document(edge_win):
-    """The web page inside the Edge window (UI Automation 'Document')."""
+def get_page_roots(edge_win):
+    """
+    Where the web page lives inside the Edge window.
+    - IE mode (old sites): the page is an 'Internet Explorer_Server' pane,
+      run by a separate iexplore.exe process.
+    - Normal Edge page: a UI Automation 'Document'.
+    Returns (list_of_roots, mode_description).
+    """
+    try:
+        ie = edge_win.descendants(class_name="Internet Explorer_Server")
+        if ie:
+            return ie, "IE mode"
+    except Exception:
+        pass
     try:
         docs = edge_win.descendants(control_type="Document")
+        if docs:
+            return docs, "Edge page"
     except Exception:
-        return None
-    return docs[0] if docs else None
+        pass
+    return [], "no page found"
+
+
+def page_controls(edge_win) -> list:
+    roots, _ = get_page_roots(edge_win)
+    controls = []
+    for root in roots:
+        try:
+            controls.extend(root.descendants())
+        except Exception:
+            pass
+    return controls
+
+
+def log_control(ctrl, indent: str = "  ") -> None:
+    info = ctrl.element_info
+    r = info.rectangle
+    log.debug("%stype=%r name=%r auto_id=%r class=%r pos=(%d,%d) size=%dx%d",
+              indent, info.control_type, info.name, info.automation_id,
+              info.class_name, r.left, r.top, r.width(), r.height())
 
 
 def dump_page(edge_win, label: str) -> None:
     """Log the page's controls (type, name, id, position) to find buttons.
     Only controls with a name, plus buttons/links/tabs/images, are listed."""
-    doc = get_document(edge_win)
     log.info("Writing page dump '%s' to the log file", label)
     log.debug("=" * 70)
     log.debug("PAGE DUMP: %s", label)
-    if doc is None:
-        log.debug("  <no web page found in the Edge window>")
-        return
-    always = {"Button", "Hyperlink", "TabItem", "Image", "Edit", "MenuItem", "ComboBox"}
-    try:
-        for ctrl in doc.descendants():
-            info = ctrl.element_info
-            if not info.name and info.control_type not in always:
-                continue
-            r = info.rectangle
-            log.debug("  type=%r name=%r auto_id=%r class=%r pos=(%d,%d) size=%dx%d",
-                      info.control_type, info.name, info.automation_id,
-                      info.class_name, r.left, r.top, r.width(), r.height())
-    except Exception as exc:
-        log.debug("  <could not read page: %s>", exc)
+    roots, mode = get_page_roots(edge_win)
+    log.debug("  page type: %s, %d page area(s)", mode, len(roots))
+
+    always = {"Button", "Hyperlink", "TabItem", "Image", "Edit", "MenuItem",
+              "ComboBox", "ListItem"}
+    shown = 0
+    for i, root in enumerate(roots, 1):
+        try:
+            controls = root.descendants()
+        except Exception as exc:
+            log.debug("  area %d: <could not read: %s>", i, exc)
+            continue
+        log.debug("  --- area %d: %d control(s) in total", i, len(controls))
+        for ctrl in controls:
+            try:
+                info = ctrl.element_info
+                if not info.name and info.control_type not in always:
+                    continue
+                log_control(ctrl, "    ")
+                shown += 1
+            except Exception:
+                pass
+
+    if shown == 0:
+        # Nothing found in the page itself: list the structure of the whole
+        # Edge window so we can see where the content actually is.
+        log.debug("  Nothing useful in the page; listing the Edge window structure:")
+        try:
+            for ctrl in edge_win.descendants()[:400]:
+                log_control(ctrl, "    ")
+        except Exception as exc:
+            log.debug("    <could not read Edge window: %s>", exc)
 
 
 def click(edge_win, ctrl) -> None:
@@ -344,13 +418,8 @@ def open_tab(edge_win, name: str, index: int, timeout: float) -> None:
     log.info("Looking for the %r tab...", name)
     end = time.time() + timeout
     while time.time() < end:
-        doc = get_document(edge_win)
-        if doc is not None:
-            try:
-                controls = doc.descendants()
-            except Exception:
-                controls = []
-
+        controls = page_controls(edge_win)
+        if controls:
             matches = [c for c in controls
                        if (c.element_info.name or "").strip().lower().startswith(name)]
             if matches:
@@ -518,17 +587,26 @@ def fill(win, edit, text: str, label: str) -> None:
     log.debug("  %s typed", label)
 
 
+SUBMIT_NAMES = {"sign in", "log ind", "ok", "log on", "logon", "login", "log in"}
+
+
 def submit(win, pass_edit) -> None:
     """Click the sign-in button if there is one, otherwise press Enter."""
-    for title in ("Sign in", "Log ind", "OK"):
-        try:
-            btn = win.child_window(title=title, control_type="Button")
-            if btn.exists(timeout=0.5):
-                log.info("Pressing button %r", title)
+    try:
+        buttons = win.descendants(control_type="Button")
+    except Exception:
+        buttons = []
+    log.debug("Buttons in login window: %s",
+              [b.element_info.name for b in buttons])
+    for btn in buttons:
+        name = (btn.element_info.name or "").strip().lower()
+        if name in SUBMIT_NAMES:
+            try:
+                log.info("Pressing button %r", btn.element_info.name)
                 btn.invoke()
                 return
-        except Exception as exc:
-            log.debug("Button %r not usable: %s", title, exc)
+            except Exception as exc:
+                log.debug("Button %r not usable: %s", btn.element_info.name, exc)
     log.info("No sign-in button found, pressing Enter in the password field")
     pass_edit.set_focus()
     if pass_edit.has_keyboard_focus():
