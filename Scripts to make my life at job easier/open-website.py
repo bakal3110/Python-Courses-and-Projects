@@ -97,6 +97,9 @@ CHECKLIST_ANSWERS = ["clean or n/a", None, "wiped down or n/a",
                      "verified against prcd or n/a", None, "no or n/a"]
 TARE_WEIGHT = "00"
 COMPLETE_MESSAGE = "to finish the dispensing operation"
+# Syncade error popups ("DMI Message Dialog" / "Syncade System Message").
+# When one appears, the script logs its message, closes it and carries on.
+ERROR_DIALOG_TITLES = ("dmi message dialog",)
 
 USERNAME_NAMES = {"username", "user name", "user", "email", "brugernavn"}
 PASSWORD_NAMES = {"password", "adgangskode"}
@@ -462,6 +465,8 @@ def wait_for_page_stable(edge_win, timeout: float, settle_checks: int = 3) -> No
     end = time.time() + timeout
     last, stable = -1, 0
     while time.time() < end:
+        if close_error_dialogs():
+            stable = 0
         count = len(page_controls(edge_win))
         if count == last and count > 0:
             stable += 1
@@ -493,14 +498,64 @@ def window_alive(win) -> bool:
         return False
 
 
+_handled_dialogs = set()
+
+
+def is_error_dialog(win) -> bool:
+    """True for Syncade's 'DMI Message Dialog' error popup."""
+    try:
+        if win.element_info.class_name not in POPUP_CLASSES:
+            return False
+        names = [win.element_info.name or ""]
+        names += [c.element_info.name or "" for c in win.children()]
+        return any(t in n.lower() for n in names for t in ERROR_DIALOG_TITLES)
+    except Exception:
+        return False
+
+
+def close_error_dialogs() -> bool:
+    """Close any Syncade error popup; log its message. Returns True if one was closed."""
+    closed = False
+    for win in Desktop(backend="uia").windows():
+        try:
+            if not win.is_visible() or not is_error_dialog(win):
+                continue
+            texts = []
+            for c in win.descendants(control_type="Text"):
+                t = (c.element_info.name or "").strip()
+                if t and t not in texts:
+                    texts.append(t)
+            if win.handle not in _handled_dialogs:
+                log.warning("Syncade error popup appeared: %s", " | ".join(texts))
+                dump_window(win, "Syncade error popup")
+                _handled_dialogs.add(win.handle)
+            try:
+                btn = next((b for b in win.descendants(control_type="Button")
+                            if (b.element_info.name or "").strip().lower()
+                            in ("ok", "close", "luk")), None)
+                if btn is not None:
+                    btn.invoke()
+                else:
+                    win.close()
+            except Exception:
+                user32.PostMessageW(win.handle, 0x0010, 0, 0)   # WM_CLOSE
+            log.info("  closed the error popup, continuing")
+            closed = True
+            time.sleep(1)
+        except Exception:
+            continue
+    return closed
+
+
 def wait_for_new_popup(before: set, timeout: float):
     """Wait for a new IE-style dialog (or other popup) window to appear."""
     end = time.time() + timeout
     while time.time() < end:
+        close_error_dialogs()
         for win in new_windows(before):
             try:
                 if (win.element_info.class_name in POPUP_CLASSES
-                        and win.is_visible()):
+                        and win.is_visible() and not is_error_dialog(win)):
                     return win
             except Exception:
                 continue
@@ -556,6 +611,7 @@ def quick_search(edge_win, order_no: str) -> None:
     icon = None
     end = time.time() + PAGE_TIMEOUT
     while icon is None and time.time() < end:
+        close_error_dialogs()
         icon = find_magnifier(edge_win)
         if icon is None:
             time.sleep(1)
@@ -649,6 +705,7 @@ def wait_tree_item(edge_win, name: str, below=None, timeout: float = TREE_TIMEOU
     min_top = rect_of(below)[1] + 1 if below is not None else -10**9
     end = time.time() + timeout
     while time.time() < end:
+        close_error_dialogs()
         for item in tree_items(edge_win):
             label = (item.element_info.name or "").strip().lower()
             if label == name and rect_of(item)[1] >= min_top:
@@ -981,6 +1038,7 @@ def wait_for(get_controls, finder, desc: str, timeout: float = STEP_TIMEOUT):
     """Call finder(controls) until it returns something."""
     end = time.time() + timeout
     while time.time() < end:
+        close_error_dialogs()
         result = finder(get_controls())
         if result is not None:
             return result
@@ -1013,10 +1071,12 @@ def wait_popup(before: set, predicate, desc: str, timeout: float = STEP_TIMEOUT)
     log.info("Waiting for popup: %s", desc)
     end = time.time() + timeout
     while time.time() < end:
+        close_error_dialogs()
         for win in new_windows(before):
             try:
                 if (win.element_info.class_name in POPUP_CLASSES
-                        and win.is_visible() and predicate(win)):
+                        and win.is_visible() and not is_error_dialog(win)
+                        and predicate(win)):
                     log.info("  found: %s", describe_window(win))
                     return win
             except Exception:
