@@ -1194,7 +1194,15 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
     # The page can still be busy for a moment, or another window can be in
     # front: try a few times (bring Edge forward, focus, click) before giving up.
     focused = False
-    for attempt in range(1, 6):
+    try:
+        reported_disabled = not edit.is_enabled()
+    except Exception:
+        reported_disabled = False
+    if reported_disabled:
+        # IE mode reports Tare/Net Wt as disabled although they work: don't
+        # waste time retrying, go straight to the double-click below.
+        log.debug("  field reports disabled; using double-click + typing")
+    for attempt in range(1, 1 if reported_disabled else 6):
         try:
             win.set_focus()
         except Exception:
@@ -1227,12 +1235,22 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
         except Exception:
             pass
         log.info("  field doesn't report focus; double-clicking it and typing anyway")
+        try:
+            win.set_focus()
+        except Exception:
+            pass
         edit.click_input(double=True)
-        time.sleep(0.5)
+        time.sleep(0.4)
     # No BACKSPACE: if focus were lost, Backspace means "go back" in IE and
     # tries to leave the page. Ctrl+A then typing replaces the old value.
     keys = "^a" + escape_keys(text) + ("{TAB}" if tab_after else "")
-    edit.type_keys(keys, with_spaces=True, pause=0.01, set_foreground=False)
+    if focused:
+        edit.type_keys(keys, with_spaces=True, pause=0.01, set_foreground=False)
+    else:
+        # The element claims to be disabled, so pywinauto refuses to type "into"
+        # it. Send the keys to whatever has focus (the field we double-clicked).
+        from pywinauto import keyboard
+        keyboard.send_keys(keys, with_spaces=True, pause=0.01)
 
 
 def read_value(edit) -> str:
