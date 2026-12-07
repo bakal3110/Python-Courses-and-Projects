@@ -91,6 +91,7 @@ TREE_TIMEOUT = 30                     # seconds to wait for each tree node
 # Step 5: dispensing each component ------------------------------------------
 MAX_ITEMS = None         # how many components to process (None = all)
 CONFIRM_STEPS = False    # True = pause in the console before each step (press Enter)
+PAUSE_AFTER_QTY = True   # pause after reading Required Qty so you can take over by hand
 STEP_TIMEOUT = 60        # seconds to wait for each popup / view
 
 CONTEXT_MENU_ITEM = "dispense component"
@@ -1682,6 +1683,15 @@ def enter_weights(edge_win) -> None:
     log.info("Required Qty = %r", qty)
     if not qty:
         raise ValueError("Required Qty is empty")
+
+    if PAUSE_AFTER_QTY:
+        log.info("PAUSED after Required Qty - you can take over in Edge now.")
+        answer = input("\n>>> Paused. Type 'c' + Enter to let the script continue "
+                       "with Tare/Net Wt, or just Enter to stop the script: ")
+        if answer.strip().lower() != "c":
+            log.info("Stopped by the user after Required Qty (manual takeover).")
+            raise KeyboardInterrupt
+        log.info("Continuing with Tare/Net Wt")
 
     for label, value in (("tare wt", TARE_WEIGHT), ("net wt", qty)):
         field = destination_field(edge_win, label)
