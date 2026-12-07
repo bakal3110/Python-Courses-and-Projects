@@ -1192,12 +1192,18 @@ def type_into(win, edit, text: str, tab_after: bool = True) -> None:
             break
         log.debug("  field has no focus yet (attempt %d of 5)", attempt)
     if not focused:
+        # IE mode sometimes reports a field as disabled / unfocused even though
+        # a real double-click works (seen on Tare Wt). Do what a person does:
+        # double-click the field, then type. This is safe because no Backspace
+        # is sent; the value is checked afterwards.
         try:
             log.debug("  field enabled=%s, foreground window=%r", edit.is_enabled(),
                       user32.GetForegroundWindow())
         except Exception:
             pass
-        raise RuntimeError(f"Field {name_of(edit)!r} did not get focus - not typing")
+        log.info("  field doesn't report focus; double-clicking it and typing anyway")
+        edit.click_input(double=True)
+        time.sleep(0.5)
     # No BACKSPACE: if focus were lost, Backspace means "go back" in IE and
     # tries to leave the page. Ctrl+A then typing replaces the old value.
     keys = "^a" + escape_keys(text) + ("{TAB}" if tab_after else "")
@@ -1698,7 +1704,13 @@ def enter_weights(edge_win) -> None:
         before = current_window_handles()
         type_into(edge_win, field, value)
         time.sleep(1.5)
-        log.info("  %s now shows %r", label, read_value(field))
+        shown = read_value(field)
+        log.info("  %s now shows %r", label, shown)
+        try:
+            if shown and float(shown.replace(",", "")) != float(value.replace(",", "")):
+                raise RuntimeError(f"{label!r} shows {shown!r} instead of {value!r} - stopped")
+        except ValueError:
+            pass
         popups = [w for w in new_dialogs(before)
                   if w.element_info.class_name in POPUP_CLASSES and w.is_visible()]
         if popups:
