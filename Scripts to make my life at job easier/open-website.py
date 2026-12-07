@@ -65,6 +65,14 @@ ORDERS_TAB_NAME = "orders"    # visible text of the tab (not case-sensitive)
 ORDERS_TAB_INDEX = 5          # fallback: its position from the left (1 = first)
 PAGE_TIMEOUT = 30             # seconds to wait for the page after login
 
+# Step 3: the magnifying-glass button on the Orders page.
+# Words looked for in the button's name, tooltip or id (lower case):
+SEARCH_KEYWORDS = ("search", "find", "lookup", "look up", "query", "magnif", "søg")
+# If automatic detection fails, put the button's auto_id from the page dump here
+# (e.g. "imgSearch") and the script will use exactly that button:
+SEARCH_BUTTON_AUTO_ID = ""
+POPUP_TIMEOUT = 20            # seconds to wait for the popup after clicking
+
 USERNAME_NAMES = {"username", "user name", "user", "email", "brugernavn"}
 PASSWORD_NAMES = {"password", "adgangskode"}
 
@@ -349,12 +357,21 @@ def page_controls(edge_win) -> list:
     return controls
 
 
+def help_text(info) -> str:
+    """Tooltip text of a control (IE pages map the HTML 'title' here)."""
+    try:
+        return info.element.CurrentHelpText or ""
+    except Exception:
+        return ""
+
+
 def log_control(ctrl, indent: str = "  ") -> None:
     info = ctrl.element_info
     r = info.rectangle
-    log.debug("%stype=%r name=%r auto_id=%r class=%r pos=(%d,%d) size=%dx%d",
-              indent, info.control_type, info.name, info.automation_id,
-              info.class_name, r.left, r.top, r.width(), r.height())
+    log.debug("%stype=%r name=%r tooltip=%r auto_id=%r class=%r pos=(%d,%d) size=%dx%d",
+              indent, info.control_type, info.name, help_text(info),
+              info.automation_id, info.class_name,
+              r.left, r.top, r.width(), r.height())
 
 
 def dump_page(edge_win, label: str) -> None:
@@ -379,7 +396,8 @@ def dump_page(edge_win, label: str) -> None:
         for ctrl in controls:
             try:
                 info = ctrl.element_info
-                if not info.name and info.control_type not in always:
+                if (not info.name and info.control_type not in always
+                        and not help_text(info)):
                     continue
                 log_control(ctrl, "    ")
                 shown += 1
@@ -411,6 +429,122 @@ def click(edge_win, ctrl) -> None:
     edge_win.set_focus()
     ctrl.click_input()
     log.debug("  done with a mouse click")
+
+
+def wait_for_page_stable(edge_win, timeout: float, settle_checks: int = 3) -> None:
+    """Wait until the page (all its frames) stops growing, i.e. has loaded."""
+    log.info("Waiting for the page to finish loading...")
+    end = time.time() + timeout
+    last, stable = -1, 0
+    while time.time() < end:
+        count = len(page_controls(edge_win))
+        if count == last and count > 0:
+            stable += 1
+            if stable >= settle_checks:
+                log.info("Page loaded (%d controls)", count)
+                return
+        else:
+            log.debug("  page has %d controls", count)
+            stable = 0
+        last = count
+        time.sleep(1)
+    log.warning("Page still changing after %d s; continuing anyway", timeout)
+
+
+def find_search_button(edge_win):
+    """Find the magnifying-glass button by id, name, tooltip or image name."""
+    kinds = {"Button", "Image", "Hyperlink", "SplitButton", "MenuItem"}
+    candidates = []
+    for ctrl in page_controls(edge_win):
+        try:
+            info = ctrl.element_info
+            if info.control_type not in kinds:
+                continue
+            r = info.rectangle
+            if r.width() == 0 or r.height() == 0:
+                continue  # invisible
+            if SEARCH_BUTTON_AUTO_ID:
+                if info.automation_id == SEARCH_BUTTON_AUTO_ID:
+                    return ctrl
+                continue
+            text = " ".join((info.name or "", help_text(info),
+                             info.automation_id or "")).lower()
+            if any(k in text for k in SEARCH_KEYWORDS):
+                candidates.append(ctrl)
+        except Exception:
+            continue
+
+    for c in candidates:
+        log_control(c, "  search candidate: ")
+    if not candidates:
+        return None
+    # Prefer real buttons/links over plain images.
+    candidates.sort(key=lambda c: {"Button": 0, "Hyperlink": 1}.get(
+        c.element_info.control_type, 2))
+    return candidates[0]
+
+
+def wait_for_new_popup(before: set, timeout: float):
+    """Wait for a new IE-style dialog (or other popup) window to appear."""
+    end = time.time() + timeout
+    while time.time() < end:
+        for win in new_windows(before):
+            try:
+                if (win.element_info.class_name in POPUP_CLASSES
+                        and win.is_visible()):
+                    return win
+            except Exception:
+                continue
+        time.sleep(0.5)
+    return None
+
+
+def dump_window(win, label: str) -> None:
+    """Log the controls of a popup window (for the next step)."""
+    log.info("Writing dump of popup '%s' to the log file", label)
+    log.debug("=" * 70)
+    log.debug("POPUP DUMP: %s  %s", label, describe_window(win))
+    always = {"Button", "Hyperlink", "Image", "Edit", "ComboBox", "CheckBox",
+              "RadioButton", "List", "ListItem", "DataItem", "Table"}
+    try:
+        for ctrl in win.descendants():
+            info = ctrl.element_info
+            if info.name or info.control_type in always or help_text(info):
+                log_control(ctrl, "    ")
+    except Exception as exc:
+        log.debug("    <could not read popup: %s>", exc)
+
+
+def open_search_popup(edge_win):
+    """Click the magnifying-glass button and return the popup that opens."""
+    log.info("Looking for the magnifying-glass (search) button...")
+    btn = None
+    end = time.time() + PAGE_TIMEOUT
+    while time.time() < end and btn is None:
+        btn = find_search_button(edge_win)
+        if btn is None:
+            time.sleep(1)
+    if btn is None:
+        dump_page(edge_win, "search button not found")
+        raise LookupError(
+            "Search button not found automatically. Look in the page dump for "
+            "the magnifying-glass button (small Image/Button near the top or "
+            "left of the Orders page) and put its auto_id into "
+            "SEARCH_BUTTON_AUTO_ID, or send me the dump.")
+
+    before = current_window_handles()
+    click(edge_win, btn)
+    log.info("Waiting up to %d s for the search popup...", POPUP_TIMEOUT)
+    popup = wait_for_new_popup(before, POPUP_TIMEOUT)
+    if popup is None:
+        log.warning("No new popup window appeared. It may have opened inside "
+                    "the page instead; dumping the page.")
+        dump_page(edge_win, "after clicking search")
+        return None
+    log.info("Search popup opened: %s", describe_window(popup))
+    time.sleep(2)  # let its content load
+    dump_window(popup, "search popup")
+    return popup
 
 
 def open_tab(edge_win, name: str, index: int, timeout: float) -> None:
@@ -657,10 +791,12 @@ def main() -> None:
         raise RuntimeError("Edge window unknown - cannot continue after login")
     open_tab(edge_win, ORDERS_TAB_NAME, ORDERS_TAB_INDEX, PAGE_TIMEOUT)
 
-    # Give the tab time to load, then record its controls. This dump is how
-    # we find the magnifying-glass button for the next step.
-    time.sleep(3)
-    dump_page(edge_win, "after opening Orders")
+    # Wait until all frames of the Orders page have loaded, then record them.
+    wait_for_page_stable(edge_win, PAGE_TIMEOUT)
+    dump_page(edge_win, "Orders page loaded")
+
+    # ---- Step 3: magnifying-glass button -> popup -------------------------
+    open_search_popup(edge_win)
     log.info("Done.")
 
 
